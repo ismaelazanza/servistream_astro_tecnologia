@@ -246,5 +246,17 @@
   "/img/wordpress/hero-wordpress-hosting.avif": {
     "width": 1024,
     "height": 1536
+  },
+  "/img/logo_servistream_2026_negro.svg": {
+    "width": 200,
+    "height": 52
+  },
+  "/img/logo_servistream_2026_blanco.svg": {
+    "width": 200,
+    "height": 52
+  },
+  "/favicon_new.png": {
+    "width": 100,
+    "height": 100
   }
 }

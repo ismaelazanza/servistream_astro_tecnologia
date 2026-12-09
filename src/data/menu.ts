@@ -2,7 +2,8 @@ export const menuMaster = {
   brand: {
     label: 'Servistream, inicio',
     href: '/',
-    logo: '/img/LOGO-SERVISTREAM-NUEVO_black-01.svg',
+    logo: '/img/logo_servistream_2026_negro.svg',
+    logoDarkBackground: '/img/logo_servistream_2026_blanco.svg',
   },
   links: [
     { label: 'Hosting', submenu: 'hosting' },

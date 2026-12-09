@@ -16,7 +16,7 @@ import FooterNegroAstroComponent from '../components/footerNegro.astro';
   bodyClass="bg-[#f8e7ea]"
 >
   <div class="vps-menu">
-    <MenuNegro variant="transparente" />
+    <MenuNegro variant="transparente" logoTone="negro" />
   </div>
   <HeaderVps />
   <PreciosVps />
@@ -32,12 +32,6 @@ import FooterNegroAstroComponent from '../components/footerNegro.astro';
     --menu-text: #211d20 !important;
     --menu-muted: rgb(33 29 32 / 62%) !important;
     --menu-rule: rgb(33 29 32 / 18%) !important;
-  }
-
-  /* El menú transparente invierte el logo por defecto; en este hero claro
-     mantenemos el archivo en su tinta original sin afectar otros menús. */
-  body .vps-menu .site-header.menu-transparente .brand-logo {
-    filter: none !important;
   }
 
   body .vps-menu .site-header.menu-transparente .button-transparente {
