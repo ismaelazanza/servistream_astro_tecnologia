@@ -23,8 +23,8 @@ const clientsBottom = [
 ];
 ---
 
-<section class="clients-section overflow-hidden bg-[#f5f5f5] py-16 sm:py-24" aria-labelledby="clients-title">
-  <p data-section-kicker id="clients-title">
+<section class="clients-section overflow-hidden py-16 sm:py-20" aria-labelledby="clients-title">
+  <p data-section-kicker id="clients-title" class="mb-10 text-center">
     Marcas y empresas que confían en nosotros
   </p>
 
@@ -40,7 +40,7 @@ const clientsBottom = [
     </div>
   </div>
 
-  <div class="clients-viewport mt-12 sm:mt-16">
+  <div class="clients-viewport !mt-12 sm:!mt-16">
     <div class="clients-row clients-row--left" aria-label="Más clientes destacados">
       {[0, 1].map((copy) => (
         <div class="clients-track" aria-hidden={copy === 1 ? 'true' : undefined}>
@@ -54,8 +54,10 @@ const clientsBottom = [
 </section>
 
 <style>
+  /* Más estrecho que una pista (8 logos): así el bucle nunca deja hueco. */
   .clients-viewport {
-    width: 100%;
+    width: min(100%, var(--site-width));
+    margin-inline: auto;
     overflow: hidden;
     -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);
     mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);

@@ -1,61 +1,21 @@
 ---
-import MaterialIcon from "../MaterialIcon.astro";
+import MaterialIcon from '../MaterialIcon.astro';
+import SignalForm from '../SignalForm.astro';
 ---
 
-<section
-  class="relative overflow-hidden bg-[#171717] px-5 py-20 text-white sm:px-8 sm:py-32"
-  aria-labelledby="contact-title"
->
-  <div
-    data-tv-reveal
-    class="tv-contact-shell relative mx-auto grid min-h-96 w-full max-w-7xl place-items-center overflow-hidden rounded-[2rem] border px-6 py-16 text-center sm:px-12"
-  >
-    <div
-      class="tv-contact-aura pointer-events-none absolute inset-0"
-    >
+<section class="pb-24 pt-10" aria-labelledby="contact-title">
+  <div class="panel glow mx-auto grid w-[min(100%-2.5rem,var(--site-width))] items-center overflow-hidden lg:grid-cols-[1.2fr_1fr]" data-reveal data-buy-end>
+    <div class="p-8 sm:p-14">
+      <p data-section-kicker>¿Listo para comenzar?</p>
+      <h2 id="contact-title" class="text-[clamp(2.2rem,4.4vw,4rem)] leading-[1.02] tracking-[-.032em]">Tu canal merece llegar más lejos.</h2>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed">
+        Cuéntanos tu proyecto y recibe orientación para crear, emitir y administrar tu canal de TV online con StreamCP Pro.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#planes" class="btn btn-accent">Elegir mi plan <MaterialIcon name="arrow_forward" size={17} class="icon-go" /></a>
+        <a href="/contacto" class="btn btn-line">Hablar con un asesor</a>
+      </div>
     </div>
-    <svg
-      class="pointer-events-none absolute -bottom-12 -left-8 h-68 w-[calc(100%+4rem)] opacity-75"
-      viewBox="0 0 1500 350"
-      preserveAspectRatio="none"
-      fill="none"
-      aria-hidden="true"
-      ><path
-        d="M-80 285C270 370 440 255 700 175C995 85 1240 125 1590 10"
-        stroke="white"
-        stroke-opacity=".42"
-        stroke-width="2"></path><path
-        d="M-70 305C265 390 480 268 725 198C1035 110 1305 145 1590 36"
-        stroke="white"
-        stroke-opacity=".3"
-        stroke-width="1.5"></path><path
-        d="M-10 246C240 340 490 229 685 160C1020 42 1250 105 1550 0"
-        stroke="white"
-        stroke-opacity=".28"
-        stroke-width="1.5"></path></svg
-    >
-    <div
-      class="pointer-events-none absolute inset-0 opacity-70 [background-image:radial-gradient(circle_at_10%_25%,white_0_1px,transparent_2px),radial-gradient(circle_at_33%_70%,white_0_1px,transparent_2px),radial-gradient(circle_at_57%_20%,white_0_1px,transparent_2px),radial-gradient(circle_at_80%_33%,white_0_1px,transparent_2px),radial-gradient(circle_at_92%_75%,white_0_1px,transparent_2px)]"
-    >
-    </div>
-    <div class="relative max-w-3xl">
-      <p data-section-kicker class="text-[#efd8ff]">¿Listo para comenzar?</p><h2
-        id="contact-title"
-        class="mt-3 text-[clamp(2.7rem,4vw,5.8rem)] leading-[.94] text-white"
-      >
-        Tu canal merece llegar <br /> más lejos.
-      </h2><p
-        class="mx-auto mt-6 max-w-2xl font-[var(--fuente-principal)] leading-relaxed text-[#f2e1ff]"
-      >
-        Cuéntanos tu proyecto y recibe orientación para crear, emitir y
-        administrar tu canal de TV online con StreamCP Pro.
-      </p><a
-        href="/contacto"
-        class="ui-button min-h-10 w-auto text-[14px] font-semibold mt-9 inline-flex items-center gap-3 rounded-xl border-1 border-white/25 bg-white/14 px-6 py-3.5 font-[var(--fuente-principal)] text-white no-underline shadow-[inset_0_1px_0_rgb(255_255_255_/_25%)] transition hover:bg-white/23"
-        >Hablar con un asesor <MaterialIcon
-          name="arrow_forward"
-          size={20}
-        /></a>
-    </div>
+    <div class="-my-6 grid place-items-center"><SignalForm size={440} /></div>
   </div>
 </section>

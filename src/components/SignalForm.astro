@@ -1,0 +1,84 @@
+---
+/** Figura de la señal del panel StreamCP Pro: una onda cerrada sobre sí misma, dibujada con líneas. */
+interface Props { size?: number; class?: string }
+const { size = 420, class: className } = Astro.props;
+---
+
+<canvas class:list={['signal-form', className]} width={size} height={size} style={`--signal: ${size}px`} data-signal={size} aria-hidden="true"></canvas>
+
+<style>
+  .signal-form { display: block; width: var(--signal); max-width: 100%; aspect-ratio: 1; height: auto; }
+</style>
+
+<script>
+  const LINES = 150, STEPS = 34, TILT = 0.34;
+
+  document.querySelectorAll<HTMLCanvasElement>('canvas[data-signal]').forEach((canvas) => {
+    if (canvas.dataset.ready) return;
+    canvas.dataset.ready = 'true';
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const size = Number(canvas.dataset.signal);
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    canvas.width = canvas.height = size * dpr;
+    const dark = Boolean(canvas.closest('.on-dark'));
+    const base = dark ? [196, 214, 226] : [70, 84, 98];
+    const hot = dark ? [255, 146, 62] : [226, 96, 22];
+
+    const point = (u: number, v: number, spin: number) => {
+      const y = v * 2 - 1;
+      const r = 0.27 + 0.56 * Math.exp(-(((y - 0.02) / 0.46) ** 2)) + 0.07 * Math.cos(2 * u + y * 4);
+      const a = u + spin + y * 1.9;
+      const x = Math.cos(a) * r, z = Math.sin(a) * r;
+      const yy = y * 0.86 + 0.2 * Math.sin(a + 0.9) * (1 - y * y * 0.75);
+      return [x * 1.06, yy * Math.cos(TILT) - z * Math.sin(TILT), yy * Math.sin(TILT) + z * Math.cos(TILT), r];
+    };
+
+    const draw = (spin: number) => {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, size, size);
+      ctx.globalCompositeOperation = dark ? 'lighter' : 'multiply';
+      ctx.lineWidth = Math.max(0.7, size / 420);
+      const c = size / 2, k = size * 0.47;
+      for (let i = 0; i < LINES; i++) {
+        const u = (i / LINES) * Math.PI * 2;
+        let prev = point(u, 0, spin);
+        for (let j = 1; j <= STEPS; j++) {
+          const v = j / STEPS, p = point(u, v, spin);
+          const edge = Math.min(1, Math.abs(p[0]) / p[3]);
+          const rim = edge ** 7;
+          const waist = Math.exp(-(((v - 0.5 - 0.05 * Math.sin(u * 2)) / 0.045) ** 2));
+          const heat = Math.min(1, waist * (0.35 + 0.65 * edge) + rim * 0.3);
+          const alpha = (0.03 + 0.26 * rim + 0.62 * waist * (p[2] > 0 ? 1 : 0.45)) * (dark ? 1 : 0.85);
+          ctx.strokeStyle = `rgba(${base.map((b, n) => Math.round(b + (hot[n] - b) * heat))},${alpha})`;
+          ctx.beginPath();
+          ctx.moveTo(c + prev[0] * k, c + prev[1] * k);
+          ctx.lineTo(c + p[0] * k, c + p[1] * k);
+          ctx.stroke();
+          prev = p;
+        }
+      }
+    };
+
+    let spin = 0.7, last = 0, frame = 0, pull = 0;
+    draw(spin);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // 20 imágenes por segundo, y solo mientras la figura está en pantalla.
+    const loop = (now: number) => {
+      frame = requestAnimationFrame(loop);
+      if (now - last < 50) return;
+      last = now;
+      pull *= 0.92;
+      spin += 0.012 + pull;
+      draw(spin);
+    };
+    // El cursor le da impulso.
+    addEventListener('pointermove', (event) => { pull = Math.max(-0.05, Math.min(0.05, pull + event.movementX * 0.0004)); }, { passive: true });
+    new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (entry.isIntersecting) frame = requestAnimationFrame(loop);
+    }).observe(canvas);
+  });
+</script>

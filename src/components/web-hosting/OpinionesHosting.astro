@@ -49,65 +49,40 @@ const {
 } = Astro.props;
 ---
 
-<section
-  class="grid overflow-hidden bg-white lg:grid-cols-2"
-  aria-label="Opiniones de clientes de web hosting"
-  data-hosting-testimonials
-  data-testimonial-count={testimonials.length}
-  data-interval={interval}
->
-  <div class="flex min-h-160 flex-col px-5 py-14 sm:min-h-176 sm:px-10 sm:py-18 lg:min-h-200 lg:px-[clamp(3rem,7vw,8rem)] lg:py-[clamp(4rem,7vw,7rem)]">
-    <div class="testimonial-viewport" data-testimonial-viewport>
-      <div class="testimonial-track" data-testimonial-track>
-        {testimonials.map((testimonial, index) => (
-          <article
-            class="testimonial-slide"
-            aria-hidden={index === 0 ? 'false' : 'true'}
-            data-testimonial-slide
-          >
-            <span class="self-start rounded-full bg-[#f0f1f0] px-4 py-2 font-[var(--fuente-principal)] text-xs font-semibold text-[#252625]">
-              {testimonial.tag}
-            </span>
-
-            <blockquote class="mt-10 max-w-3xl font-[var(--fuente-secundaria)] text-[clamp(2.25rem,4.2vw,2.8rem)] leading-[1.02] font-normal text-[#161716]">
-              “{testimonial.quote}”
-            </blockquote>
-
-            <footer class="mt-10 flex items-center gap-4">
-              <span class="grid size-14 shrink-0 place-items-center rounded-full bg-[#171817] font-[var(--fuente-principal)] text-sm font-semibold text-white" aria-hidden="true">
-                {testimonial.initials}
-              </span>
-              <div>
-                <p class="font-[var(--fuente-principal)] text-base font-semibold text-[#171817]">{testimonial.name}</p>
-                <p class="mt-1 font-[var(--fuente-principal)] text-sm text-[#626462]">{testimonial.role}</p>
-              </div>
-            </footer>
-          </article>
-        ))}
+<section class="py-10" aria-label="Opiniones de clientes de web hosting" data-hosting-testimonials data-testimonial-count={testimonials.length} data-interval={interval}>
+  <div class="mx-auto grid w-[min(100%-2.5rem,var(--site-width))] grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2">
+    <div class="panel glow flex min-h-120 flex-col p-7 sm:p-12 lg:min-h-160">
+      <div class="testimonial-viewport" data-testimonial-viewport>
+        <div class="testimonial-track" data-testimonial-track>
+          {testimonials.map((testimonial, index) => (
+            <article class="testimonial-slide" aria-hidden={index === 0 ? 'false' : 'true'} data-testimonial-slide>
+              <span class="tag tag-accent self-start">{testimonial.tag}</span>
+              <blockquote class="mt-8 max-w-3xl text-[clamp(1.5rem,2.5vw,2.25rem)] font-medium leading-[1.22] tracking-[-.022em] text-ink">“{testimonial.quote}”</blockquote>
+              <footer class="mt-9 flex items-center gap-4">
+                <span class="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-sm font-medium text-page" aria-hidden="true">{testimonial.initials}</span>
+                <div>
+                  <p class="font-semibold text-ink">{testimonial.name}</p>
+                  <p class="text-sm">{testimonial.role}</p>
+                </div>
+              </footer>
+            </article>
+          ))}
+        </div>
+      </div>
+      <div class="mt-10 flex items-center justify-between gap-6">
+        <div class="flex gap-2">
+          <button class="icon-tile cursor-pointer hover:text-accent" type="button" aria-label="Opinión anterior" data-testimonial-prev><MaterialIcon name="arrow_back" size={19} /></button>
+          <button class="icon-tile cursor-pointer hover:text-accent" type="button" aria-label="Siguiente opinión" data-testimonial-next><MaterialIcon name="arrow_forward" size={19} /></button>
+        </div>
+        <p class="flex items-center gap-3 text-sm font-medium text-ink tabular-nums" aria-live="polite">
+          <span data-testimonial-current>1</span><span class="h-px w-10 bg-edge" aria-hidden="true"></span><span>{testimonials.length}</span>
+        </p>
       </div>
     </div>
-
-    <div class="mt-10 flex items-center justify-between gap-6">
-      <div class="flex rounded-full bg-[#f2f3f2] p-1">
-        <button class="ui-button min-h-10 w-auto text-[14px] font-semibold testimonial-control" type="button" aria-label="Opinión anterior" data-testimonial-prev>
-          <MaterialIcon name="arrow_back" size={22} />
-        </button>
-        <button class="ui-button min-h-10 w-auto text-[14px] font-semibold testimonial-control" type="button" aria-label="Siguiente opinión" data-testimonial-next>
-          <MaterialIcon name="arrow_forward" size={22} />
-        </button>
-      </div>
-
-      <p class="flex items-center gap-3 font-[var(--fuente-principal)] text-sm font-semibold text-[#222]" aria-live="polite">
-        <span data-testimonial-current>1</span>
-        <span class="h-px w-12 bg-[#777]" aria-hidden="true"></span>
-        <span>{testimonials.length}</span>
-      </p>
-    </div>
+    <figure class="min-h-100 overflow-hidden rounded-card">
+      <img {...imageSize(image)} decoding="async" class="size-full object-cover" src={image} alt={imageAlt} loading="lazy" />
+    </figure>
   </div>
-
-  <figure class="min-h-120 lg:min-h-200">
-    <img {...imageSize(image)} decoding="async" class="size-full object-cover object-center" src={image} alt={imageAlt} loading="lazy" />
-  </figure>
 </section>
 
 <script>
@@ -179,29 +154,6 @@ const {
     min-width: 100%;
     flex-direction: column;
     justify-content: center;
-  }
-
-  .testimonial-control {
-    display: grid;
-    width: 3rem;
-    height: 3rem;
-    place-items: center;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: #171817;
-    cursor: pointer;
-    transition: background 180ms ease, color 180ms ease;
-  }
-
-  .testimonial-control:hover {
-    background: #171817;
-    color: #fff;
-  }
-
-  .testimonial-control:focus-visible {
-    outline: 2px solid #00a77e;
-    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {

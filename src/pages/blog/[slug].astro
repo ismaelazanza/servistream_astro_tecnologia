@@ -19,204 +19,46 @@ const related = blogPosts.filter((item) => item.slug !== post.slug).slice(0, 3);
 <Layout
   title={`${post.title} | Blog Servistream`}
   description={post.excerpt}
-  bodyClass="bg-[#fbfcff]"
 >
   <MenuGlobal variant="blanco" />
-  <main class="article-page bg-[#fbfcff] text-[#17213e]">
+  <main>
     <article>
-      <header class={`article-hero tone-${post.tone}`}>
-        <div class="article-hero-grid" aria-hidden="true"></div><div
-          class="relative mx-auto w-[min(100%-2.5rem,55rem)] pb-16 pt-36 sm:pb-24 sm:pt-44"
-        >
-          <a href="/blog" class="article-back"
-            ><MaterialIcon name="west" size={18} /> Volver al blog</a
-          ><p class="article-meta">
-            <span>{post.category}</span>{post.date} · Lectura de {
-              post.readingTime
-            }
-          </p><h1>{post.title}</h1><p>{post.excerpt}</p>
+      <header class="relative overflow-hidden pb-14 pt-14 sm:pt-20">
+        <div class="page-glow" aria-hidden="true"></div>
+        <div class="relative mx-auto w-[min(100%-2.5rem,55rem)]">
+          <a href="/blog" class="btn btn-glass glass"><MaterialIcon name="west" size={17} /> Volver al blog</a>
+          <p class="mt-10 text-sm"><span class="font-medium text-accent-ink">{post.category}</span> · {post.date} · Lectura de {post.readingTime}</p>
+          <h1 class="mt-4 text-[clamp(2.2rem,4.6vw,3.75rem)]">{post.title}</h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed">{post.excerpt}</p>
         </div>
       </header>
-      <div class="mx-auto w-[min(100%-2.5rem,46rem)] py-14 sm:py-20">
-        <p class="article-lead">{post.intro}</p>{
-          post.sections.map((section) => (
-            <section class="article-section">
-              <h2>{section.heading}</h2>
-              {section.paragraphs.map((paragraph) => (
-                <p>{paragraph}</p>
-              ))}
-            </section>
-          ))
-        }<div class="article-end">
-          <span><MaterialIcon name="favorite" size={19} /></span><p>
-            ¿Te resultó útil? Comparte este artículo con tu equipo.
-          </p>
+      <div class="mx-auto w-[min(100%-2.5rem,46rem)] pb-20">
+        <p class="border-t border-line pt-10 text-xl leading-relaxed text-ink">{post.intro}</p>
+        {post.sections.map((section) => (
+          <section class="mt-12">
+            <h2 class="text-[clamp(1.5rem,2.4vw,2rem)]">{section.heading}</h2>
+            {section.paragraphs.map((paragraph) => <p class="mt-4 text-[1.0625rem] leading-[1.75]">{paragraph}</p>)}
+          </section>
+        ))}
+        <div class="panel mt-14 flex items-center gap-4 p-5">
+          <span class="icon-tile text-accent-ink"><MaterialIcon name="favorite" size={19} /></span>
+          <p class="text-ink">¿Te resultó útil? Comparte este artículo con tu equipo.</p>
         </div>
       </div>
     </article>
-    <section
-      class="border-t border-[#e1e8f6] bg-[#f2f6ff] py-16 sm:py-20"
-      aria-labelledby="related-title"
-    >
-      <div class="mx-auto w-[min(100%-2.5rem,76rem)]">
-        <h2 id="related-title">También te puede interesar</h2><div
-          class="mt-9 grid gap-4 md:grid-cols-3"
-        >
-          {
-            related.map((item) => (
-              <a href={`/blog/${item.slug}`} class="related-post">
-                <>
-                  <MaterialIcon name={item.icon} size={25} />
-                  <p>{item.category}</p>
-                  <h3>{item.title}</h3>
-                  <span>
-                    Leer artículo{" "}
-                    <MaterialIcon name="arrow_forward" size={17} />
-                  </span>
-                </>
-              </a>
-            ))
-          }
-        </div>
+    <section class="mx-auto w-[min(100%-2.5rem,var(--site-width))] pb-24" aria-labelledby="related-title">
+      <h2 id="related-title">También te puede interesar</h2>
+      <div class="mt-9 grid gap-5 md:grid-cols-3">
+        {related.map((item) => (
+          <a href={`/blog/${item.slug}`} class="notch flex min-h-72 flex-col p-7 no-underline" data-notch>
+            <span class="notch-btn" aria-hidden="true"><MaterialIcon name={item.icon} size={19} /></span>
+            <p class="text-sm font-medium text-accent-ink">{item.category}</p>
+            <h3 class="mt-20 text-xl">{item.title}</h3>
+            <span class="mt-auto pt-6 flex items-center gap-2 text-sm font-medium text-ink">Leer artículo <MaterialIcon name="arrow_forward" size={16} /></span>
+          </a>
+        ))}
       </div>
     </section>
   </main>
+  <FooterNegro />
 </Layout>
-
-<style>
-  .article-hero {
-    position: relative;
-    overflow: hidden;
-    background: #edf3ff;
-  }
-  .article-hero-grid {
-    position: absolute;
-    inset: 0;
-    opacity: 0.7;
-    background-image:
-      linear-gradient(#d5e2ff 1px, transparent 1px),
-      linear-gradient(90deg, #d5e2ff 1px, transparent 1px);
-    background-size: 4.5rem 4.5rem;
-    mask-image: linear-gradient(90deg, black, transparent);
-  }
-  .tone-mint {
-    background: #e9fbf6;
-  }
-  .tone-coral {
-    background: #fff0f3;
-  }
-  .tone-violet {
-    background: #f2efff;
-  }
-  .tone-amber {
-    background: #fff8e9;
-  }
-  .article-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    color: #405fba;
-    font: 700 0.9rem var(--fuente-principal);
-    text-decoration: none;
-  }
-  .article-meta {
-    display: flex;
-    gap: 0.55rem;
-    margin-top: 3.5rem;
-    color: #697694;
-    font: 600 0.82rem var(--fuente-principal);
-  }
-  .article-meta span {
-    color: #4068d3;
-  }
-  .article-hero h1 {
-    margin-top: 1.15rem;
-    font: 500 clamp(2.8rem, 6vw, 5.8rem)/0.95 var(--fuente-secundaria);
-  }
-  .article-hero p:last-child {
-    max-width: 41rem;
-    margin-top: 1.5rem;
-    color: #53617e;
-    font: 400 1.15rem/1.6 var(--fuente-principal);
-  }
-  .article-lead {
-    color: #293a60;
-    font: 400 1.3rem/1.65 var(--fuente-principal);
-  }
-  .article-section {
-    margin-top: 3.2rem;
-  }
-  .article-section h2 {
-    font: 600 clamp(1.8rem, 3vw, 2.6rem)/1.05 var(--fuente-secundaria);
-    letter-spacing: -0.045em;
-  }
-  .article-section p {
-    margin-top: 1.15rem;
-    color: #56637f;
-    font: 400 1.06rem/1.7 var(--fuente-principal);
-  }
-  .article-end {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-top: 4rem;
-    border-top: 1px solid #dce5f6;
-    padding-top: 2rem;
-    color: #53617e;
-    font: 500 0.95rem var(--fuente-principal);
-  }
-  .article-end span {
-    display: grid;
-    width: 2.5rem;
-    height: 2.5rem;
-    place-items: center;
-    border-radius: 50%;
-    background: #e4ecff;
-    color: #4a71dc;
-  }
-  .article-page > section h2 {
-    font: 600 clamp(2rem, 3vw, 3rem)/1 var(--fuente-secundaria);
-    letter-spacing: -0.055em;
-  }
-  .related-post {
-    min-height: 15rem;
-    border: 1px solid #d9e4f8;
-    border-radius: 1.2rem;
-    background: white;
-    padding: 1.5rem;
-    color: #233250;
-    text-decoration: none;
-    transition: 0.25s;
-  }
-  .related-post:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 30px rgba(45, 71, 137, 0.12);
-  }
-  .related-post > :first-child {
-    color: #5278df;
-  }
-  .related-post p {
-    margin-top: 1.5rem;
-    color: #5673c8;
-    font: 700 0.7rem var(--fuente-principal);
-    letter-spacing: 0.08em;
-  }
-  .related-post h3 {
-    margin-top: 0.65rem;
-    font: 600 1.2rem/1.15 var(--fuente-principal);
-    letter-spacing: -0.035em;
-  }
-  .related-post span {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-top: 1.5rem;
-    color: #4469c9;
-    font: 700 0.8rem var(--fuente-principal);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .related-post {
-      transition: none;
-    }
-  }
-</style>

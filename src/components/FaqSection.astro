@@ -1,0 +1,40 @@
+---
+/** Preguntas frecuentes: una sola lista o agrupadas por tema. Solo queda abierta una por grupo. */
+import { faqSchema } from '../data/schema';
+
+interface Faq { question: string; answer: string }
+interface Props {
+  id: string;
+  title?: string;
+  description?: string;
+  categories: { title?: string; items: Faq[] }[];
+}
+const { id, title = 'Preguntas frecuentes', description, categories } = Astro.props;
+const grouped = categories.length > 1;
+---
+
+<script is:inline type="application/ld+json" set:html={faqSchema(categories.flatMap((category) => category.items))} />
+
+<section class="py-20 sm:py-28" aria-labelledby={id}>
+  <div class="mx-auto w-[min(100%-2.5rem,var(--site-width))]">
+    <header class="mx-auto mb-12 max-w-2xl text-center">
+      <h2 id={id}>{title}</h2>
+      {description && <p class="mt-4 text-lg leading-relaxed">{description}</p>}
+    </header>
+    <div class:list={[grouped ? 'grid gap-x-5 gap-y-10 lg:grid-cols-3' : 'mx-auto max-w-3xl']}>
+      {categories.map((category) => (
+        <div data-reveal>
+          {category.title && <h3 class="mb-4 pl-6 text-ink-2 font-medium">{category.title}</h3>}
+          <div class="grid gap-3">
+            {category.items.map((item) => (
+              <details class="faq" name={id}>
+                <summary><span>{item.question}</span><span class="faq-icon" aria-hidden="true"></span></summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

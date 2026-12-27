@@ -8,12 +8,21 @@ const integrations = [
 ];
 ---
 
-<section class="relative overflow-hidden bg-[#171717] py-20 text-white sm:py-32" aria-labelledby="integration-title">
-  <div class="tv-integration-aura pointer-events-none absolute right-[5%] top-[15%] size-100 rounded-full blur-3xl"></div>
-  <div class="relative mx-auto grid container items-center gap-14 lg:grid-cols-[1.15fr_.85fr]">
-    <div data-tv-reveal class="grid overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#171717]/35 sm:grid-cols-3">
-      {integrations.map((integration) => <div class="tv-integration flex min-h-38 flex-col items-center justify-center gap-3 border-b border-r border-white/10 p-5 text-center last:border-b-0"><MaterialIcon name={integration.icon} size={31} class="text-[#e7c5ff]" /><span class="font-[var(--fuente-principal)] text-base font-bold text-white">{integration.name}</span></div>)}
+<section class="py-20 sm:py-28" aria-labelledby="integration-title">
+  <div class="mx-auto grid w-[min(100%-2.5rem,var(--site-width))] items-center gap-12 lg:grid-cols-[1.15fr_.85fr]">
+    <div data-tv-reveal class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {integrations.map((integration) => (
+        <div class="tv-integration panel panel-link flex min-h-36 flex-col justify-between p-5">
+          <MaterialIcon name={integration.icon} size={24} class="text-ink-2" />
+          <span class="font-medium text-ink">{integration.name}</span>
+        </div>
+      ))}
     </div>
-    <div data-tv-reveal class="max-w-xl lg:pl-8"><p data-section-kicker class="text-left text-[#be64ff]">INTEGRACIONES</p><h2 id="integration-title" class="mt-6 text-white leading-[.95]">Funciona con tus aplicaciones de streaming</h2><p class="mt-7 font-[var(--fuente-principal)] leading-relaxed text-[#d0bae0]">No necesitas cambiar tu configuración actual. Usa StreamCP Pro con tu codificador favorito mediante RTMP y mantén el control de la señal desde un solo panel.</p><a href="#funciones" class="mt-9 inline-flex items-center gap-2 font-[var(--fuente-principal)] font-bold text-[#c778ff] no-underline transition hover:gap-3">Conocer las funciones <MaterialIcon name="arrow_forward" size={20} /></a></div>
+    <div data-tv-reveal class="max-w-xl lg:pl-6">
+      <p data-section-kicker>Integraciones</p>
+      <h2 id="integration-title">Funciona con tus aplicaciones de streaming</h2>
+      <p class="mt-5 text-lg leading-relaxed">No necesitas cambiar tu configuración actual. Usa StreamCP Pro con tu codificador favorito mediante RTMP y mantén el control de la señal desde un solo panel.</p>
+      <a href="#funciones" class="btn btn-line mt-8">Conocer las funciones <MaterialIcon name="arrow_forward" size={17} class="icon-go" /></a>
+    </div>
   </div>
 </section>

@@ -1,0 +1,161 @@
+---
+/* Escenas de las tarjetas de inicio. Sin JavaScript: en reposo muestran el dibujo completo y el movimiento es CSS. */
+interface Props { scene: 'server' | 'audio' | 'screen' | 'web' }
+const { scene } = Astro.props;
+
+const units = [6, 52, 98];
+const bays = [0, 1, 2, 3, 4, 5, 6, 7];
+// Amplitudes de una grabación: sube, respira y vuelve. La tira se repite para que el bucle no se note.
+const audio = [14, 22, 40, 58, 34, 70, 96, 62, 44, 82, 118, 88, 52, 74, 104, 66, 38, 26, 48, 30, 18, 12, 24, 46, 78, 54, 92, 126, 100, 64, 86, 110, 72, 42, 60, 36, 50, 28, 20, 10];
+const step = 7;
+---
+
+<div class="scene" aria-hidden="true">
+  {scene === 'server' && (
+    <svg viewBox="0 0 280 176" fill="none">
+      <g class="links" stroke-width="2" stroke-linecap="round">
+        {[80, 140, 200].map((x, i) => (
+          <>
+            <path d={`M${x} 138 V${i === 1 ? 172 : 156}${i === 0 ? ' Q80 164 72 164 H20' : i === 2 ? ' Q200 164 208 164 H260' : ''}`} stroke="rgb(var(--track))" />
+            <path class="packet" pathLength="100" style={`--i:${i}`} d={`M${x} 138 V${i === 1 ? 172 : 156}${i === 0 ? ' Q80 164 72 164 H20' : i === 2 ? ' Q200 164 208 164 H260' : ''}`} stroke="rgb(var(--accent))" />
+          </>
+        ))}
+      </g>
+      {units.map((y, u) => (
+        <g transform={`translate(20 ${y})`}>
+          <rect width="240" height="40" rx="12" fill="rgb(var(--card))" stroke="rgb(var(--edge))" stroke-width="1.5" />
+          <rect class="unit-on" style={`--u:${u}`} width="240" height="40" rx="12" fill="rgb(var(--accent) / .09)" stroke="rgb(var(--accent))" stroke-width="1.5" />
+          <circle cx="20" cy="20" r="4" fill="rgb(var(--track))" />
+          <circle class="led" style={`--u:${u}`} cx="20" cy="20" r="4" fill="rgb(var(--accent))" />
+          <rect x="36" y="17" width="72" height="6" rx="3" fill="rgb(var(--track))" />
+          <rect class="load" style={`--u:${u}`} x="36" y="17" width="72" height="6" rx="3" fill="rgb(var(--ink) / .82)" />
+          {bays.map((b) => <rect class="bay" style={`--d:${((b * 5 + u * 3) % 8) * -.31}s;--t:${1.7 + ((b + u * 2) % 3) * .45}s`} x={140 + b * 11} y="12" width="5" height="16" rx="2.5" fill="rgb(var(--ink) / .82)" />)}
+        </g>
+      ))}
+    </svg>
+  )}
+
+  {scene === 'audio' && (
+    <svg class="recording" viewBox="0 0 280 176">
+      <defs>
+        <clipPath id="audio-past"><rect width="112" height="176" /></clipPath>
+        <clipPath id="audio-now"><rect x="112" width="56" height="176" /></clipPath>
+        <clipPath id="audio-next"><rect x="168" width="112" height="176" /></clipPath>
+      </defs>
+      {[['past', 'rgb(var(--ink) / .82)'], ['now', 'rgb(var(--accent))'], ['next', 'rgb(var(--track))']].map(([zone, color]) => (
+        <g clip-path={`url(#audio-${zone})`} fill={color}>
+          <g class="tape" style={`--w:${audio.length * step}px`}>
+            {[...audio, ...audio].map((h, i) => <rect x={i * step} y={88 - h / 2} width="3.5" height={h} rx="1.75" />)}
+          </g>
+        </g>
+      ))}
+      <path d="M168 10 V166" stroke="rgb(var(--accent))" stroke-width="2" stroke-linecap="round" />
+      <circle class="halo" cx="168" cy="10" r="6" fill="rgb(var(--accent) / .35)" />
+      <circle cx="168" cy="10" r="5" fill="rgb(var(--accent))" />
+    </svg>
+  )}
+
+  {scene === 'screen' && (
+    <div class="stage">
+      <span class="wave"></span><span class="wave" style="--i:1"></span><span class="wave" style="--i:2"></span>
+      <div class="device">
+        <div class="picture">
+          <svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice">
+            <rect width="200" height="120" fill="rgb(var(--ink) / .9)" />
+            <circle class="sun" cx="100" cy="56" r="19" fill="rgb(var(--accent))" />
+            <path class="hill-far" d="M-40 92 C0 60 30 62 62 84 S124 66 156 78 S214 60 250 88 V130 H-40Z" fill="#3b414d" />
+            <path class="hill-near" d="M-40 108 C10 82 52 88 92 104 S172 84 250 106 V130 H-40Z" fill="#59606d" />
+          </svg>
+          <i class="time"></i>
+        </div>
+      </div>
+      <span class="stand"></span>
+    </div>
+  )}
+
+  {scene === 'web' && (
+    <svg viewBox="0 0 280 176" fill="none">
+      <rect x="16" y="6" width="248" height="164" rx="14" fill="rgb(var(--card))" stroke="rgb(var(--edge))" stroke-width="1.5" />
+      <path d="M16 32 H264" stroke="rgb(var(--line))" stroke-width="1.5" />
+      <g fill="rgb(var(--track))"><circle cx="32" cy="19.5" r="3.5" /><circle cx="44" cy="19.5" r="3.5" /><circle cx="56" cy="19.5" r="3.5" /><rect x="96" y="14" width="88" height="11" rx="5.5" /></g>
+      <g class="block" style="--i:0" fill="rgb(var(--ink) / .82)"><rect x="32" y="47" width="92" height="9" rx="4.5" /><rect x="32" y="61" width="66" height="9" rx="4.5" /></g>
+      <rect class="block" style="--i:1" x="32" y="78" width="78" height="5" rx="2.5" fill="rgb(var(--track))" />
+      <g class="block" style="--i:2"><rect class="cta" x="32" y="92" width="52" height="18" rx="9" fill="rgb(var(--accent))" /></g>
+      <g class="block" style="--i:3"><rect x="146" y="46" width="102" height="64" rx="10" fill="rgb(var(--accent) / .16)" /><circle cx="222" cy="64" r="7" fill="rgb(var(--accent))" /><path d="M146 100 L174 74 L196 94 L212 82 L248 106 A10 10 0 0 1 238 110 H156 A10 10 0 0 1 146 100Z" fill="rgb(var(--accent) / .5)" /></g>
+      {[0, 1, 2].map((c) => (
+        <g class="block" style={`--i:${4 + c}`}><rect x={32 + c * 74} y="122" width="68" height="36" rx="8" fill="rgb(var(--chip))" /><rect x={41 + c * 74} y="131" width="14" height="5" rx="2.5" fill="rgb(var(--ink) / .82)" /><rect x={41 + c * 74} y="142" width="44" height="5" rx="2.5" fill="rgb(var(--track))" /></g>
+      ))}
+      <g class="cursor"><path d="M0 0 L0 17 L4.6 12.8 L7.8 20 L11 18.6 L7.9 11.6 L14 11.2Z" fill="rgb(var(--ink))" stroke="rgb(var(--card))" stroke-width="1.6" stroke-linejoin="round" /></g>
+    </svg>
+  )}
+</div>
+
+<style>
+  .scene { width: 100%; height: 11rem; }
+  .scene > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .scene rect, .scene circle, .scene g { transform-box: fill-box; }
+
+  /* Servidor: la petición recorre las unidades y sale hacia la red. */
+  .unit-on { opacity: 0; }
+  .load { transform: scaleX(.6); transform-origin: left; }
+  .packet { stroke-width: 3; stroke-dasharray: 30 160; stroke-dashoffset: 32; }
+
+  /* Radio: la grabación pasa bajo el cabezal y se desvanece en los extremos. */
+  .recording { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14% 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14% 86%, transparent); }
+
+  .cursor { transform: translate(66px, 101px); }
+
+  /* Emisión: la misma imagen pasa de televisor a tableta y a móvil. */
+  .stage { position: relative; display: grid; place-items: center; height: 100%; contain: layout; }
+  .device { position: relative; z-index: 1; width: 208px; height: 124px; padding: 5px; border-radius: 16px; background: #14181f; box-shadow: 0 14px 28px -14px rgb(15 24 39 / .5); }
+  .picture { position: relative; height: 100%; overflow: hidden; border-radius: 11px; }
+  .picture svg { display: block; width: 100%; height: 100%; }
+  .time { position: absolute; right: 8px; bottom: 7px; left: 8px; height: 3px; overflow: hidden; border-radius: 3px; background: rgb(255 255 255 / .3); }
+  .time::after { display: block; width: 100%; height: 100%; border-radius: inherit; background: #fff; content: ""; transform: scaleX(.55); transform-origin: left; }
+  .stand { position: absolute; top: calc(50% + 68px); width: 74px; height: 5px; border-radius: 5px; background: rgb(var(--edge)); }
+  .wave { position: absolute; width: 176px; height: 176px; border: 1.5px solid rgb(var(--accent)); border-radius: 50%; opacity: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.is-in) .unit-on { animation: unit 4.8s cubic-bezier(.4, 0, .2, 1) calc(var(--u) * .8s) infinite; }
+    :global(.is-in) .led { animation: led 1.6s ease-in-out calc(var(--u) * .35s) infinite; }
+    :global(.is-in) .load { animation: load 4.8s cubic-bezier(.4, 0, .2, 1) calc(var(--u) * .8s) infinite; }
+    :global(.is-in) .bay { animation: bay var(--t) steps(1) var(--d) infinite; }
+    :global(.is-in) .packet { animation: packet 4.8s cubic-bezier(.5, 0, .3, 1) calc(2.3s + var(--i) * .18s) infinite backwards; }
+
+    :global(.is-in) .tape { animation: tape 16s linear infinite; }
+    :global(.is-in) .halo { transform-origin: center; animation: halo 2s cubic-bezier(.2, .6, .3, 1) infinite; }
+
+    :global(.is-in) .device { animation: device 10s cubic-bezier(.65, 0, .2, 1) infinite; }
+    :global(.is-in) .stand { animation: stand 10s cubic-bezier(.65, 0, .2, 1) infinite; }
+    :global(.is-in) .time::after { animation: time 10s linear infinite; }
+    :global(.is-in) .wave { animation: signal 4.5s cubic-bezier(.2, .5, .4, 1) calc(var(--i, 0) * 1.5s) infinite; }
+    :global(.is-in) .sun { animation: sun 10s ease-in-out infinite alternate; }
+    :global(.is-in) .hill-far { animation: hill 10s ease-in-out infinite alternate; --x: -10px; }
+    :global(.is-in) .hill-near { animation: hill 10s ease-in-out infinite alternate; --x: 14px; }
+
+    :global(.is-in) .block { transform-origin: center; animation: block 9s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * .16s) infinite backwards; }
+    :global(.is-in) .cursor { animation: cursor 9s cubic-bezier(.6, 0, .2, 1) infinite; }
+    :global(.is-in) .cta { transform-origin: center; animation: cta 9s ease infinite; }
+  }
+
+  @keyframes unit { 0%, 34%, 100% { opacity: 0; } 8%, 20% { opacity: 1; } }
+  @keyframes led { 50% { opacity: .25; } }
+  @keyframes load { 0%, 100% { transform: scaleX(.34); } 14%, 30% { transform: scaleX(.94); } 60% { transform: scaleX(.5); } }
+  @keyframes bay { 0% { opacity: 1; } 22% { opacity: .22; } 36% { opacity: 1; } 58% { opacity: .22; } 66% { opacity: .6; } 84% { opacity: .22; } }
+  @keyframes packet { from { stroke-dashoffset: 32; } 38%, to { stroke-dashoffset: -102; } }
+  @keyframes tape { to { transform: translateX(calc(var(--w) * -1)); } }
+  @keyframes halo { from { transform: scale(1); opacity: 1; } to { transform: scale(3); opacity: 0; } }
+  @keyframes device {
+    0%, 27%, 100% { width: 208px; height: 124px; border-radius: 16px; }
+    34%, 60% { width: 126px; height: 160px; border-radius: 18px; }
+    67%, 93% { width: 82px; height: 164px; border-radius: 22px; }
+  }
+  @keyframes stand { 0%, 26%, 100% { opacity: 1; transform: none; } 31%, 95% { opacity: 0; transform: scaleX(.3); } }
+  @keyframes time { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes signal { from { opacity: 0; transform: scale(.55); } 25% { opacity: .42; } to { opacity: 0; transform: scale(1.35); } }
+  @keyframes sun { from { transform: translate(-7px, 12px); } to { transform: translate(7px, -12px); } }
+  @keyframes hill { to { transform: translateX(var(--x)); } }
+  @keyframes block { from { opacity: 0; transform: translateY(10px) scale(.96); } 8%, 86% { opacity: 1; transform: none; } 92%, to { opacity: 0; transform: none; } }
+  @keyframes cursor { 0%, 22% { opacity: 0; transform: translate(214px, 150px); } 28% { opacity: 1; transform: translate(214px, 150px); } 46%, 49.5%, 54%, 80% { opacity: 1; transform: translate(66px, 101px); } 51.5% { transform: translate(66px, 101px) scale(.86); } 86%, to { opacity: 0; transform: translate(66px, 101px); } }
+  @keyframes cta { 0%, 44%, 57%, to { transform: none; filter: none; } 48% { transform: scale(1.06); } 51.5% { transform: scale(.93); filter: brightness(.88); } }
+</style>

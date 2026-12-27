@@ -1,124 +1,168 @@
 ---
-import MaterialIcon from "../MaterialIcon.astro";
+import MaterialIcon from '../MaterialIcon.astro';
 
-const capabilities = [
-  {
-    icon: "settings_input_antenna",
-    title: "Canales en vivo",
-    text: "Crea y administra tus señales desde un panel central.",
-  },
-  {
-    icon: "videocam",
-    title: "RTMP para OBS",
-    text: "Conecta tu encoder mediante URL y clave de transmisión.",
-  },
-  {
-    icon: "movie",
-    title: "VOD automático",
-    text: "Convierte tus emisiones en contenido disponible bajo demanda.",
-  },
-  {
-    icon: "hub",
-    title: "Simulcast",
-    text: "Distribuye tu programación a más destinos desde un solo lugar.",
-  },
-];
+const facts = ['Activación en unas horas', 'Transferencia ilimitada', 'Funciona con OBS y vMix'];
+const platforms = [{ icon: 'youtube', name: 'YouTube Live' }, { icon: 'facebook', name: 'Facebook Live' }];
+const programs = ['Noticias', 'Concierto', 'Documental'];
 ---
 
-<main
-  class="relative overflow-hidden bg-[#171717] text-white"
-  aria-labelledby="tv-title"
->
-  <div
-    class="tv-hero-aura pointer-events-none absolute inset-x-0 top-0 h-[58rem] [mask-image:linear-gradient(to_bottom,black_0%,black_45%,transparent_100%)]"
-  >
-  </div>
-  <div
-    class="tv-hero-particles pointer-events-none absolute inset-0 opacity-35 [background-size:4rem_4rem] [mask-image:linear-gradient(180deg,black,transparent_55%)]"
-  >
-  </div>
-  <section
-    class="relative mx-auto w-[min(100%-2.5rem,116rem)] py-38 sm:w-[min(100%-4rem,116rem)] sm:py-44"
-  >
-    <header class="mx-auto container text-center">
-      <p
-        data-section-kicker
-        class="inline-flex rounded-full border mb-0 border-white/15 bg-white/10 px-5 py-1 text-[#e7c6ff]"
-      >
-        STREAMCP PRO
-      </p>
-      <h1
-        id="tv-title"
-        class="mt-[-40px] text-[clamp(3.2rem,4vw,7rem)] leading-[.9]"
-      >
-        Tu señal de TV,<br />en todas partes.
-      </h1>
-      <p
-        class="mx-auto mt-7 font-[var(--fuente-principal)] leading-relaxed text-white/75"
-      >
-        Emite en vivo, programa contenido y administra tu canal profesional con
-        StreamCP Pro.
-      </p>
-      <div class="mt-10 flex flex-wrap justify-center gap-4">
-        <a
-          href="#funciones"
-          class="tv-primary-action ui-button min-h-10 w-auto text-[14px] font-semibold inline-flex items-center justify-center rounded-full px-8 font-[var(--fuente-principal)] text-white no-underline transition hover:-translate-y-0.5"
-          >Conoce StreamCP Pro</a
-        ><a
-          href="https://clientes.servistream.net/index.php?rp=/store/streaming-tv"
-          class="ui-button min-h-10 w-auto text-[14px] font-semibold inline-flex items-center justify-center rounded-full border-1 border-white/25 bg-white/8 px-8 font-[var(--fuente-principal)] text-white no-underline backdrop-blur transition hover:bg-white/15"
-          >Ver planes</a>
-      </div>
-    </header>
-
-    <div class="relative mx-auto mt-20 max-w-4xl">
-      <div class="tv-panel-glow absolute -inset-10 rounded-[3rem] blur-3xl">
-      </div>
-      <div
-        class="relative overflow-hidden rounded-[1.8rem] border border-white/20 bg-[#171717]/70 p-2 shadow-[0_32px_90px_rgb(0_0_0_/_40%),inset_0_1px_0_rgb(255_255_255_/_13%)] backdrop-blur-md sm:p-3"
-      >
-        <img
-          height="1720"
-          width="3024"
-          decoding="async"
-          src="/img/tv-streaming/panel-streamcp-pro.webp"
-          alt="Panel StreamCP Pro con canales, espectadores, ancho de banda y estado de emisión"
-          class="w-full rounded-[1.3rem]"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </div>
-      <div
-        class="tv-status-card absolute -bottom-8 right-[4%] hidden items-center gap-4 rounded-2xl border border-white/20 p-5 shadow-xl backdrop-blur-xl lg:flex"
-      >
-        <span
-          class="tv-status-icon grid size-12 place-items-center rounded-xl text-white"
-          ><MaterialIcon name="wifi" size={27} /></span
-        ><div>
-          <p class="font-[var(--fuente-principal)] text-sm text-white/65">
-            Estado de emisión
-          </p><p
-            class="font-[var(--fuente-principal)] text-lg font-bold text-white"
-          >
-            Señal activa
-          </p>
-        </div>
-      </div>
+<main class="tv-hero" aria-labelledby="tv-title" data-reveal-ignore>
+  <header class="relative z-10 mx-auto max-w-5xl px-5 text-center">
+    <p data-section-kicker class="rise">StreamCP Pro</p>
+    <h1 id="tv-title" class="rise" style="--i:1">Tu señal de TV,<br />en todas partes.</h1>
+    <p class="rise mx-auto mt-6 max-w-2xl text-lg leading-relaxed" style="--i:2">
+      Emite en vivo, programa contenido y administra tu canal profesional con StreamCP Pro.
+    </p>
+    <div class="rise mt-8 flex flex-wrap justify-center gap-3" style="--i:3">
+      <a href="#planes" class="btn btn-accent tv-buy">Lanzar mi canal desde $20/mes <MaterialIcon name="arrow_forward" size={17} class="icon-go" /></a>
+      <a href="#funciones" class="btn btn-glass glass">Ver el panel por dentro</a>
     </div>
-  </section>
+    <ul class="rise mx-auto mt-6 flex flex-wrap justify-center max-sm:w-fit max-sm:flex-col gap-x-6 gap-y-2 text-sm text-ink-2" style="--i:4">
+      {facts.map((fact) => <li class="flex items-center gap-2"><MaterialIcon name="check" size={15} stroke={2} class="text-accent" />{fact}</li>)}
+    </ul>
+  </header>
+
+  <div class="tv-scene" data-tv-tilt>
+    <div class="tv-halo" aria-hidden="true"></div>
+    <div class="tv-panel">
+      <img src="/img/tv-streaming/streamcp-hero.webp" width="2000" height="900" alt="Resumen de StreamCP Pro: espectadores, público de la semana y emisión en curso" loading="eager" fetchpriority="high" decoding="async" />
+    </div>
+
+    <div class="tv-chip tv-chip-left glass" data-grow aria-hidden="true">
+      <p>Simulcast</p>
+      {platforms.map((platform, index) => (
+        <div style={`--i:${index}`}><MaterialIcon name={platform.icon} size={18} /><span>{platform.name}</span><i class="switch"><b></b></i></div>
+      ))}
+    </div>
+    <div class="tv-chip tv-chip-right glass" data-grow aria-hidden="true">
+      <p><span class="live-dot"></span>En emisión</p>
+      <div class="tv-now">
+        <svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice">
+          <g class="show show-1">
+            <rect width="160" height="90" fill="#1a2130" />
+            <g class="globe" fill="none" stroke="rgb(255 255 255 / .16)" stroke-width="1.5"><circle cx="112" cy="36" r="30" /><ellipse cx="112" cy="36" rx="13" ry="30" /><path d="M82 36H142M87 20H137M87 52H137" /></g>
+            <g class="host"><circle cx="58" cy="35" r="10" fill="#e9ebef" /><path d="M36 74V64Q36 49 58 49T80 64V74Z" fill="#e9ebef" /><path d="M58 50L54.500 55L58 69L61.500 55Z" fill="rgb(var(--accent))" /></g>
+            <rect y="70" width="160" height="20" fill="#0c0f16" />
+            <g class="lower"><rect x="10" y="66" width="66" height="13" rx="3" fill="rgb(var(--accent))" /><rect x="16" y="71" width="40" height="3" rx="1.500" fill="#14100d" /></g>
+          </g>
+          <g class="show show-2">
+            <rect width="160" height="90" fill="#0d1016" />
+            <path class="ray ray-1" d="M38 -4L6 84H62Z" fill="rgb(var(--accent) / .5)" /><path class="ray ray-2" d="M122 -4L98 84H154Z" fill="rgb(255 255 255 / .24)" />
+            <circle cx="80" cy="36" r="7" fill="#e9ebef" /><path d="M68 74V58Q68 46 80 46T92 58V74Z" fill="#e9ebef" /><path d="M89 48L95 40" stroke="#e9ebef" stroke-width="4" stroke-linecap="round" /><circle cx="96.500" cy="38" r="2.800" fill="rgb(var(--accent))" />
+            <g class="fans" fill="#2a3240">{Array.from({ length: 11 }, (_, i) => <circle cx={4 + i * 15} cy={88 - (i % 3) * 2.500} r="9" />)}</g>
+          </g>
+          <g class="show show-3">
+            <rect width="160" height="90" fill="#263043" /><circle class="sol" cx="108" cy="42" r="14" fill="rgb(var(--accent))" />
+            <path class="far" d="M-20 72L22 34L50 58L84 26L124 62L150 44L190 74V92H-20Z" fill="#46536a" /><path class="near" d="M-20 80Q20 58 62 74T140 68T200 78V94H-20Z" fill="#151b26" />
+            <g class="birds" fill="none" stroke="#e9ebef" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M30 24Q34 19 37 24Q40 19 44 24" /><path d="M48 32Q51 28 53.500 32Q56 28 59 32" /></g>
+          </g>
+        </svg>
+      </div>
+      <span class="titles">{programs.map((name, i) => <b style={`--i:${i}`}>{name}</b>)}</span>
+      <span class="parts">{programs.map((_, i) => <i class={`part-${i + 1}`}></i>)}</span>
+    </div>
+  </div>
 </main>
 
 <style>
-  .tv-hero-aura {
-    background:
-      radial-gradient(ellipse at 50% 12%, rgb(var(--service-accent) / .5), transparent 42%),
-      radial-gradient(circle at 74% 44%, rgb(var(--service-accent) / .32), transparent 25%);
+  .tv-hero { padding: 9rem 0 3rem; }
+  .rise { animation: rise .9s cubic-bezier(.2, .8, .2, 1) calc(var(--i, 0) * .09s) both; }
+  .tv-buy { min-height: 52px; padding-inline: 1.6rem; font-size: 1.0625rem; }
+
+  /* El panel entra tumbado y se endereza con el desplazamiento (--p va de 0 a 1). */
+  .tv-scene { position: relative; width: min(100% - 2.5rem, 78rem); margin: 3.5rem auto 0; perspective: 1700px; --p: 0; }
+  .tv-halo { position: absolute; inset: -4% 4% 18%; background: radial-gradient(ellipse, rgb(var(--accent) / .42), transparent 68%); filter: blur(46px); }
+  .tv-panel { position: relative; overflow: hidden; border-radius: 26px; box-shadow: 0 0 0 1px rgb(var(--ink) / .12), 0 -20px 90px -30px rgb(var(--accent) / .5); transform: rotateX(calc((1 - var(--p)) * 26deg)) scale(calc(.93 + var(--p) * .07)); transform-origin: 50% 100%; will-change: transform; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+  .tv-panel img { display: block; width: 100%; height: auto; }
+
+  .tv-chip { position: absolute; z-index: 2; display: grid; gap: .7rem; width: 14.5rem; padding: 1.1rem 1.2rem; border-radius: 22px; color: rgb(var(--ink)); font-size: .875rem; --tint-a: .74; animation: float 7s ease-in-out infinite; }
+  .tv-chip p { display: flex; align-items: center; gap: .6rem; color: rgb(var(--ink)); font-weight: 600; }
+  .tv-chip div { display: flex; align-items: center; gap: .6rem; }
+  .tv-chip-left { bottom: 24%; left: -1.5rem; }
+  .tv-chip-right { top: 20%; right: -1.5rem; animation-delay: -3.5s; }
+  .switch { width: 34px; height: 20px; margin-left: auto; padding: 3px; border-radius: 20px; background: rgb(var(--accent)); }
+  .switch b { display: block; width: 14px; height: 14px; border-radius: 50%; background: #fff; transform: translateX(14px); }
+  .tv-now { overflow: hidden; border-radius: 13px; aspect-ratio: 16 / 9; }
+  .tv-now svg { display: block; width: 100%; height: 100%; }
+  .show-2, .show-3 { opacity: 0; }
+  .titles { display: grid; font-weight: 500; line-height: 1.3; }
+  .titles b { grid-area: 1 / 1; font-weight: inherit; }
+  .titles b:not(:first-child) { opacity: 0; }
+  .parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .parts i { height: 4px; overflow: hidden; border-radius: 4px; background: rgb(var(--ink) / .16); }
+  .parts i::before { display: block; height: 100%; border-radius: inherit; background: rgb(var(--accent)); transform: scaleX(0); transform-origin: left; content: ""; }
+  .parts .part-1::before { transform: scaleX(.6); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .is-in .switch { animation: switch-on 7s ease calc(var(--i) * .5s) infinite; }
+    .is-in .switch b { animation: knob 7s cubic-bezier(.4, 1.3, .5, 1) calc(var(--i) * .5s) infinite; }
+    /* Un solo ciclo de 12 s gobierna imagen, título y avance: tres programas de 4 s. */
+    .is-in .show-2 { animation: show-2 12s linear infinite; }
+    .is-in .show-3 { animation: show-3 12s linear infinite; }
+    .is-in .titles b { opacity: 0; animation: title 12s cubic-bezier(.3, .7, .3, 1) calc(var(--i) * 4s) infinite; }
+    .is-in .part-1::before { animation: part-1 12s linear infinite; }
+    .is-in .part-2::before { animation: part-2 12s linear infinite; }
+    .is-in .part-3::before { animation: part-3 12s linear infinite; }
+    .is-in .host { animation: nod 1.6s ease-in-out infinite alternate; }
+    .is-in .globe ellipse { transform-box: fill-box; transform-origin: center; animation: spin 4s ease-in-out infinite alternate; }
+    .is-in .lower { animation: lower 12s cubic-bezier(.2, .8, .2, 1) infinite; }
+    .is-in .ray { transform-box: fill-box; transform-origin: 50% 0; animation: ray 2.2s ease-in-out infinite alternate; }
+    .is-in .ray-2 { animation-duration: 1.8s; animation-direction: alternate-reverse; }
+    .is-in .fans circle { animation: hop .5s ease-in-out infinite alternate; }
+    .is-in .fans circle:nth-child(2n) { animation-delay: -.25s; }
+    .is-in .fans circle:nth-child(3n) { animation-delay: -.4s; }
+    .is-in .sol { animation: rise-sun 12s linear infinite; }
+    .is-in .far { animation: pan-far 12s linear infinite; }
+    .is-in .near { animation: pan-near 12s linear infinite; }
+    .is-in .birds { animation: fly 12s linear infinite; }
   }
-  .tv-hero-particles { background-image: radial-gradient(rgb(var(--service-accent) / .8) 1px, transparent 1.5px); }
-  .tv-primary-action,
-  .tv-status-icon { background: rgb(var(--service-accent)); }
-  .tv-primary-action { box-shadow: 0 14px 34px rgb(var(--service-accent) / .30); }
-  .tv-primary-action:hover { background: color-mix(in srgb, rgb(var(--service-accent)) 82%, black); }
-  .tv-panel-glow { background: rgb(var(--service-accent) / .20); }
-  .tv-status-card { background: rgb(23 23 23 / .85); }
+  @media (prefers-reduced-motion: reduce) { .tv-scene { --p: 1 !important; } }
+  @media (max-width: 1360px) { .tv-chip-left { left: .75rem; } .tv-chip-right { right: .75rem; } }
+  @media (max-width: 820px) {
+    .tv-hero { padding-top: 7.5rem; }
+    .tv-scene { width: calc(100% - 1.5rem); margin-top: 2.5rem; padding-bottom: 7.5rem; }
+    .tv-chip-left { bottom: 0; left: .5rem; }
+    .tv-chip-right { top: auto; right: .5rem; bottom: 1.5rem; width: 9rem; }
+    .tv-chip-left { width: 12rem; padding-inline: .9rem; font-size: .8125rem; }
+  }
+  @media (max-width: 640px) {
+    .tv-panel { aspect-ratio: 1.05; border-radius: 20px; }
+    .tv-panel img { width: auto; max-width: none; height: 118%; margin-left: -39.4%; }
+  }
+  @media (max-width: 380px) { .tv-chip-right { display: none; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+  @keyframes switch-on { 0%, 14% { background: rgb(var(--ink) / .2); } 20%, 94% { background: rgb(var(--accent)); } 100% { background: rgb(var(--ink) / .2); } }
+  @keyframes knob { 0%, 14% { transform: none; } 20%, 94% { transform: translateX(14px); } 100% { transform: none; } }
+  @keyframes show-2 { 0%, 31% { opacity: 0; } 35%, 70% { opacity: 1; } 71%, 100% { opacity: 0; } }
+  @keyframes show-3 { 0%, 64.5% { opacity: 0; } 68.5%, 96% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes title { 0% { opacity: 0; transform: translateY(9px); } 3.5%, 30% { opacity: 1; transform: none; } 33.3%, 100% { opacity: 0; transform: translateY(-9px); } }
+  @keyframes part-1 { 0% { transform: scaleX(0); } 33.3%, 97% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+  @keyframes part-2 { 0%, 33.3% { transform: scaleX(0); } 66.6%, 97% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+  @keyframes part-3 { 0%, 66.6% { transform: scaleX(0); } 97% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+  @keyframes nod { to { transform: translateY(1.5px); } }
+  @keyframes spin { from { transform: scaleX(.35); } to { transform: scaleX(1.9); } }
+  @keyframes lower { 0%, 5% { transform: translateX(-90px); } 11%, 96% { transform: none; } 97%, 100% { transform: translateX(-90px); } }
+  @keyframes ray { from { transform: rotate(-9deg); } to { transform: rotate(11deg); } }
+  @keyframes hop { to { transform: translateY(-3.5px); } }
+  @keyframes rise-sun { 0%, 62% { transform: translateY(20px); } 100% { transform: translateY(-14px); } }
+  @keyframes pan-far { 0%, 62% { transform: translateX(6px); } 100% { transform: translateX(-6px); } }
+  @keyframes pan-near { 0%, 62% { transform: translateX(14px); } 100% { transform: translateX(-14px); } }
+  @keyframes fly { 0%, 62% { transform: translate(-20px, 8px); } 100% { transform: translate(60px, -6px); } }
 </style>
+
+<script>
+  const scene = document.querySelector<HTMLElement>('[data-tv-tilt]');
+  if (scene) {
+    let queued = false;
+    const tilt = () => {
+      queued = false;
+      const box = scene.getBoundingClientRect(), view = window.innerHeight;
+      scene.style.setProperty('--p', Math.max(0, Math.min(1, (view * .82 - box.top) / (view * .62))).toFixed(3));
+    };
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(tilt); } };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask, { passive: true });
+    tilt();
+  }
+</script>

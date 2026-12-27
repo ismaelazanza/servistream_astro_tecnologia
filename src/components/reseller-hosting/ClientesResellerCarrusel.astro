@@ -11,21 +11,21 @@ const topReviews = reviews.slice(0, 4);
 const bottomReviews = reviews.slice(2);
 ---
 
-<section class="overflow-hidden bg-white py-20 sm:py-28" aria-labelledby="clients-title">
-  <header class="mx-auto w-[min(100%-2.5rem,62rem)] text-center sm:w-[min(100%-4rem,62rem)]">
-    <h2 id="clients-title" class="text-[var(--h-negro)]">Mira cómo crecen nuestros clientes</h2>
-    <p class="mt-5 text-[#3f3e44]">Conoce las experiencias de quienes ya hacen crecer su negocio con Reseller Hosting de Servistream.</p>
+<section class="overflow-hidden bg-page py-20 sm:py-28" aria-labelledby="clients-title">
+  <header class="mx-auto max-w-3xl px-5 text-center">
+    <h2 id="clients-title">Mira cómo crecen nuestros clientes</h2>
+    <p class="mt-5 text-lg leading-relaxed">Conoce las experiencias de quienes ya hacen crecer su negocio con Reseller Hosting de Servistream.</p>
   </header>
 
-  <div class="mt-14 grid gap-8" aria-label="Testimonios de clientes">
+  <div class="mt-12 grid gap-5" aria-label="Testimonios de clientes">
     <div class="marquee" data-marquee>
       <div class="marquee-track marquee-right">
-        {[...topReviews, ...topReviews].map((review) => <article class="review-card"><p class="text-sm text-[#8a8b91]">{review.time}</p><h3>{review.title}</h3><p class="review-text">{review.text}</p><div class="mt-auto flex items-center gap-3"><span class="grid size-12 place-items-center rounded-full bg-[#e5f3ff] font-[var(--fuente-principal)] text-sm font-medium text-[#1769ef]">{review.initials}</span><div><p class="font-[var(--fuente-principal)] text-sm font-medium text-[#34343b]">{review.name}</p><p class="mt-1 text-sm tracking-[.12em] text-[#1ab35c]">★★★★★</p></div></div></article>)}
+        {[...topReviews, ...topReviews].map((review) => <article class="review-card panel"><p class="text-sm text-ink-2">{review.time}</p><h3>{review.title}</h3><p class="review-text">{review.text}</p><div class="mt-auto flex items-center gap-3"><span class="grid size-12 place-items-center rounded-full bg-chip text-sm font-medium text-accent-ink">{review.initials}</span><div><p class="text-sm font-medium text-ink">{review.name}</p><p class="mt-1 text-sm tracking-[.12em] text-accent">★★★★★</p></div></div></article>)}
       </div>
     </div>
     <div class="marquee" data-marquee>
       <div class="marquee-track marquee-left">
-        {[...bottomReviews, ...bottomReviews].map((review) => <article class="review-card"><p class="text-sm text-[#8a8b91]">{review.time}</p><h3>{review.title}</h3><p class="review-text">{review.text}</p><div class="mt-auto flex items-center gap-3"><span class="grid size-12 place-items-center rounded-full bg-[#eef8ef] font-[var(--fuente-principal)] text-sm font-medium text-[#16a85c]">{review.initials}</span><div><p class="font-[var(--fuente-principal)] text-sm font-medium text-[#34343b]">{review.name}</p><p class="mt-1 text-sm tracking-[.12em] text-[#1ab35c]">★★★★★</p></div></div></article>)}
+        {[...bottomReviews, ...bottomReviews].map((review) => <article class="review-card panel"><p class="text-sm text-ink-2">{review.time}</p><h3>{review.title}</h3><p class="review-text">{review.text}</p><div class="mt-auto flex items-center gap-3"><span class="grid size-12 place-items-center rounded-full bg-chip text-sm font-medium text-accent-ink">{review.initials}</span><div><p class="text-sm font-medium text-ink">{review.name}</p><p class="mt-1 text-sm tracking-[.12em] text-accent">★★★★★</p></div></div></article>)}
       </div>
     </div>
   </div>
@@ -33,15 +33,14 @@ const bottomReviews = reviews.slice(2);
 
 <style>
   .marquee { overflow: hidden; width: 100%; }
-  .marquee-track { display: flex; width: max-content; gap: 1.5rem; padding: .15rem .75rem; animation-duration: 38s; animation-timing-function: linear; animation-iteration-count: infinite; will-change: transform; }
+  .marquee-track { display: flex; width: max-content; gap: 1.25rem; padding: .15rem .75rem; animation-duration: 38s; animation-timing-function: linear; animation-iteration-count: infinite; will-change: transform; }
   .marquee-right { animation-name: move-right; transform: translateX(-50%); }
   .marquee-left { animation-name: move-left; }
   .marquee:hover .marquee-track, .marquee-track:focus-within { animation-play-state: paused; }
-  .review-card { display: flex; width: min(28rem, calc(100vw - 3rem)); min-height: 20rem; flex-direction: column; border: 1px solid #e5e5e8; border-radius: 1.75rem; background: #fff; padding: 2rem; box-shadow: 0 8px 25px rgb(26 47 76 / 4%); font-family: var(--fuente-principal); }
-  .review-card h3 { margin-top: 1.7rem; color: #14151a; font-size: 1.5rem; font-weight: 700; line-height: 1.16; }
-  .review-text { margin-top: 1.3rem; color: #34353b; font-size: 1rem; line-height: 1.55; }
+  .review-card { display: flex; width: min(25rem, calc(100vw - 3rem)); min-height: 17rem; flex-direction: column; padding: 1.75rem; }
+  .review-card h3 { margin-top: 1rem; font-size: 1.25rem; }
+  .review-text { margin: .75rem 0 1.5rem; line-height: 1.55; }
   @keyframes move-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @keyframes move-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
   @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; transform: none; flex-wrap: wrap; width: auto; justify-content: center; } .marquee-track > :nth-child(n + 5) { display: none; } }
-  @media (max-width: 640px) { .marquee-track { gap: 1rem; } .review-card { min-height: 18rem; padding: 1.5rem; } }
 </style>

@@ -1,5 +1,5 @@
 ---
-import MaterialIcon from '../MaterialIcon.astro';
+import PlanGrid from '../PlanGrid.astro';
 
 const plans = [
   {
@@ -57,101 +57,29 @@ const plans = [
     ],
   },
 ];
+
+const largest = Math.max(...plans.map((plan) => parseInt(plan.features[0].label)));
+const cards = plans.map((plan) => ({
+  name: plan.name,
+  description: plan.subtitle,
+  price: plan.price,
+  period: '',
+  oldPrice: plan.oldPrice,
+  tag: plan.saving,
+  note: plan.description,
+  featured: plan.featured,
+  href: plan.href,
+  level: parseInt(plan.features[0].label) / largest,
+  groups: [{ items: plan.features.filter((feature) => feature.included).map((feature) => feature.label) }],
+}));
 ---
 
-<section id="wordpress-hosting" class="bg-[#f4f6f7] px-5 py-16 sm:px-8 lg:px-12 lg:py-24" aria-labelledby="wordpress-pricing-title">
-  <div class="mx-auto container">
-    <div class="mb-12 max-w-[44rem]">
-      <p data-section-kicker id="wordpress-pricing-title" class="text-left">Planes WordPress</p>
-      <h2 class="mt-4">Elige el rendimiento que necesita tu sitio.</h2>
-    </div>
-
-    <div class="grid gap-6 lg:grid-cols-3 lg:gap-8">
-      {plans.map((plan) => (
-        <article
-          class:list={[
-            'flex min-h-[44rem] flex-col rounded-[2rem] px-8 py-9 sm:px-10 lg:px-11 lg:py-12',
-            plan.featured ? 'bg-[#5614ff] text-white' : 'bg-[#f4f6f7] text-[#26333d]',
-          ]}
-        >
-          <header>
-            <h3 class:list={[
-              'font-[var(--fuente-principal)] text-[clamp(1.8rem,2.2vw,2.35rem)] leading-none font-black tracking-[-.04em]',
-              plan.featured ? 'text-[#62eff3]' : 'text-[#26333d]',
-            ]}>
-              {plan.name}
-            </h3>
-            <p class:list={[
-              'mt-4 font-[var(--fuente-principal)] leading-tight',
-              plan.featured ? 'text-white/90' : 'text-[#52616b]',
-            ]}>
-              {plan.subtitle}
-            </p>
-          </header>
-
-          <div class="mt-10">
-            <p class:list={[
-              'font-[var(--fuente-principal)] text-lg leading-none line-through',
-              plan.featured ? 'text-white/58' : 'text-[#7d878e]',
-            ]}>
-              {plan.oldPrice}
-            </p>
-            <strong class:list={[
-              'mt-3 block font-[var(--fuente-principal)] text-[48px] leading-[.78] font-black tracking-[-.05em]',
-              plan.featured ? 'text-[#62eff3]' : 'text-[#26333d]',
-            ]}>
-              {plan.price}
-            </strong>
-            <span class:list={[
-              'mt-6 inline-flex rounded-full px-4 py-2 font-[var(--fuente-principal)] text-base leading-none font-bold',
-              plan.featured ? 'bg-white/18 text-white' : 'bg-[#e8edf0] text-[#52616b]',
-            ]}>
-              {plan.saving}
-            </span>
-          </div>
-
-          <p class:list={[
-            'mt-10 font-[var(--fuente-principal)]',
-            plan.featured ? 'text-white' : 'text-[#45535d]',
-          ]}>
-            {plan.description}
-          </p>
-
-          <ul class="mt-10 grid list-none gap-1 p-0">
-            {plan.features.map((feature) => (
-              <li class:list={[
-                'flex items-start gap-1 font-[var(--fuente-principal)] leading-[-0.2rem]',
-                feature.included
-                  ? plan.featured ? 'text-white' : 'text-[#45535d]'
-                  : plan.featured ? 'text-white/45' : 'text-[#8b949a]',
-              ]}>
-                <MaterialIcon
-                  name={feature.included ? 'ic:baseline-check' : 'close'}
-                  size={20}
-                  class:list={[
-                    'mt-px shrink-0',
-                    feature.included ? 'text-[#5a11ff]': 'text-[#8b949a]',
-                    plan.featured && feature.included ? 'text-[#62eff3]' : '',
-                  ]}
-                />
-                {feature.label}
-              </li>
-            ))}
-          </ul>
-
-          <a
-            class:list={[
-              'ui-button min-h-10 w-auto text-[14px] font-semibold mt-8 inline-flex   items-center justify-center rounded-[1.35rem] px-8 font-[var(--fuente-principal)]  no-underline transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4',
-              plan.featured
-                ? 'bg-white text-[#26333d] hover:bg-[#62eff3] focus-visible:outline-white'
-                : 'bg-[#5614ff] text-white hover:bg-[#26333d] focus-visible:outline-[#5614ff]',
-            ]}
-            href={plan.href}
-          >
-            {plan.buttonLabel}
-          </a>
-        </article>
-      ))}
-    </div>
+<section id="wordpress-hosting" class="scroll-mt-20 py-20 sm:py-28" aria-labelledby="wordpress-pricing-title">
+  <div class="container">
+    <header class="mb-12 max-w-2xl">
+      <p data-section-kicker>Planes WordPress</p>
+      <h2 id="wordpress-pricing-title">Elige el rendimiento que necesita tu sitio.</h2>
+    </header>
+    <PlanGrid plans={cards} cta={plans[0].buttonLabel} icon="speed" />
   </div>
 </section>

@@ -1,5 +1,5 @@
 ---
-import MaterialIcon from "../MaterialIcon.astro";
+import PlanGrid from '../PlanGrid.astro';
 
 const planes = [
   {
@@ -64,144 +64,35 @@ const baseFeatures = [
   "Transferencia ilimitada",
   "Transmite hasta 2080p",
 ];
+
+const largest = Math.max(...planes.map((plan) => parseInt(plan.viewers)));
+const cards = planes.map((plan) => ({
+  name: plan.name,
+  description: plan.description,
+  price: `$${plan.price}`,
+  note: 'Activación en unas horas',
+  badge: plan.featured ? 'Más completo' : plan.cloud ? undefined : 'Solo en vivo',
+  tone: plan.cloud ? undefined : ('info' as const),
+  featured: plan.featured,
+  href: plan.href,
+  level: parseInt(plan.viewers) / largest,
+  groups: [{
+    title: 'Características incluidas:',
+    items: [plan.viewers, ...baseFeatures, ...(plan.storage ? [plan.storage] : []), plan.panel],
+  }],
+  footnote: 'App Android',
+}));
 ---
 
-<section
-  id="planes"
-  class="relative overflow-hidden bg-[#171717] py-20 text-white sm:py-32"
-  aria-labelledby="plans-title"
->
-  <div
-    class="tv-plans-aura pointer-events-none absolute left-1/2 top-[35%] h-120 w-[min(100%,100rem)] -translate-x-1/2"
-  >
-  </div>
-  <div
-    class="relative mx-auto w-[min(100%-2.5rem,106rem)] sm:w-[min(100%-4rem,106rem)]"
-  >
-    <header data-tv-reveal class="mx-auto max-w-4xl text-center">
-      <p data-section-kicker class="text-[#be64ff]">PLANES TV STREAMING</p><h2
-        id="plans-title"
-        class="mt-6 text-white leading-[.94]"
-      >
-        Una señal profesional a tu medida
-      </h2><p
-        class="tv-plans-copy mx-auto mt-6 max-w-3xl font-[var(--fuente-principal)] leading-relaxed text-[#d0bbdf]"
-      >
-        Elige la capacidad ideal para alojar y transmitir tu contenido de video
-        con una <br /> infraestructura preparada para crecer.
+<section id="planes" class="scroll-mt-20 py-20 sm:py-28" aria-labelledby="plans-title">
+  <div class="mx-auto w-[min(100%-2.5rem,var(--site-width))]">
+    <header class="mx-auto mb-12 max-w-3xl text-center">
+      <p data-section-kicker>Planes TV Streaming</p>
+      <h2 id="plans-title">Una señal profesional a tu medida</h2>
+      <p class="mt-5 text-lg leading-relaxed">
+        Elige la capacidad ideal para alojar y transmitir tu contenido de video con una infraestructura preparada para crecer.
       </p>
     </header>
-    <div data-streaming-plan-grid class="mt-16 grid gap-5 sm:grid-cols-2 xl:grid-cols-5 xl:gap-4">
-      {
-        planes.map((plan) => (
-          <article
-            data-tv-reveal
-            class:list={[
-              "tv-plan relative flex min-h-155 flex-col rounded-[1.6rem]  p-6 shadow-[inset_0_1px_0_rgb(255_255_255_/_12%)] backdrop-blur-md sm:p-7",
-              plan.cloud
-                ? "border-[#cc85ff]/6 bg-[linear-gradient(155deg,rgba(115,57,157,.6),rgba(23,23,23,.84))] shadow-[0_18px_48px_rgb(157_54_230_/_18%),inset_0_1px_0_rgb(255_255_255_/_16%)]"
-                : "border-white/6 bg-[linear-gradient(155deg,rgba(45,34,52,.58),rgba(23,23,23,.8))]",
-            ]}
-          >
-            {plan.featured && (
-              <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-[#ba5aff] px-4 py-1 font-[var(--fuente-principal)] text-xs font-bold whitespace-nowrap text-white shadow-[0_8px_24px_rgb(186_90_255_/_40%)]">
-                MÁS COMPLETO
-              </span>
-            )}
-            <div>
-              <>
-                <p class="min-h-12 bg-[linear-gradient(90deg,#cc84ff,#ec86cf)] bg-clip-text font-[var(--fuente-principal)] text-xl font-bold leading-tight text-transparent">
-                  {plan.name}
-                </p>
-                <p class="mt-2 min-h-11 font-[var(--fuente-principal)] text-sm leading-snug text-[#d4bde5]">
-                  {plan.description}
-                </p>
-              </>
-            </div>
-            <>
-              <div class="mt-8 flex items-end gap-1">
-                <>
-                  <span class="text-6xl leading-none ">
-                    ${plan.price}
-                  </span>
-                  <span class="mb-1.5 font-[var(--fuente-principal)] text-lg text-[#d8c7e5]">
-                    /mes
-                  </span>
-                </>
-              </div>
-              <p class="mt-3 font-[var(--fuente-principal)] text-sm text-[#e0c6f2]">
-                Activación en unas horas
-              </p>
-            </>
-            <a
-              href={plan.href}
-              class:list={[
-                "ui-button min-h-10 w-auto text-[14px] font-semibold mt-7 flex  items-center justify-center gap-2 rounded-full font-sans   text-white no-underline transition hover:-translate-y-0.5",
-                plan.featured
-                  ? "border-[#c36eff] bg-[#b956ff] shadow-[0_10px_28px_rgb(180_75_255_/_30%)] hover:bg-[#c068ff]"
-                  : "border-[#ca7fff]/60 bg-white/8 hover:bg-white/15",
-              ]}
-            >
-              Realizar Pedido
-              <MaterialIcon name="arrow_forward" size={17} />
-            </a>
-            <div class="mt-7 border-t border-white/10 pt-7">
-              <>
-                <p class="font-[var(--fuente-principal)] text-sm font-bold text-white">
-                  Características incluidas:
-                </p>
-                <ul
-                  class="mt-5 space-y-3 font-[var(--fuente-principal)] text-[.94rem] leading-snug text-[#d4c3e0]"
-                  role="list"
-                >
-                  <li class="flex mb-0 gap-2">
-                    <MaterialIcon
-                      name="check"
-                      size={18}
-                      class="shrink-0 text-[#d191ff]"
-                    />
-                    {plan.viewers}
-                  </li>
-                  {baseFeatures.map((feature) => (
-                    <li class="flex mb-0 gap-2">
-                      <MaterialIcon
-                        name="check"
-                        size={18}
-                        class="shrink-0 text-[#d191ff]"
-                      />
-                      {feature}
-                    </li>
-                  ))}
-                  {plan.storage && (
-                    <li class="flex mb-0 gap-2">
-                      <MaterialIcon
-                        name="check"
-                        size={18}
-                        class="shrink-0 text-[#d191ff]"
-                      />
-                      {plan.storage}
-                    </li>
-                  )}
-                  <li class="flex gap-2">
-                    <MaterialIcon
-                      name="check"
-                      size={18}
-                      class="shrink-0 text-[#d191ff]"
-                    />
-                    {plan.panel}
-                  </li>
-                </ul>
-              </>
-            </div>
-            <div class="mt-auto pt-7 font-[var(--fuente-principal)] text-xs text-[#c9aedc]">
-              <span class="mr-2 inline-flex items-center gap-1">
-                <MaterialIcon name="smartphone" size={15} />
-                App Android
-              </span>
-            </div>
-          </article>
-        ))
-      }
-    </div>
+    <PlanGrid plans={cards} cta="Realizar Pedido" icon="live_tv" />
   </div>
 </section>

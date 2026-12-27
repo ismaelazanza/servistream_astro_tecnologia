@@ -1,5 +1,7 @@
 ---
-const tickerItems = ['HOSTING', 'RADIO Y TV', 'STREAMING', 'DOMINIOS', 'SERVIDORES', 'VPS'];
+import MaterialIcon from './MaterialIcon.astro';
+
+const tickerItems = ['Hosting', 'Radio y TV', 'Streaming', 'Dominios', 'Servidores', 'VPS'];
 
 const aboutLinks = [
   ['Hosting', '/web-hosting'],
@@ -20,15 +22,15 @@ const serviceLinks = [
 ];
 ---
 
-<footer data-reveal-ignore class="footer-negro overflow-hidden bg-(--bg-footer) font-[var(--fuente-principal)] text-white">
-  <div class="py-6 sm:py-8" aria-label="Nuestros servicios destacados">
+<footer data-reveal-ignore class="on-dark overflow-hidden bg-page">
+  <div class="border-y border-line py-7" aria-label="Nuestros servicios destacados">
     <div class="ticker flex w-max" data-footer-ticker>
       {[0, 1].map((copy) => (
         <div class="flex shrink-0 items-center" aria-hidden={copy === 1 ? 'true' : undefined}>
-          {tickerItems.map((item) => (
+          {[...tickerItems, ...tickerItems].map((item) => (
             <>
-              <span class="whitespace-nowrap px-5 text-[clamp(1.45rem,3vw,2rem)] font-bold tracking-[0.035em] sm:px-9">{item}</span>
-              <span class="grid size-9 shrink-0 place-items-center rounded-full border border-white/65 text-lg font-light text-white/80 sm:size-4" aria-hidden="true"></span>
+              <span class="whitespace-nowrap px-7 text-[clamp(1.35rem,2.4vw,1.9rem)] font-semibold tracking-[-.02em] text-ink">{item}</span>
+              <span class="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
             </>
           ))}
         </div>
@@ -36,70 +38,85 @@ const serviceLinks = [
     </div>
   </div>
 
-  <div class="mx-auto w-[min(100%-2rem,102rem)] px-2 pb-7 pt-14 sm:px-6 sm:pb-10 sm:pt-20 lg:px-10 lg:pt-28">
-    <div class="grid gap-14 lg:grid-cols-[minmax(13rem,1.15fr)_2.2fr] lg:gap-20">
-      <div>
-        <img height="52" width="200" decoding="async" class="h-auto w-36 sm:w-40" src="/img/logo_servistream_2026_blanco.svg" alt="Servistream" loading="lazy" />
-      </div>
+  <div class="footer-body mx-auto w-[min(100%-2.5rem,var(--site-width))]">
+    <a class="footer-call" href="tel:+593991220769">
+      <span>
+        <h2>Quiere realizar una llamada</h2>
+        <p class="mt-2">Llámanos de lunes a viernes, de 9:00 a 18:00.</p>
+      </span>
+      <span class="footer-number">
+        (+593) 0991220769
+        <span class="footer-dial" aria-hidden="true"><MaterialIcon name="phone" size={22} /></span>
+      </span>
+    </a>
 
-      <div>
-        <div class="grid gap-10 sm:grid-cols-2 xl:grid-cols-[1fr_1fr_1.25fr] xl:gap-14">
-          <section>
-            <p class="mb-6 text-sm text-white/30">Hosting</p>
-            <ul class="space-y-3.5 text-[1rem] text-white/75">
-              {aboutLinks.map(([label, href]) => <li><a class="footer-link" href={href}>{label}</a></li>)}
-            </ul>
-          </section>
-
-          <section>
-            <p class="mb-6 text-sm text-white/30">Streaming</p>
-            <ul class="space-y-3.5 text-[1rem] text-white/75">
-              {serviceLinks.map(([label, href]) => <li><a class="footer-link" href={href}>{label}</a></li>)}
-            </ul>
-          </section>
-
-          <section class="sm:col-span-2 xl:col-span-1">
-            <p class="mb-6 text-sm text-white/30">Información de contacto</p>
-            <address class="space-y-4 text-[1rem] not-italic leading-7 text-white/70">
-              <p class="flex gap-3 text-white/75"><span>D:</span><span>Loja, Ecuador<br />Dir.: Estancia Norte</span></p>
-              <p class="flex gap-3 text-white/75"><span>C:</span><a class="footer-link" href="mailto:soporte@servistream.net">soporte@servistream.net</a></p>
-              <p class="flex gap-3 text-white/75"><span>T:</span><a class="footer-link border-b border-dashed border-white/20 pb-1" href="tel:+593991220769">(+593) 0991220769</a></p>
-            </address>
-          </section>
-        </div>
-
-        <div class="mt-16 max-w-4xl sm:mt-20">
-          <h2 class="font-[var(--fuente-principal)] text-[var(--h-negro)] text-lg font-medium">Quiere realizar una llamada</h2>
-          <p class="mt-1 text-sm text-white/30">Llámanos de lunes a viernes, de 9:00 a 18:00.</p>
-          <a class="group mt-7 flex items-center border-b border-white/20 pb-3 text-2xl font-light text-white/30 transition-colors hover:border-white/50 hover:text-white sm:text-3xl" href="tel:+593991220769">
-            <span>(+593) 0991220769</span>
-            <span class="ml-auto text-3xl transition-transform duration-300 group-hover:translate-x-2" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
+    <div class="footer-columns">
+      <a class="footer-brand" href="/" aria-label="Servistream, página de inicio">
+        <img height="52" width="200" decoding="async" class="h-auto w-44" src="/img/logo_servistream_2026_blanco.svg" alt="Servistream" loading="lazy" />
+      </a>
+      <section>
+        <p class="footer-title">Hosting</p>
+        <ul class="footer-list">
+          {aboutLinks.map(([label, href]) => <li><a class="footer-link" href={href}>{label}</a></li>)}
+        </ul>
+      </section>
+      <section>
+        <p class="footer-title">Streaming</p>
+        <ul class="footer-list footer-list--split">
+          {serviceLinks.map(([label, href]) => <li><a class="footer-link" href={href}>{label}</a></li>)}
+        </ul>
+      </section>
+      <section>
+        <p class="footer-title">Información de contacto</p>
+        <address class="footer-list not-italic">
+          <p class="flex gap-3 text-ink"><MaterialIcon name="map_pin" size={18} class="mt-1 text-accent" /><span>Loja, Ecuador<br />Dir.: Estancia Norte</span></p>
+          <p class="flex gap-3"><MaterialIcon name="email" size={18} class="mt-1 text-accent" /><a class="footer-link" href="mailto:soporte@servistream.net">soporte@servistream.net</a></p>
+          <p class="flex gap-3"><MaterialIcon name="phone" size={18} class="mt-1 text-accent" /><a class="footer-link" href="tel:+593991220769">(+593) 0991220769</a></p>
+        </address>
+      </section>
     </div>
 
-    <div class="mt-20 grid items-end gap-10 sm:mt-28 lg:grid-cols-[1.15fr_1fr_auto]">
-      <a class="font-[var(--fuente-secundaria)] text-[clamp(3.5rem,8vw,8rem)] leading-[.72] tracking-[-.065em] text-white" href="/" aria-label="Servistream, página de inicio">Servistream</a>
-      <p class="text-sm text-white/30 lg:text-center">© Servistream 2014 - {new Date().getFullYear()}. Todos los derechos reservados</p>
-      <div class="flex gap-7 text-sm text-white/70">
-      </div>
-    </div>
+    <p class="footer-legal">© Servistream 2014 - {new Date().getFullYear()}. Todos los derechos reservados</p>
+    <div class="footer-wordmark" aria-hidden="true"><span>Servistream</span></div>
   </div>
 </footer>
 
 <style>
-  .ticker {
-    will-change: transform;
-    animation: footer-marquee 32s linear infinite;
-  }
-  .footer-link { transition: color 180ms ease; }
-  .footer-link:hover, .footer-link:focus-visible { color: #fff; }
-  .footer-link:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
+  .ticker { will-change: transform; animation: footer-marquee 60s linear infinite; }
+  @keyframes footer-marquee { to { transform: translate3d(-50%, 0, 0); } }
 
-  @keyframes footer-marquee {
-    from { transform: translate3d(0, 0, 0); }
-    to { transform: translate3d(-50%, 0, 0); }
-  }
+  .footer-body { position: relative; isolation: isolate; }
+  .footer-body::before { position: absolute; z-index: -1; right: -20%; bottom: -14rem; left: -20%; height: 34rem; background: radial-gradient(closest-side, rgb(var(--accent) / .26), transparent); content: ""; pointer-events: none; }
 
+  .footer-call { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: clamp(3rem, 5.5vw, 5rem) 0; color: rgb(var(--ink)); text-decoration: none; }
+  .footer-call h2 { font-size: clamp(1.6rem, 2.6vw, 2.25rem); }
+  .footer-call p { color: rgb(var(--ink-2)); }
+  .footer-number { display: flex; flex-shrink: 0; align-items: center; gap: 1.25rem; font-size: clamp(1.6rem, 2.6vw, 2.25rem); font-weight: 600; letter-spacing: -.02em; white-space: nowrap; }
+  .footer-dial { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: rgb(var(--accent)); color: #14100d; transition: transform .35s cubic-bezier(.3, 1.4, .4, 1); }
+  .footer-call:hover .footer-dial { transform: scale(1.1) rotate(-12deg); }
+
+  .footer-columns { display: grid; grid-template-columns: 1.15fr .8fr 1.35fr auto; gap: 3rem; padding: clamp(2.5rem, 4vw, 3.5rem) 0 clamp(3rem, 5vw, 4.5rem); border-top: 1px solid rgb(var(--line)); }
+  .footer-brand { align-self: start; }
+  .footer-title { margin-bottom: 1.1rem; color: rgb(var(--ink-2)); font-size: .875rem; }
+  .footer-list { display: grid; align-content: start; gap: .7rem 2rem; font-size: 1rem; line-height: 1.6; }
+  .footer-list--split { grid-template-rows: repeat(4, auto); grid-auto-columns: max-content; grid-auto-flow: column; }
+  .footer-link { color: rgb(var(--ink)); text-decoration: none; transition: color .18s; }
+  .footer-link:hover { color: rgb(var(--accent)); }
+
+  .footer-legal { color: rgb(var(--ink-2)); font-size: .875rem; }
+  /* La marca cierra la página a todo el ancho y se hunde en el borde inferior. */
+  .footer-wordmark { height: 14cqw; margin-top: 1rem; overflow: hidden; user-select: none; }
+  .footer-body { container-type: inline-size; }
+  .footer-wordmark span { display: block; margin-left: -.05em; background: linear-gradient(rgb(var(--ink) / .3), rgb(var(--ink) / .03) 78%); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 19.2cqw; font-weight: 600; line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+
+  @media (max-width: 1023px) {
+    .footer-columns { grid-template-columns: 1fr 1.5fr auto; gap: 2.5rem 2rem; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 719px) {
+    .footer-call { flex-direction: column; align-items: flex-start; }
+    .footer-number { width: 100%; justify-content: space-between; }
+    .footer-columns { grid-template-columns: 1fr; }
+    .footer-list--split { grid-auto-columns: 1fr; }
+  }
 </style>

@@ -9,24 +9,34 @@ const groups = [
 ];
 ---
 
-<section class="overflow-hidden bg-[radial-gradient(circle_at_0%_55%,#dceaff_0,transparent_34%),radial-gradient(circle_at_100%_45%,#fff3fb_0,transparent_35%),#fff] py-20 sm:py-28" aria-labelledby="features-title" data-reseller-features>
-  <div class="mx-auto container">
-    <h2 id="features-title" class="mx-auto text-center text-[var(--h-negro)]">Todos los planes incluyen mucho más</h2>
-    <div class="mx-auto mt-12 max-w-6xl overflow-x-auto rounded-full bg-[#eef4ff] p-2 [scrollbar-width:none]">
-      <div class="grid min-w-[46rem] grid-cols-4 gap-1" role="tablist" aria-label="Categorías de características">
-        {groups.map((group, index) => <button id={`tab-${group.id}`} class:list={['ui-button min-h-10 w-auto text-[14px] font-semibold feature-tab  rounded-full px-6 py-4 font-[var(--fuente-principal)]   transition sm:px-9 ', index === 0 ? 'bg-white text-[#1769ef] shadow-[0_4px_12px_rgb(23_105_239_/_20%)]' : 'text-[#33343a] hover:text-[#1769ef]']} type="button" role="tab" aria-selected={index === 0 ? 'true' : 'false'} aria-controls={`panel-${group.id}`} data-feature-tab={group.id}>{group.label}</button>)}
-      </div>
+<section class="py-20 sm:py-28" aria-labelledby="features-title" data-reseller-features>
+  <div class="container">
+    <h2 id="features-title" class="text-center">Todos los planes incluyen mucho más</h2>
+    <div class="tabs mx-auto mt-10" role="tablist" aria-label="Categorías de características">
+      {groups.map((group, index) => (
+        <button id={`tab-${group.id}`} type="button" role="tab" aria-selected={index === 0 ? 'true' : 'false'} aria-controls={`panel-${group.id}`} data-feature-tab={group.id}>{group.label}</button>
+      ))}
     </div>
-    <div class="mt-14 rounded-[2rem] bg-white p-7 shadow-[0_20px_58px_rgb(38_84_155_/_9%)] sm:p-12 lg:p-16">
-      {groups.map((group, index) => <div id={`panel-${group.id}`} role="tabpanel" aria-labelledby={`tab-${group.id}`} hidden={index !== 0} data-feature-panel={group.id}>
-        <h3 class="mb-9 font-[var(--fuente-principal)] text-xl font-bold text-[#15161b] sm:text-2xl">{group.label}</h3>
-        <ul class="grid gap-x-10 gap-y-2 font-[var(--fuente-principal)]  text-[#202126] sm:grid-cols-2 sm:text-[16px] lg:grid-cols-4" aria-label={group.label}>
-          {group.items.map((item) => <li class="flex items-start gap-3"><MaterialIcon name="check" size={22} class="mt-0.5 shrink-0 text-[#20b962]" /><span>{item}</span></li>)}
-        </ul>
-      </div>)}
+    <div class="panel mt-8 p-7 sm:p-10">
+      {groups.map((group, index) => (
+        <div id={`panel-${group.id}`} class="feature-panel" role="tabpanel" aria-labelledby={`tab-${group.id}`} hidden={index !== 0} data-feature-panel={group.id}>
+          <h3 class="mb-7 text-xl">{group.label}</h3>
+          <ul class="grid gap-x-8 gap-y-3.5 text-[.9375rem] text-ink sm:grid-cols-2 lg:grid-cols-4" aria-label={group.label}>
+            {group.items.map((item) => <li class="flex items-start gap-2.5"><MaterialIcon name="check" size={17} class="mt-0.5 text-accent" /><span>{item}</span></li>)}
+          </ul>
+        </div>
+      ))}
     </div>
   </div>
 </section>
+
+<style>
+  .tabs { display: flex; width: fit-content; max-width: 100%; gap: 4px; padding: 5px; overflow-x: auto; border: 1px solid rgb(var(--line)); border-radius: 99px; background: rgb(var(--card)); scrollbar-width: none; }
+  .tabs button { flex-shrink: 0; min-height: 42px; padding: 0 1.4rem; border-radius: 99px; color: rgb(var(--ink-2)); font-size: .9375rem; font-weight: 500; cursor: pointer; transition: background-color .25s, color .25s; }
+  .tabs button:hover { color: rgb(var(--ink)); }
+  .tabs button[aria-selected="true"] { background: rgb(var(--ink)); color: rgb(var(--bg)); }
+  .feature-panel { animation: roll .4s cubic-bezier(.2, .8, .2, 1); }
+</style>
 
 <script>
   document.querySelectorAll('[data-reseller-features]').forEach((section) => {
@@ -37,10 +47,6 @@ const groups = [
       tabs.forEach((item) => {
         const active = item === tab;
         item.setAttribute('aria-selected', String(active));
-        item.classList.toggle('bg-white', active);
-        item.classList.toggle('text-[#1769ef]', active);
-        item.classList.toggle('shadow-[0_4px_12px_rgb(23_105_239_/_20%)]', active);
-        item.classList.toggle('text-[#33343a]', !active);
       });
       panels.forEach((panel) => { panel.hidden = panel.getAttribute('data-feature-panel') !== selected; });
     }));

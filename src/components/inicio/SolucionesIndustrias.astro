@@ -35,44 +35,34 @@ const categories = [
 ];
 ---
 
-<section class="overflow-hidden bg-[#23252b] text-white" aria-labelledby="solutions-title">
-  <div class="mx-auto w-[min(100%-2rem,118rem)] px-2 py-20 sm:px-6 sm:py-28 lg:px-10 lg:py-36">
-    <div class="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start lg:gap-20">
-      <p data-section-kicker class="flex items-center gap-3 text-(--h-blanco)">
-        <span class="size-2.5 rounded-full bg-[#03b99a]"></span>
-        Por qué elegirnos
-      </p>
-
+<section class="on-dark bg-page py-20 sm:py-28" aria-labelledby="solutions-title">
+  <div class="mx-auto w-[min(100%-2.5rem,var(--site-width))]">
+    <div class="grid gap-x-16 gap-y-6 lg:grid-cols-[1.1fr_1fr] lg:items-end">
       <div>
-        <h2 id="solutions-title" class="text-[clamp(2.5rem,4vw,4.5rem)] leading-none tracking-[-.045em] text-[var(--h-blanco)]">
-          Soluciones que impulsan tu negocio<span class="text-[#03b99a]">.</span>
-        </h2>
-        <p class="mt-8 max-w-3xl font-[var(--fuente-principal)] text-base leading-relaxed text-white/80 sm:text-lg">
-          Combinamos infraestructura, experiencia y soporte para ayudarte a construir una presencia digital rápida, estable y preparada para crecer.
-          <a class="ml-1 border-b border-white/60 pb-1 text-white transition-colors hover:border-[#03b99a] hover:text-[#03b99a]" href="/#servicios">Ver todos los servicios</a>
-        </p>
+        <p data-section-kicker>Por qué elegirnos</p>
+        <h2 id="solutions-title" class="max-w-2xl">Soluciones que impulsan tu negocio.</h2>
       </div>
+      <p class="max-w-2xl text-lg leading-relaxed">
+        Combinamos infraestructura, experiencia y soporte para ayudarte a construir una presencia digital rápida, estable y preparada para crecer.
+        <a class="ml-1 text-ink underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent" href="/#servicios">Ver todos los servicios</a>
+      </p>
     </div>
 
-    <div class="mt-20 grid sm:grid-cols-2 lg:mt-24 lg:grid-cols-3 xl:grid-cols-6">
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {categories.map((category) => (
-        <article class="group flex min-h-100 flex-col border-t border-white/20 px-5 py-7 transition-colors hover:bg-white/4 sm:border-l sm:border-t-0 lg:min-h-96 lg:px-6">
-          <h3 class="font-[var(--fuente-principal)] text-lg text-white">{category.title}</h3>
-
-          <MaterialIcon
-            name={category.icon}
-            size={64}
-            class="mt-12 text-white/80 transition-all duration-300 group-hover:-translate-y-1 group-hover:text-[#00b285]"
-          />
-
-          <ul class="mt-auto space-y-2 font-[var(--fuente-principal)] text-sm leading-relaxed text-white/75">
+        <article class="panel panel-link glow glow-row flex min-h-60 flex-col p-7">
+          <div class="flex items-center gap-4">
+            <span class="icon-tile"><MaterialIcon name={category.icon} size={20} /></span>
+            <h3 class="text-lg">{category.title}</h3>
+          </div>
+          <ul class="mt-auto pt-10 text-[.9375rem] leading-relaxed text-ink-2">
             {category.items.map((item) => <li>{item}</li>)}
           </ul>
         </article>
       ))}
     </div>
 
-    <p class="mt-16 text-center font-[var(--fuente-principal)] text-sm text-white/75 lg:mt-24">
+    <p class="mt-10 text-center text-sm">
       * Todos nuestros servicios tienen conexión de 1 Gbps lo que garantiza una experiencia óptima para tus usuarios.
     </p>
   </div>

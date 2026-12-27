@@ -1,112 +1,45 @@
 ---
-import MaterialIcon from '../MaterialIcon.astro';
-
+const marquee = 'Online Desarrollo Agencia Desarrollo Agencia Desarrollo Agencia Desarrollo'.split(' ');
 ---
 
-<header class="bg-[#ffffff]">
-  <div class="container mx-auto grid grid-cols-1 items-center gap-4 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:px-12">
-    <div class="hidden lg:block"></div>
-    <div class="max-w-3xl lg:justify-self-end">
-      <h1 class="font-[var(--fuente-principal)] text-[clamp(1.65rem,4.5vw,2.65rem)] leading-[1.14] font-medium text-[var(--parrafo-negro)]">
-        Diseño y desarrollo de páginas web para empresas y organizaciones en Ecuador.
-      </h1>
-    </div>
-  </div>
+<header class="relative overflow-hidden pb-10 pt-14 sm:pt-20">
+  <div class="page-glow" aria-hidden="true"></div>
+  <h1 class="relative mx-auto w-[min(100%-2.5rem,62rem)] text-center">
+    Diseño y desarrollo de páginas web para empresas y organizaciones en Ecuador.
+  </h1>
 </header>
 
-<section>
-  <img height="755" width="1920" decoding="async" class="block min-h-64 w-full object-cover sm:min-h-80 lg:min-h-112" src="/img/pagina-web/backweb.avif" alt="Equipo desarrollando una solución web" loading="lazy">
-</section>
+<div class="mx-auto w-[min(100%-2.5rem,var(--site-width))]">
+  <img height="755" width="1920" decoding="async" class="block min-h-72 w-full rounded-card object-cover lg:min-h-112" src="/img/pagina-web/backweb.avif" alt="Equipo desarrollando una solución web" loading="eager" />
+</div>
 
-<section class="bg-[#23252a]">
-  <div class="container mx-auto grid grid-cols-1 gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-x-20 lg:gap-y-14 lg:px-12 lg:py-25">
-    <p class="text-[clamp(1.25rem,3vw,4rem)] leading-[1.02] text-[var(--parrafo-blanco)]">
-      Si está buscando un especialista para construir un proyecto digital significativo, puede comunicarse con nosotros.
-    </p>
-    <p class="max-w-2xl font-[var(--fuente-principal)] leading-[1.65] text-[var(--parrafo-blanco)] sm:text-lg">
-      Si usted es una agencia de desarrollo que busca subcontratar el trabajo de diseño, una empresa que busca un diseñador o un equipo de trabajo, una agencia de marketing que necesita una página de destino, una startup que quiere lanzar una aplicación o una empresa que planea cambiar su marca o rediseñar su sitio web, realizamos cualquier reto con los brazos abiertos.
-    </p>
-    <div class="flex items-end gap-3">
-      <p class="text-6xl leading-none font-semibold tracking-[-.07em] text-[var(--parrafo-blanco)] sm:text-8xl">
-        15
+<section class="on-dark mt-20 overflow-hidden bg-page py-20 sm:py-28">
+  <div class="mx-auto grid w-[min(100%-2.5rem,var(--site-width))] gap-5 lg:grid-cols-[1.4fr_1fr]">
+    <div class="panel glow flex min-h-104 flex-col justify-between gap-12 p-8 sm:p-12" data-reveal>
+      <p class="text-[clamp(1.6rem,3vw,2.7rem)] font-semibold leading-[1.12] tracking-[-.026em] text-ink">
+        Si está buscando un especialista para construir un proyecto digital significativo, puede comunicarse con nosotros.
       </p>
-      <p class="flex max-w-28 items-end pb-1 font-[var(--fuente-principal)] text-sm leading-tight text-[var(--parrafo-blanco)] sm:pb-2.5 sm:text-base">
-        Años de Experiencia
+      <p class="max-w-3xl leading-relaxed">
+        Si usted es una agencia de desarrollo que busca subcontratar el trabajo de diseño, una empresa que busca un diseñador o un equipo de trabajo, una agencia de marketing que necesita una página de destino, una startup que quiere lanzar una aplicación o una empresa que planea cambiar su marca o rediseñar su sitio web, realizamos cualquier reto con los brazos abiertos.
       </p>
     </div>
-    <article class="min-w-0 overflow-hidden lg:self-end" aria-label="Agencia de desarrollo online">
-      <div class="scroll text4" aria-hidden="true">
-        <div>
-          Online <span>Desarrollo * </span> Agencia <span>Desarrollo * </span> Agencia <span>Desarrollo * </span> Agencia <span>Desarrollo * </span>
-        </div>
-        <div>
-          Online <span>Desarrollo * </span> Agencia <span>Desarrollo * </span> Agencia <span>Desarrollo * </span> Agencia <span>Desarrollo * </span>
-        </div>
-      </div>
-    </article>
+    <div class="panel flex min-h-72 flex-col p-8 sm:p-12" data-reveal>
+      <p class="mt-auto text-[clamp(6rem,13vw,10.5rem)] font-semibold leading-[.8] tracking-[-.045em] text-ink tabular-nums" data-count>15</p>
+      <p class="mt-6 text-lg">Años de Experiencia</p>
+    </div>
+  </div>
+  <div class="web-marquee mt-16" role="img" aria-label="Agencia de desarrollo online">
+    <div aria-hidden="true">
+      {[...marquee, ...marquee].map((word) => <span class:list={{ dim: word === 'Desarrollo' }}>{word}<i></i></span>)}
+    </div>
   </div>
 </section>
 
 <style>
-  .scroll {
-  display: flex;
-  width: 100%;
-
-  
-  > div {
-    font-weight: 900;
-    font-size: clamp(2rem, 7vw, 4em);
-    white-space: nowrap;
-    color: #fff;
-    animation: animate 40s -40s linear infinite;
-    will-change: transform;
-    
-    &:nth-child(2) {
-      animation: animate2 40s -20s linear infinite;
-    }
-  }
-  
-  span {
-    -webkit-text-stroke: 4px #fff;
-    color: #00000000;
-  }
-}
-
-.text1 {
-  transform: rotate(30deg) translate(-200px, 200px);
-}
-
-.text2 {
-  transform: rotate(-25deg) translate(-200px, 120px);
-}
-
-.text3 {
-  transform: rotate(25deg) translate(-200px, 300px);
-}
-
-.text3 {
-  transform: rotate(-2deg) translate(-200px, -150px);
-}
-
-.text5 {
-  transform: rotate(5deg) translate(-200px, 250px);
-}
-
-@keyframes animate {
-  0% {
-    transform: translateX(100%);
-  }
-  100% {
-    transform: translateX(-100%);
-  }
-}
-
-@keyframes animate2 {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-200%);
-  }
-}
+  .web-marquee > div { display: flex; width: max-content; animation: slide 46s linear infinite; }
+  .web-marquee:hover > div { animation-play-state: paused; }
+  .web-marquee span { display: flex; align-items: center; color: rgb(var(--ink)); font-size: clamp(2.6rem, 7vw, 6rem); font-weight: 600; line-height: 1.15; letter-spacing: -.035em; white-space: nowrap; }
+  .web-marquee .dim { color: rgb(var(--edge)); }
+  .web-marquee i { width: 12px; height: 12px; margin-inline: 2.2rem; border-radius: 50%; background: rgb(var(--accent)); }
+  @keyframes slide { to { transform: translateX(-50%); } }
 </style>

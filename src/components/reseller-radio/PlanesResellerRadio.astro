@@ -1,5 +1,6 @@
 ---
-import MaterialIcon from "../MaterialIcon.astro";
+import PlanGrid from '../PlanGrid.astro';
+import MaterialIcon from '../MaterialIcon.astro';
 
 const plans = [
   {
@@ -77,201 +78,30 @@ const plans = [
     ],
   },
 ];
+
+const cards = plans.map((plan) => ({
+  name: plan.name,
+  description: plan.label,
+  price: plan.price,
+  badge: plan.popular ? 'Más elegido' : undefined,
+  featured: plan.popular,
+  href: plan.href,
+  level: (parseInt(plan.features[2].replace('.', '')) || 1000) / 1000,
+  groups: [{ title: 'Características incluidas:', items: plan.features }],
+}));
 ---
 
-<section
-  id="planes"
-  class="reseller-plans relative overflow-hidden bg-[#171717] py-20 text-white sm:py-28"
-  aria-labelledby="reseller-plans-title"
->
-  <div
-    class="reseller-plans-aura pointer-events-none absolute inset-x-0 top-0 h-[46rem] [mask-image:linear-gradient(to_bottom,black_0%,black_45%,transparent_100%)]"
-  >
-  </div>
-  <svg
-    class="reseller-signal-lines pointer-events-none absolute left-0 top-[14rem] h-[52rem] w-full opacity-90"
-    viewBox="0 0 1800 800"
-    preserveAspectRatio="none"
-    aria-hidden="true"
-    ><defs
-      ><linearGradient id="reseller-beam" x1="0" x2="1"
-        ><stop stop-color="#26ffe9" stop-opacity="0"></stop><stop
-          offset=".12"
-          stop-color="#4dffed"
-          stop-opacity=".65"></stop><stop
-          offset=".55"
-          stop-color="#43ffec"
-          stop-opacity=".9"></stop><stop
-          offset="1"
-          stop-color="#6cfff0"
-          stop-opacity=".12"></stop></linearGradient
-      ><filter id="reseller-glow"
-        ><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter
-      ></defs
-    ><g fill="none" stroke="url(#reseller-beam)" stroke-linecap="round"
-      ><path
-        class="reseller-signal-glow"
-        d="M-120 230 C190 280 325 425 640 435 S1200 380 1920 610"
-        stroke-width="1.5"
-        filter="url(#reseller-glow)"></path><path
-        class="reseller-signal-path"
-        d="M-120 230 C190 280 325 425 640 435 S1200 380 1920 610"
-        stroke-width="1.2"></path><path
-        class="reseller-signal-path reseller-signal-path--slow"
-        d="M-80 260 C220 310 380 455 700 470 S1260 420 1900 650"
-        stroke-width="1.2"></path><path
-        class="reseller-signal-path reseller-signal-path--reverse"
-        d="M-90 294 C210 340 410 495 750 505 S1290 465 1920 682"
-        stroke-width="1"></path></g
-    ></svg
-  >
-  <div class="relative mx-auto container px-5 sm:px-8">
-    <header class="mx-auto max-w-5xl text-center">
-      <p data-section-kicker class="mt-10 text-[#9cfff5]">RESELLER RADIO STREAMING</p><h1
-        id="reseller-plans-title"
-        class="mt-6 text-[60px] leading-[.92] text-[var(--h-blanco)]"
-      >
-        Convierte tu experiencia en <br class="hidden sm:block" />un negocio de
-        radio online
-      </h1><p
-        class="mx-auto mt-7 max-w-3xl font-[var(--fuente-principal)] leading-relaxed text-[#c4d5d3]"
-      >
-        Crea y administra radios para tus clientes bajo tu propia marca.
-        Nosotros cuidamos la infraestructura; tú haces crecer tu negocio.
-      </p><a
-        href="https://clientes.servistream.net/index.php?rp=/store/streaming-reseller-radio/streaming-smart"
-        class="ui-button min-h-10 w-auto text-[14px] font-semibold mt-9 inline-flex  items-center justify-center rounded-full border-1 border-white/20 bg-white/10 px-6 font-[var(--fuente-principal)]  text-white no-underline transition hover:-translate-y-0.5 hover:bg-white/15"
-        >Comenzar como reseller <MaterialIcon
-          name="arrow_forward"
-          size={19}
-          class="ml-2"
-        /></a>
-    </header><div
-      data-streaming-plan-grid
-      class="relative mt-24 grid gap-6 md:grid-cols-2 xl:grid-cols-4 xl:items-stretch"
-    >
-      {
-        plans.map((plan) => (
-          <article
-            class:list={[
-              "reseller-plan-card relative flex min-h-full flex-col rounded-3xl border border-white/7 p-6 font-[var(--fuente-principal)] backdrop-blur-[3px]",
-              plan.featured
-                ? "bg-[linear-gradient(145deg,rgba(54,112,106,.42),rgba(23,23,23,.22))]"
-                : "",
-            ]}
-          >
-            {plan.popular && (
-              <span class="absolute -top-4 left-1/2 z-20 -translate-x-1/2 rounded-full bg-[#57ffee] px-4 py-1 text-xs font-bold text-[#171717]">
-                MÁS ELEGIDO
-              </span>
-            )}
-
-            <p class="mt-1 text-sm text-[#ddeae9]">{plan.name}</p>
-            <>
-              <p class="mt-7 text-[clamp(3rem,2vw,5rem)] leading-none text-white">
-                {plan.price}
-                <span class="ml-2 text-base tracking-normal text-[#b3c4c2]">
-                  /mes
-                </span>
-              </p>
-              <p class="mt-3 text-sm font-semibold text-[#9cfff5]">
-                {plan.label}
-              </p>
-              <a
-                href={plan.href}
-                class:list={[
-                  "ui-button min-h-10 w-auto text-[14px] font-semibold mt-10 flex  items-center justify-center rounded-full border-1 no-underline transition hover:-translate-y-0.5",
-                  plan.featured
-                    ? "border-[#57ffee] bg-[#48f7e6] text-[#171717] hover:bg-[#38ecda]"
-                    : "border-white/20 bg-white/10 text-white hover:bg-white/15",
-                ]}
-              >
-                Elegir este plan
-              </a>
-              <div class="my-10 border-t border-white/10" />
-              <p class="text-xs font-semibold text-white">
-                Características incluidas:
-              </p>
-              <ul
-                class="mt-6 grid gap-1 text-sm font-light text-[#c0d0ce]"
-                role="list"
-              >
-                {plan.features.map((feature) => (
-                  <li class="flex gap-3">
-                    <MaterialIcon
-                      name="check"
-                      size={19}
-                      class="shrink-0 text-[#82fff3]"
-                    />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </>
-          </article>
-        ))
-      }
-    </div>
+<section id="planes" class="relative overflow-hidden pb-20 pt-36 sm:pb-28 sm:pt-44" aria-labelledby="reseller-plans-title">
+  <div class="page-glow" aria-hidden="true"></div>
+  <div class="relative mx-auto w-[min(100%-2.5rem,var(--site-width))]">
+    <header class="mx-auto mb-12 max-w-4xl text-center">
+      <p data-section-kicker>Reseller Radio Streaming</p>
+      <h1 id="reseller-plans-title">Convierte tu experiencia en un negocio de radio online</h1>
+      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed">Crea y administra radios para tus clientes bajo tu propia marca. Nosotros cuidamos la infraestructura; tú haces crecer tu negocio.</p>
+      <a href="https://clientes.servistream.net/index.php?rp=/store/streaming-reseller-radio/streaming-smart" class="btn btn-accent mt-8">
+        Comenzar como reseller <MaterialIcon name="arrow_forward" size={17} class="icon-go" />
+      </a>
+    </header>
+    <PlanGrid plans={cards} cta="Elegir este plan" icon="podcasts" />
   </div>
 </section>
-
-<style>
-  .reseller-signal-path {
-    stroke-dasharray: 24 38;
-    animation: reseller-signal-flow 12s linear infinite;
-  }
-  .reseller-signal-glow {
-    stroke-dasharray: 16 52;
-    animation: reseller-signal-flow 10s linear infinite;
-  }
-  .reseller-signal-path--slow {
-    animation-duration: 18s;
-  }
-  .reseller-signal-path--reverse {
-    animation-duration: 15s;
-    animation-direction: reverse;
-  }
-  .reseller-plan-card {
-    overflow: visible;
-    transition:
-      transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-      border-color 0.35s ease,
-      box-shadow 0.35s ease;
-  }
-  .reseller-plan-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    background: radial-gradient(
-      20rem circle at var(--surface-x, 50%) var(--surface-y, 0%),
-      rgb(var(--service-accent) / 0.22),
-      transparent 58%
-    );
-    transition: opacity 0.35s ease;
-  }
-  .reseller-plan-card:hover {
-    transform: translateY(-8px);
-    border-color: rgb(var(--service-accent) / 0.48);
-    box-shadow: 0 26px 54px rgb(var(--service-accent) / 0.20);
-  }
-  .reseller-plan-card:hover::before {
-    opacity: 1;
-  }
-  @keyframes reseller-signal-flow {
-    to {
-      stroke-dashoffset: -248;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .reseller-signal-path,
-    .reseller-signal-glow {
-      animation: none;
-    }
-    .reseller-plan-card {
-      transition: none;
-    }
-  }
-</style>

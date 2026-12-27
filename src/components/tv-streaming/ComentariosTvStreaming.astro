@@ -41,99 +41,26 @@ const comentarios = [
 ];
 ---
 
-<section
-  class="relative overflow-hidden bg-[#171717] py-20 text-white sm:py-32"
-  aria-labelledby="comments-title"
->
-  <div
-    class="pointer-events-none absolute inset-x-0 top-35 h-60 opacity-70"
-    aria-hidden="true"
-  >
-    <svg
-      viewBox="0 0 1600 300"
-      class="tv-comments-lines size-full"
-      preserveAspectRatio="none"
-      fill="none"
-      ><path
-        d="M-80 20C180 210 370 280 690 174C995 74 1170 174 1680 90"
-        class="tv-comments-line"
-        stroke-opacity=".65"
-        stroke-width="2"></path><path
-        d="M-30 55C200 240 420 255 690 195C1020 125 1235 220 1650 112"
-        class="tv-comments-line"
-        stroke-opacity=".42"
-        stroke-width="2"></path><path
-        d="M-40 0C270 185 505 230 750 145C1010 55 1260 165 1660 55"
-        class="tv-comments-line"
-        stroke-opacity=".32"
-        stroke-width="1.5"></path></svg
-    >
-  </div>
-  <div
-    class="tv-comments-aura pointer-events-none absolute left-1/2 top-0 h-100 w-[min(100%,105rem)] -translate-x-1/2"
-  >
-  </div>
-  <div
-    class="relative mx-auto w-[min(100%-2.5rem,106rem)] sm:w-[min(100%-4rem,106rem)]"
-  >
-    <header data-tv-reveal class="mx-auto max-w-4xl text-center">
-      <p data-section-kicker class="text-[#be64ff]">EXPERIENCIAS STREAMCP PRO</p><h2
-        id="comments-title"
-        class="mt-6 text-white leading-[.94]"
-      >
-        Una comunidad que sigue transmitiendo
-      </h2><p class="mx-auto mt-6 max-w-3xl leading-relaxed text-white/75">
-        Conoce lo que los equipos de producción valoran al administrar sus
-        canales de TV online.
-      </p>
+<section class="py-20 sm:py-28" aria-labelledby="comments-title">
+  <div class="mx-auto w-[min(100%-2.5rem,var(--site-width))]">
+    <header class="mx-auto mb-12 max-w-3xl text-center">
+      <p data-section-kicker>Experiencias StreamCP Pro</p>
+      <h2 id="comments-title">Una comunidad que sigue transmitiendo</h2>
+      <p class="mt-5 text-lg leading-relaxed">Conoce lo que los equipos de producción valoran al administrar sus canales de TV online.</p>
     </header>
-    <div class="mt-16 columns-1 gap-7 md:columns-2 xl:columns-3">
-      {
-        comentarios.map((comentario, index) => (
-          <article
-            data-tv-reveal
-            class:list={[
-              "tv-comment mb-7 break-inside-avoid rounded-[1.5rem] border border-white/12  p-7  backdrop-blur-md sm:p-9",
-              index === 1 || index === 4
-                ? ""
-                : "",
-            ]}
-          >
-            <MaterialIcon
-              name="format-quote-rounded"
-              size={28}
-              class="text-[#c573ff]"
-            />
-            <blockquote class="mt-5 text-[0.9rem] leading-relaxed tracking-[-.025em] text-[#f4e4ff]">
-              {comentario.text}
-            </blockquote>
-            <footer class="mt-8 flex items-center gap-3 border-t border-white/10 pt-6">
-              <>
-                <span class="grid size-10 place-items-center rounded-full border border-[#c97eff]/35 text-[#dcaaff]">
-                  <MaterialIcon name={comentario.icon} size={20} />
-                </span>
-                <div>
-                  <>
-                    <p class="font-[var(--fuente-principal)] text-[0.7rem] text-white font-extrabold">
-                      {comentario.author}
-                    </p>
-                    <p class="mt-0.5 font-[var(--fuente-principal)] text-sm text-[#c6aed8]">
-                      {comentario.context}
-                    </p>
-                  </>
-                </div>
-              </>
-            </footer>
-          </article>
-        ))
-      }
+    <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+      {comentarios.map((comentario) => (
+        <article class="panel panel-link flex flex-col p-7">
+          <blockquote class="mb-8 leading-relaxed text-ink">{comentario.text}</blockquote>
+          <footer class="mt-auto flex items-center gap-3.5">
+            <span class="icon-tile"><MaterialIcon name={comentario.icon} size={19} /></span>
+            <div>
+              <p class="text-sm font-semibold text-ink">{comentario.author}</p>
+              <p class="text-sm">{comentario.context}</p>
+            </div>
+          </footer>
+        </article>
+      ))}
     </div>
   </div>
 </section>
-
-<style>
-  .tv-comments-aura {
-    background: radial-gradient(ellipse at top, rgb(var(--service-accent) / .27), transparent 66%);
-  }
-  .tv-comments-line { stroke: rgb(var(--service-accent)); }
-</style>

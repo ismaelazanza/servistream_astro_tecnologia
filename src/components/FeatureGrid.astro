@@ -1,0 +1,33 @@
+---
+/** Rejilla de ventajas con icono circular, como las tarjetas del panel. */
+import MaterialIcon from './MaterialIcon.astro';
+
+interface Props {
+  id: string;
+  kicker?: string;
+  title: string;
+  description?: string;
+  items: { icon: string; title: string; text: string }[];
+  center?: boolean;
+}
+const { id, kicker, title, description, items, center = false } = Astro.props;
+---
+
+<section class="py-20 sm:py-28" aria-labelledby={id}>
+  <div class="mx-auto w-[min(100%-2.5rem,var(--site-width))]">
+    <header class:list={['mb-12 max-w-3xl', { 'mx-auto text-center': center }]}>
+      {kicker && <p data-section-kicker>{kicker}</p>}
+      <h2 id={id}>{title}</h2>
+      {description && <p class="mt-5 text-lg leading-relaxed">{description}</p>}
+    </header>
+    <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      {items.map((item) => (
+        <article class="panel panel-link flex min-h-56 flex-col p-6">
+          <span class="icon-tile"><MaterialIcon name={item.icon} size={20} /></span>
+          <h3 class="mt-12">{item.title}</h3>
+          <p class="mt-2 text-[.9375rem] leading-relaxed">{item.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

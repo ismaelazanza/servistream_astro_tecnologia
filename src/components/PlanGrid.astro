@@ -1,0 +1,158 @@
+---
+/** Cuadros de planes de todo el sitio: mismas filas alineadas, muesca con icono y barra de capacidad. */
+import MaterialIcon from './MaterialIcon.astro';
+
+export interface Plan {
+  name: string;
+  description?: string;
+  price: string;
+  oldPrice?: string;
+  annual?: string;
+  period?: string;
+  annualPeriod?: string;
+  /** Texto breve bajo el precio. */
+  note?: string;
+  /** Aviso que solo aparece con el pago anual. */
+  annualNote?: string;
+  tag?: string;
+  badge?: string;
+  featured?: boolean;
+  /** Tiñe el cuadro de azul para distinguir otra familia de planes. */
+  tone?: 'info';
+  href: string;
+  /** Capacidad frente al plan mayor, de 0 a 1. */
+  level?: number;
+  groups: { title?: string; items: string[] }[];
+  footnote?: string;
+}
+
+interface Props {
+  plans: Plan[];
+  cta: string;
+  icon?: string;
+  billing?: [string, string];
+  class?: string;
+}
+
+const { plans, cta, icon = 'dns', billing, class: className } = Astro.props;
+const hasLevel = plans.some((plan) => plan.level);
+const hasFoot = plans.some((plan) => plan.footnote);
+const rows = 4 + (hasLevel ? 1 : 0) + (hasFoot ? 1 : 0);
+---
+
+<div class:list={['plan-set', className]} data-billing-scope>
+  {billing && (
+    <div class="mb-10 flex justify-center">
+      <div class="seg" role="group" aria-label="Frecuencia de facturación">
+        <button type="button" aria-pressed="true" data-billing="monthly">{billing[0]}</button>
+        <button type="button" aria-pressed="false" data-billing="annual">{billing[1]}</button>
+      </div>
+    </div>
+  )}
+
+  <div class="plan-grid" style={`--cols: ${plans.length}; --rows: ${rows}`}>
+    {plans.map((plan, index) => (
+      <article class:list={['plan notch', { 'is-featured': plan.featured, 'is-info': plan.tone === 'info' }]} data-notch data-glow={plan.featured || plan.tone ? '' : undefined}>
+        <span class="notch-btn" aria-hidden="true"><MaterialIcon name={icon} size={18} /></span>
+
+        <header class="plan-head">
+          <h3>{plan.name}</h3>
+          {plan.description && <p>{plan.description}</p>}
+        </header>
+
+        <div class="plan-price">
+          <div class="plan-tags">
+            {plan.badge && <span class="tag tag-accent">{plan.badge}</span>}
+            {plan.tag && <span class="tag">{plan.tag}</span>}
+            {plan.oldPrice && <s>{plan.oldPrice}</s>}
+          </div>
+          <p class="plan-amount">
+            <strong data-monthly={plan.annual && plan.price} data-annual={plan.annual}>{plan.price}</strong>
+            <span data-monthly={plan.annual && (plan.period ?? '/mes')} data-annual={plan.annual && (plan.annualPeriod ?? '/año')}>{plan.period ?? '/mes'}</span>
+          </p>
+          {plan.note && <p class="plan-note">{plan.note}</p>}
+          {plan.annualNote && <p class="plan-note plan-saving" data-annual-note aria-hidden="true">{plan.annualNote}</p>}
+        </div>
+
+        {hasLevel && (
+          <div class="plan-meter hatch" aria-hidden="true">
+            <span class="grow-x" style={`width: ${Math.round((plan.level ?? 1) * 100)}%; --i: ${index}`}></span>
+          </div>
+        )}
+
+        <a class:list={['btn plan-cta', plan.featured ? 'btn-accent' : 'btn-line']} href={plan.href} aria-label={`${cta}: ${plan.name}`}>
+          {cta}
+          <MaterialIcon name="arrow_forward" size={17} class="icon-go" />
+        </a>
+
+        <div class="plan-body">
+          {plan.groups.map((group) => (
+            <div>
+              {group.title && <p class="plan-group">{group.title}</p>}
+              <ul>
+                {group.items.map((item) => (
+                  <li><MaterialIcon name="check" size={16} stroke={2} class="mt-[3px] text-accent-ink" /><span set:html={item} /></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        {hasFoot && <p class="plan-foot"><MaterialIcon name="smartphone" size={15} />{plan.footnote}</p>}
+      </article>
+    ))}
+  </div>
+</div>
+
+<style>
+  .plan-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 256px), 1fr)); }
+  .plan { display: grid; grid-row: span var(--rows); grid-template-rows: subgrid; row-gap: 0; padding: 26px 24px 28px; }
+  .plan-head { padding-right: 58px; min-height: 64px; }
+  .plan-head h3 { font-size: 1.125rem; line-height: 1.35; }
+  .plan-head p { margin-top: .35rem; font-size: .875rem; line-height: 1.5; white-space: pre-line; }
+  .plan-price { display: flex; flex-direction: column; justify-content: flex-end; padding-top: 1.35rem; }
+  .plan-tags { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; min-height: 26px; color: rgb(var(--ink-3)); font-size: .875rem; }
+  .plan-amount { display: flex; align-items: baseline; gap: .4rem; margin-top: .6rem; color: rgb(var(--ink-2)); font-size: .9375rem; }
+  .plan-amount strong { display: inline-block; color: rgb(var(--ink)); font-size: 2.75rem; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -.032em; line-height: 1.1; }
+  .plan-amount span { display: inline-block; }
+  .plan-note { margin-top: .4rem; font-size: .8125rem; line-height: 1.5; }
+  .plan-saving { color: rgb(var(--accent-ink)); opacity: 0; transform: translateY(-4px); transition: opacity .3s, transform .3s; }
+  .is-annual .plan-saving { opacity: 1; transform: none; }
+  .plan-meter { align-self: start; height: 12px; margin-top: 1.25rem; overflow: hidden; border-radius: 99px; background-color: rgb(var(--chip)); }
+  .plan-meter span { display: block; height: 100%; border-radius: 99px; background: rgb(var(--ink) / .82); }
+  .is-featured .plan-meter span { background: rgb(var(--accent)); }
+  /* El azul informativo del panel; brillo, etiqueta, barra e iconos lo toman de estas variables. */
+  .is-info { --accent: 116 172 232; --accent-hi: 146 190 238; --accent-ink: 116 172 232; }
+  .is-info .plan-meter span { background: rgb(var(--accent)); }
+  .is-info .plan-cta { border-color: rgb(var(--accent) / .55); }
+  .is-info .plan-cta:hover { border-color: rgb(var(--accent)); background: rgb(var(--accent) / .12); }
+  .plan-cta { align-self: start; width: 100%; margin-top: 1.25rem; }
+  .plan-body { display: grid; align-content: start; gap: 1.25rem; margin-top: 1.5rem; padding-top: 1.4rem; border-top: 1px solid rgb(var(--line)); }
+  .plan-group { margin-bottom: .75rem; color: rgb(var(--ink)); font-size: .875rem; font-weight: 600; }
+  .plan ul { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+  .plan li { display: flex; align-items: flex-start; gap: .6rem; color: rgb(var(--ink-2)); font-size: .875rem; line-height: 1.5; }
+  .plan li :global(strong) { color: rgb(var(--ink)); font-weight: 600; }
+  .plan-foot { display: flex; align-items: center; gap: .5rem; margin-top: 1.25rem; font-size: .8125rem; }
+  @media (min-width: 1100px) { .plan-grid { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-billing-scope]').forEach((scope) => {
+    if (scope.dataset.ready) return;
+    scope.dataset.ready = 'true';
+    const buttons = [...scope.querySelectorAll<HTMLButtonElement>('[data-billing]')];
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      const period = button.dataset.billing as 'monthly' | 'annual';
+      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      scope.classList.toggle('is-annual', period === 'annual');
+      scope.querySelectorAll('[data-annual-note]').forEach((note) => note.setAttribute('aria-hidden', String(period !== 'annual')));
+      scope.querySelectorAll<HTMLElement>('[data-annual]').forEach((value) => {
+        value.textContent = value.dataset[period] ?? '';
+        value.classList.remove('rolling');
+        void value.offsetWidth;
+        value.classList.add('rolling');
+      });
+    }));
+  });
+</script>

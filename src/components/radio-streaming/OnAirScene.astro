@@ -1,0 +1,93 @@
+---
+import MaterialIcon from '../MaterialIcon.astro';
+
+/* La emisión pasa bajo el cabezal, sale por tres líneas y llega a cada dispositivo de la audiencia.
+   Mismo lenguaje que inicio/ServiceArt.astro y vps/VpsScene.astro. En reposo se ve completa. */
+const count = 64, step = 9, period = count * step;
+const noise = (i: number) => { const n = Math.sin(i * 12.9898) * 43758.5453; return n - Math.floor(n); };
+// El volumen sube y baja por compases; tras `count` barras se repite sin costura.
+const heights = Array.from({ length: count }, (_, i) => Math.round(12 + 92 * (.58 + .42 * Math.sin((i / count) * Math.PI * 6)) * (.3 + .7 * noise(i + 1))));
+const zones = [
+  { id: 'past', x: 0, width: 224, fill: 'rgb(var(--ink) / .85)' },
+  { id: 'live', x: 224, width: 56, fill: 'rgb(var(--accent))' },
+  { id: 'next', x: 280, width: 280, fill: 'rgb(var(--ink) / .2)' },
+];
+const links = ['M200 0V14Q200 32 182 32H114Q96 32 96 50V60', 'M300 0V60', 'M400 0V14Q400 32 418 32H486Q504 32 504 50V60'];
+const devices = ['smartphone', 'computer', 'directions_car'];
+---
+
+<div class="on-air" data-grow aria-hidden="true">
+  <div class="desk">
+    <svg class="tape-view" viewBox="0 0 560 124">
+      <defs>{zones.map((zone) => <clipPath id={`onair-${zone.id}`}><rect x={zone.x} width={zone.width} height="124" /></clipPath>)}</defs>
+      {zones.map((zone) => (
+        <g clip-path={`url(#onair-${zone.id})`} fill={zone.fill}>
+          <g class={zone.id}><g class="tape" style={`--w:${period}px`}>
+            {[...heights, ...heights].map((h, i) => <rect x={i * step} y={64 - h / 2} width="4.5" height={h} rx="2.25" />)}
+          </g></g>
+        </g>
+      ))}
+      <path d="M280 10V120" stroke="rgb(var(--accent))" stroke-width="2" stroke-linecap="round" />
+      <circle class="halo" cx="280" cy="10" r="6" fill="rgb(var(--accent) / .4)" />
+      <circle cx="280" cy="10" r="5" fill="rgb(var(--accent))" />
+    </svg>
+    <div class="levels"><span><i></i></span><span><i></i></span></div>
+  </div>
+
+  <svg class="links" viewBox="0 0 600 60" fill="none" stroke-linecap="round">
+    {links.map((d, index) => (
+      <>
+        <path d={d} stroke="rgb(var(--ink) / .16)" stroke-width="2" />
+        <path class="packet" d={d} pathLength="100" style={`--i:${index}`} stroke="rgb(var(--accent))" stroke-width="3" />
+      </>
+    ))}
+  </svg>
+
+  <div class="devices">
+    {devices.map((icon, index) => (
+      <div class="device" style={`--i:${index}`}>
+        <MaterialIcon name={icon} size={22} />
+        <span class="eq">{[9, 16, 12, 18, 8].map((h, n) => <i style={`height:${h}px;--n:${n + index * 2}`}></i>)}</span>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .on-air { width: 100%; max-width: 38rem; }
+  .desk { padding: 1rem 0 1.125rem; overflow: hidden; border: 1.5px solid rgb(var(--accent) / .8); border-radius: 22px; background: linear-gradient(rgb(var(--accent) / .06), rgb(var(--accent) / .06)), rgb(var(--card)); box-shadow: 0 22px 40px -26px rgb(var(--accent) / .7); }
+  .tape-view { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12% 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12% 88%, transparent); }
+  .halo { transform-box: fill-box; transform-origin: center; }
+  .live { transform-origin: 252px 64px; }
+
+  /* Vúmetros de los canales izquierdo y derecho. */
+  .levels { display: grid; gap: 5px; margin: 1rem 1.25rem 0; }
+  .levels span { height: 4px; overflow: hidden; border-radius: 4px; background: rgb(var(--ink) / .12); }
+  .levels i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, rgb(var(--ink) / .8) 55%, rgb(var(--accent)) 80%); clip-path: inset(0 28% 0 0 round 4px); }
+  .levels span:last-child i { clip-path: inset(0 36% 0 0 round 4px); }
+
+  .links { display: block; width: 100%; height: auto; }
+  .packet { stroke-dasharray: 24 160; stroke-dashoffset: 26; }
+  .devices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .device { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .9rem 1rem; border: 1px solid rgb(var(--ink) / .1); border-radius: 18px; background: rgb(var(--card)); color: rgb(var(--ink)); }
+  .eq { display: flex; align-items: center; gap: 3px; height: 18px; }
+  .eq i { width: 3px; border-radius: 3px; background: rgb(var(--accent)); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .is-in .tape { animation: tape 20s linear infinite; }
+    .is-in .live { animation: live-level 1.6s ease-in-out infinite; }
+    .is-in .halo { animation: halo 2s cubic-bezier(.2, .6, .3, 1) infinite; }
+    .is-in .levels i { animation: level 2.4s ease-in-out infinite; }
+    .is-in .levels span:last-child i { animation-duration: 2.9s; animation-delay: -.8s; }
+    .is-in .packet { animation: packet 3.6s cubic-bezier(.5, 0, .3, 1) calc(var(--i) * .22s) infinite backwards; }
+    .is-in .device { animation: receive 3.6s ease calc(var(--i) * .22s) infinite; }
+    .is-in .eq i { animation: eq .9s ease-in-out calc(var(--n) * -.23s) infinite alternate; }
+  }
+  @keyframes tape { to { transform: translateX(calc(var(--w) * -1)); } }
+  @keyframes live-level { 0%, 100% { transform: scaleY(.86); } 22% { transform: scaleY(1.08); } 40% { transform: scaleY(.94); } 63% { transform: scaleY(1.12); } 80% { transform: scaleY(.98); } }
+  @keyframes halo { from { transform: scale(1); opacity: 1; } to { transform: scale(1.65); opacity: 0; } }
+  @keyframes level { 0%, 100% { clip-path: inset(0 46% 0 0 round 4px); } 18% { clip-path: inset(0 16% 0 0 round 4px); } 34% { clip-path: inset(0 34% 0 0 round 4px); } 55% { clip-path: inset(0 8% 0 0 round 4px); } 74% { clip-path: inset(0 28% 0 0 round 4px); } }
+  @keyframes packet { from { stroke-dashoffset: 26; } 45%, to { stroke-dashoffset: -104; } }
+  @keyframes receive { 0%, 32%, 75%, to { border-color: rgb(var(--ink) / .1); } 42% { border-color: rgb(var(--accent)); } }
+  @keyframes eq { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+</style>

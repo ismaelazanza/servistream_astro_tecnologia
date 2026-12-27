@@ -1,5 +1,5 @@
 ---
-import MaterialIcon from "../MaterialIcon.astro";
+import PlanGrid from '../PlanGrid.astro';
 
 const plans = [
   {
@@ -57,119 +57,30 @@ const sharedFeatures = [
   "Copias de seguridad diarias",
   "Servidor Propio",
 ];
+
+const largest = Math.max(...plans.map((plan) => parseInt(plan.storage)));
+const cards = plans.map((plan) => ({
+  name: plan.name,
+  price: `$${plan.price}`,
+  oldPrice: plan.regular,
+  tag: plan.discount,
+  badge: plan.featured ? 'Más elegido' : undefined,
+  featured: plan.featured,
+  note: `Renueva a ${plan.renewal}/mes. Cancela cuando quieras.`,
+  href: plan.href,
+  level: parseInt(plan.storage) / largest,
+  groups: [{ items: [`<strong>${plan.accounts}</strong> cuentas cPanel`, `<strong>${plan.storage}</strong>`, ...sharedFeatures] }],
+}));
 ---
 
-<section
-  id="planes"
-  class="bg-white py-20 sm:py-28"
-  aria-labelledby="reseller-plans-title"
->
-  <div class="mx-auto container">
-    <header class="mx-auto max-w-5xl text-center">
-      <h2 id="reseller-plans-title" class="text-[var(--h-negro)]">
-        Elige tu plan de reseller hosting
-      </h2>
-      <p
-        class="mt-5 font-[var(--fuente-principal)] leading-relaxed text-[#3f3d43]"
-      >
-        Planes con cPanel, WHM, almacenamiento SSD NVMe y herramientas de marca
-        blanca para hacer crecer tu negocio.
+<section id="planes" class="scroll-mt-20 py-20 sm:py-28" aria-labelledby="reseller-plans-title">
+  <div class="mx-auto w-[min(100%-2.5rem,var(--site-width))]">
+    <header class="mx-auto mb-12 max-w-3xl text-center">
+      <h2 id="reseller-plans-title">Elige tu plan de reseller hosting</h2>
+      <p class="mt-5 text-lg leading-relaxed">
+        Planes con cPanel, WHM, almacenamiento SSD NVMe y herramientas de marca blanca para hacer crecer tu negocio.
       </p>
     </header>
-
-    <div class="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-4 xl:gap-6">
-      {
-        plans.map((plan) => (
-          <article
-            class:list={[
-              "relative flex min-h-full flex-col rounded-[1.75rem] border bg-white p-7 font-[var(--fuente-principal)] shadow-[0_12px_30px_rgb(21_31_51_/_4%)] sm:p-6",
-              plan.featured
-                ? "border-[#1769ef] ring-1 ring-[#1769ef]"
-                : "border-[#d9dbe1]",
-            ]}
-          >
-            {plan.featured && (
-              <span class="absolute -top-5 left-1/2 -translate-x-1/2 rounded-full bg-[#1769ef] px-2 py-1 text-sm font-medium text-white shadow-lg">
-                MÁS ELEGIDO
-              </span>
-            )}
-            <h3 class="text-3xl font-base text-[var(--h-negro)]">
-              {plan.name}
-            </h3>
-            <div class="mt-6 flex items-center gap-3">
-              <>
-                <span class="rounded border-1 border-[#91e7ab] bg-[#91e7ab] px-2.5 py-1 text-[12px] font-semibold text-[#191a1a]">
-                  {plan.discount}
-                </span>
-                <span class="text-sm text-[#85858a] line-through">
-                  {plan.regular}
-                </span>
-              </>
-            </div>
-            <p class="mt-7 text-[clamp(2.25rem,3vw,4.5rem)] leading-none font-semibold text-[var(--h-negro)] tracking-[-3px]">
-              <span class="mr-1 text-[.45em] align-top">$</span>
-              {plan.price}
-              <span class="ml-1 text-[.35em] font-medium tracking-normal">
-                /mes
-              </span>
-            </p>
-            <a
-              href={plan.href}
-              class:list={[
-                "ui-button min-h-10 w-auto text-[14px] font-semibold mt-8 flex  items-center justify-center rounded-2xl border-1   no-underline transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1769ef]",
-                plan.featured
-                  ? "border-[#1769ef] bg-[#1769ef] text-white hover:bg-[#0959d9]"
-                  : "border-[#2877f5] text-[#1769ef] hover:bg-[#eef5ff]",
-              ]}
-            >
-              Elegir plan
-            </a>
-            <p class="mt-6 text-sm leading-relaxed text-[#85858a]">
-              Renueva a {plan.renewal}/mes. Cancela cuando quieras.
-            </p>
-            <div class="my-8 border-t border-[#e2e9f7]" />
-            <ul
-              class="grid gap-2 text-[15px] leading-[1.35] text-[#1f2026]"
-              aria-label={`Características del plan ${plan.name}`}
-            >
-              <li class="flex gap-2">
-                <>
-                  <MaterialIcon
-                    name="check"
-                    size={20}
-                    class="shrink-0 text-[#21b962]"
-                  />
-                  <span>
-                    <strong>{plan.accounts}</strong> cuentas cPanel
-                  </span>
-                </>
-              </li>
-              <li class="flex gap-2">
-                <>
-                  <MaterialIcon
-                    name="check"
-                    size={20}
-                    class="shrink-0 text-[#21b962]"
-                  />
-                  <span>
-                    <strong>{plan.storage}</strong>
-                  </span>
-                </>
-              </li>
-              {sharedFeatures.map((feature) => (
-                <li class="flex gap-1">
-                  <MaterialIcon
-                    name="check"
-                    size={20}
-                    class="shrink-0 text-[#21b962]"
-                  />
-                  <span>{feature}</span>
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))
-      }
-    </div>
+    <PlanGrid plans={cards} cta="Elegir plan" icon="people" />
   </div>
 </section>

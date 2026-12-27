@@ -1,9 +1,13 @@
 ---
+import { icons } from '../data/icons';
+
 interface Props {
   name: string;
   size?: number | string;
-  class?: string;
+  class?: any;
+  'class:list'?: any;
   title?: string;
+  stroke?: number;
   'aria-hidden'?: boolean | 'true' | 'false';
 }
 
@@ -11,7 +15,9 @@ const {
   name,
   size = 24,
   class: className,
+  'class:list': classList,
   title,
+  stroke = 1.6,
   'aria-hidden': ariaHidden = title ? undefined : true,
 } = Astro.props;
 
@@ -19,12 +25,21 @@ const iconSize = typeof size === 'number' ? `${size}px` : size;
 const iconName = name
   .replace(/^ic:(?:outline|baseline|round|sharp|twotone)-/, '')
   .replaceAll('-', '_');
+
+if (!icons[iconName]) throw new Error(`Icono sin definir en src/data/icons.ts: ${iconName}`);
 ---
 
-<span
-  class:list={['material-symbols-outlined', className]}
-  style={`--material-icon-size: ${iconSize}`}
+<svg
+  class:list={['icon', className, classList]}
+  style={`--icon-size: ${iconSize}`}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={stroke}
+  stroke-linecap="round"
+  stroke-linejoin="round"
   role={title ? 'img' : undefined}
   aria-label={title}
   aria-hidden={ariaHidden}
->{iconName}</span>
+  set:html={icons[iconName]}
+/>

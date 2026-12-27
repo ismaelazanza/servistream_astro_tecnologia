@@ -5,8 +5,7 @@ interface HostingService {
   label?: string;
   title: string;
   description: string;
-  image: string;
-  imageAlt: string;
+  icon: string;
   href: string;
 }
 
@@ -23,32 +22,28 @@ const defaultServices: HostingService[] = [
     label: 'Rendimiento',
     title: 'Rendimiento\nNVMe',
     description: 'Servidores ultrarrápidos y optimizados para ofrecer tiempos de carga excepcionales.',
-    image: '/img/hero/hero-streaming-01.png',
-    imageAlt: 'Infraestructura de alto rendimiento',
+    icon: 'dns',
     href: '#rendimiento',
   },
   {
     label: 'Protección',
     title: 'Seguridad\navanzada',
     description: 'SSL, protección activa e Imunify360 para mantener cada proyecto seguro y disponible.',
-    image: '/img/hero/hero-streaming-02.png',
-    imageAlt: 'Tecnología de seguridad para hosting',
+    icon: 'shield_lock',
     href: '#seguridad',
   },
   {
     label: 'Respaldo',
     title: 'Backups\ndiarios',
     description: 'Copias automáticas y restauración sencilla para proteger la información de tu sitio.',
-    image: '/img/slider5.avif',
-    imageAlt: 'Sistema de copias de seguridad',
+    icon: 'folder_copy',
     href: '#backups',
   },
   {
     label: 'Asistencia',
     title: 'Soporte\nespecializado',
     description: 'Un equipo técnico preparado para ayudarte con migraciones, ajustes y optimización.',
-    image: '/img/inicio/tv-streaming-resultados.png',
-    imageAlt: 'Equipo de soporte y monitoreo',
+    icon: 'support_agent',
     href: '#soporte',
   },
 ];
@@ -62,56 +57,22 @@ const {
 } = Astro.props;
 ---
 
-<section class="bg-[#23252b] px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-10 lg:pb-24 lg:pt-20" aria-labelledby="hosting-services-title">
-  <div class="mx-auto max-w-384">
-    <p data-section-kicker class="mb-8 text-[var(--h-blanco)] text-left">{eyebrow}</p>
-
-    <div class="flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between">
-      <h2
-        id="hosting-services-title"
-        class="max-w-4xl whitespace-pre-line text-[clamp(4rem,4vw,8.5rem)] leading-[.78] font-normal tracking-[-.065em] text-[var(--h-blanco)]"
-      >{title}</h2>
-
-      <a
-        href={ctaHref}
-        class="ui-button min-h-10 w-auto text-[14px] font-semibold group mb-1 inline-flex items-center text-white no-underline"
-      >
-        <span class="inline-flex min-h-10 items-center rounded-full border-1 border-white/75 px-7 py-2 transition-colors duration-300 group-hover:bg-white group-hover:text-black">{ctaLabel}</span>
-
-      </a>
-    </div>
-
-    <div class="mt-16 grid gap-4 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
-      {services.map((service, index) => (
-        <article
-            id={service.href.replace('#', '')}
-          class:list={[
-            'service-card flex min-h-95 flex-col rounded-[1.5rem] border border-white/[.035] p-7 sm:min-h-95 sm:p-8 lg:min-h-95 lg:p-[clamp(1.75rem,2.2vw,2.5rem)]',
-            index === services.length - 1 ? 'bg-[#17171a]' : 'bg-[#2b2d33]',
-          ]}
-        >
-          <div>
-            <p class="font-[var(--fuente-principal)] text-[15px] font-medium tracking-[.04em] text-white/45 uppercase">
-              {service.label ?? `Servicio ${String(index + 1).padStart(2, '0')}`}
-            </p>
-            <h3 class="mt-4 max-w-64 whitespace-pre-line font-[var(--fuente-principal)] text-[clamp(1.5rem,1.8vw,2rem)] leading-[.96] font-normal text-[var(--h-blanco)]">
-              {service.title}
-            </h3>
-          </div>
-
-          <div class="mt-auto">
-            <p class="max-w-sm font-[var(--fuente-principal)] text-[clamp(1rem,1vw,1.18rem)] leading-[1.65] font-light text-white/62">
-              {service.description}
-            </p>
-
-            <a
-              class="ui-button min-h-10 w-auto text-[14px] font-semibold group/link mt-8 grid size-16 place-items-center rounded-full bg-white/[.045] text-[#f0ede7] no-underline transition-colors duration-300 hover:bg-[#00a77e] focus-visible:bg-[#00a77e] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#00a77e]"
-              href={service.href}
-              aria-label={`Explorar ${service.title}`}
-            >
-              <MaterialIcon name="arrow_outward" size={28} class="transition-transform duration-300 group-hover/link:rotate-45" />
-            </a>
-          </div>
+<section class="on-dark bg-page py-20 sm:py-28" aria-labelledby="hosting-services-title">
+  <div class="mx-auto w-[min(100%-2.5rem,var(--site-width))]">
+    <header class="mb-12 flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-end">
+      <div>
+        <p data-section-kicker>{eyebrow}</p>
+        <h2 id="hosting-services-title">{title}</h2>
+      </div>
+      <a href={ctaHref} class="btn btn-accent">{ctaLabel} <MaterialIcon name="arrow_forward" size={17} class="icon-go" /></a>
+    </header>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map((service) => (
+        <article id={service.href.replace('#', '')} class="notch glow-row flex min-h-80 flex-col p-7" data-notch data-glow>
+          <span class="notch-btn" aria-hidden="true"><MaterialIcon name={service.icon} size={19} /></span>
+          <p class="text-sm">{service.label}</p>
+          <h3 class="mt-24 whitespace-pre-line text-2xl leading-[1.12] tracking-[-.022em]">{service.title}</h3>
+          <p class="mt-4 leading-relaxed">{service.description}</p>
         </article>
       ))}
     </div>

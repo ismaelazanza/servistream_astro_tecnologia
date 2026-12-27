@@ -21,7 +21,7 @@ const blogServices = path.includes('radio') ? ['/radio-streaming', '/azuracast']
 const links = groups[path] ?? (path.startsWith('/blog/') ? blogServices : []);
 const page = metadata[path as keyof typeof metadata];
 ---
-{path !== '/' && (links.length > 0 || !!page) && <div class="mx-auto w-[min(100%-2rem,102rem)] border-b border-white/10 px-2 py-8 sm:px-6 lg:px-10">
-  {path !== '/' && <nav aria-label="Ruta de navegación" class="mb-5 text-sm text-white/60"><a href="/" class="hover:text-white">Inicio</a><span aria-hidden="true" class="mx-2">/</span>{path.startsWith('/blog/') && <><a href="/blog" class="hover:text-white">Blog</a><span aria-hidden="true" class="mx-2">/</span></>}<span aria-current="page">{page?.label ?? 'Artículo'}</span></nav>}
-  {links.length > 0 && <nav aria-label="Servicios relacionados"><p class="mb-3 text-sm font-semibold text-white">Servicios para complementar tu proyecto</p><ul class="flex list-none flex-wrap gap-x-6 gap-y-3 p-0">{links.map((href) => <li><a class="text-sm text-white/75 underline decoration-white/20 underline-offset-4 hover:text-white" href={href}>{metadata[href as keyof typeof metadata].label}</a></li>)}</ul></nav>}
+{path !== '/' && (links.length > 0 || !!page) && <div class="mx-auto w-[min(100%-2rem,var(--site-width))] border-b border-white/10 px-2 py-8 sm:px-6 lg:px-10">
+  {path !== '/' && <nav aria-label="Ruta de navegación" class="mb-5 text-sm text-ink-2"><a href="/" class="hover:text-white">Inicio</a><span aria-hidden="true" class="mx-2">/</span>{path.startsWith('/blog/') && <><a href="/blog" class="hover:text-white">Blog</a><span aria-hidden="true" class="mx-2">/</span></>}<span aria-current="page">{page?.label ?? 'Artículo'}</span></nav>}
+  {links.length > 0 && <nav aria-label="Servicios relacionados"><p class="mb-3 text-sm font-semibold text-white">Servicios para complementar tu proyecto</p><ul class="flex list-none flex-wrap gap-x-6 gap-y-3 p-0">{links.map((href) => <li><a class="text-sm text-ink-2 underline decoration-white/20 underline-offset-4 hover:text-white" href={href}>{metadata[href as keyof typeof metadata].label}</a></li>)}</ul></nav>}
 </div>}

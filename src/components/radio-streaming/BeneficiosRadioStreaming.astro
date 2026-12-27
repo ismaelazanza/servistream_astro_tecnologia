@@ -1,5 +1,5 @@
 ---
-import MaterialIcon from "../MaterialIcon.astro";
+import FeatureGrid from '../FeatureGrid.astro';
 
 const benefits = [
   {
@@ -45,44 +45,10 @@ const benefits = [
 ];
 ---
 
-<section
-  class="bg-transparent py-20 text-white sm:py-32"
-  aria-labelledby="radio-benefits-title"
->
-  <div class="mx-auto container">
-    <header class="max-w-4xl">
-      <p
-        data-section-kicker
-        class="font-[var(--fuente-principal)] text-left text-[#84b0fa]"
-      >
-        TECNOLOGÍA PARA TU EMISORA
-      </p>
-      <h2 id="radio-benefits-title" class="mt-6 text-[var(--h-blanco)]">
-        Todo lo que tu radio necesita para sonar mejor
-      </h2>
-      <p
-        class="mt-7 max-w-3xl font-[var(--fuente-principal)] text-lg leading-relaxed text-[#bcc5d2] sm:text-xl"
-      >
-        Infraestructura estable, herramientas prácticas y una experiencia de
-        escucha profesional para tu audiencia.
-      </p>
-    </header>
-    <div class="mt-18 grid gap-x-12 gap-y-14 sm:grid-cols-2 xl:grid-cols-4">
-      {
-        benefits.map((benefit) => (
-          <article class="max-w-sm font-[var(--fuente-principal)]">
-            <>
-              <MaterialIcon
-                name={benefit.icon}
-                size={30}
-                class="text-[#8eb8ff]"
-              />
-              <h3 class="mt-5 text-[20px] font-medium">{benefit.title}</h3>
-              <p class="mt-4 text-base text-[#b6c0ce]">{benefit.text}</p>
-            </>
-          </article>
-        ))
-      }
-    </div>
-  </div>
-</section>
+<FeatureGrid
+  id="radio-benefits-title"
+  kicker="Tecnología para tu emisora"
+  title="Todo lo que tu radio necesita para sonar mejor"
+  description="Infraestructura estable, herramientas prácticas y una experiencia de escucha profesional para tu audiencia."
+  items={benefits}
+/>

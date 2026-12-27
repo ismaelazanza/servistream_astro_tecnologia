@@ -3,40 +3,54 @@ import Layout from '../layouts/Layout.astro';
 import MenuNegro from '../components/menuGlobal.astro';
 import Footer from '../components/footerNegro.astro';
 import MaterialIcon from '../components/MaterialIcon.astro';
+
+const points = [
+  { icon: 'monitoring', title: 'Monitoreo continuo', text: 'Verificación automática 24/7.' },
+  { icon: 'history', title: 'Historial visible', text: 'Consulta eventos y disponibilidad.' },
+  { icon: 'support_agent', title: 'Soporte disponible', text: 'Te acompañamos ante cualquier incidencia.' },
+];
 ---
 
-<Layout title="Estado de Servicios y Monitor de Disponibilidad | Servistream" description="Consulta el monitor público de Servistream para revisar disponibilidad, tiempos de respuesta e historial de incidencias de nuestra infraestructura." bodyClass="bg-white">
-  <div class="min-h-screen bg-white text-[#101828]">
-    <MenuNegro variant="blanco" />
-    <main class="relative overflow-hidden pt-28 sm:pt-36">
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-[48rem] bg-[radial-gradient(ellipse_at_50%_0%,rgba(183,214,255,.72),transparent_48%),radial-gradient(ellipse_at_15%_35%,rgba(224,237,255,.78),transparent_32%)]"></div>
-      <svg class="pointer-events-none absolute inset-x-0 top-48 h-[35rem] w-full opacity-45" viewBox="0 0 1800 500" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="status-beam" x1="0" x2="1"><stop stop-color="#336eff" stop-opacity="0"/><stop offset=".35" stop-color="#5d99ff" stop-opacity=".85"/><stop offset="1" stop-color="#7b61ff" stop-opacity="0"/></linearGradient><filter id="status-blur"><feGaussianBlur stdDeviation="2.2"/></filter></defs><g fill="none" stroke="url(#status-beam)"><path d="M-60 250 C250 360 420 115 780 235 S1330 160 1870 300" stroke-width="2" filter="url(#status-blur)"/><path d="M-60 250 C250 360 420 115 780 235 S1330 160 1870 300" stroke-width="1"/><path d="M-50 282 C260 390 470 140 820 265 S1360 195 1850 340" stroke-width="1"/></g></svg>
+<Layout title="Estado de Servicios y Monitor de Disponibilidad | Servistream" description="Consulta el monitor público de Servistream para revisar disponibilidad, tiempos de respuesta e historial de incidencias de nuestra infraestructura." >
+  <MenuNegro variant="blanco" />
+  <main class="relative overflow-hidden pt-16 sm:pt-20">
+    <div class="page-glow" aria-hidden="true"></div>
+    <section class="container relative pb-12 text-center">
+      <span class="tag tag-accent"><span class="live-dot"></span>Monitoreo en tiempo real</span>
+      <h1 class="mt-6">Estado de nuestros servicios</h1>
+      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed">Consulta la disponibilidad de nuestra infraestructura de hosting, radio streaming, televisión y servicios en línea.</p>
+      <div class="mt-12 grid gap-5 text-left sm:grid-cols-3">
+        {points.map((point) => (
+          <article class="glass p-6">
+            <MaterialIcon name={point.icon} size={22} class="text-accent-ink" />
+            <h2 class="mt-7 text-[1.0625rem] tracking-[-.02em]">{point.title}</h2>
+            <p class="mt-1.5 text-[.9375rem]">{point.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
 
-      <section class="relative mx-auto container pb-16 text-center sm:pb-20">
-        <span class="inline-flex items-center gap-2 rounded-full border border-emerald-300/60 bg-emerald-50 px-4 py-2 font-[var(--fuente-principal)] text-sm font-medium text-emerald-700"><span class="size-2 rounded-full bg-emerald-500 shadow-[0_0_14px_#4ade80]"></span>Monitoreo en tiempo real</span>
-        <h1 class="mx-auto mt-7 max-w-4xl text-[clamp(2.8rem,4vw,4rem)] leading-[.93] text-[#101828]">Estado de nuestros servicios</h1>
-        <p class="mx-auto mt-6 max-w-2xl font-[var(--fuente-principal)] text-lg leading-relaxed text-[#526078]">Consulta la disponibilidad de nuestra infraestructura de hosting, radio streaming, televisión y servicios en línea.</p>
-        <div class="mx-auto mt-10 grid max-w-3xl gap-4 text-left sm:grid-cols-3">
-          <article class="rounded-2xl border border-[#dce5f5] bg-white/80 p-5 shadow-[0_14px_35px_rgba(54,93,157,.08)] backdrop-blur-lg"><MaterialIcon name="monitoring" size={24} class="text-[#286fe6]"/><p class="mt-4 font-[var(--fuente-principal)] font-semibold">Monitoreo continuo</p><p class="mt-1 font-[var(--fuente-principal)] text-sm text-[#66738a]">Verificación automática 24/7.</p></article>
-          <article class="rounded-2xl border border-[#dce5f5] bg-white/80 p-5 shadow-[0_14px_35px_rgba(54,93,157,.08)] backdrop-blur-lg"><MaterialIcon name="history" size={24} class="text-[#286fe6]"/><p class="mt-4 font-[var(--fuente-principal)] font-semibold">Historial visible</p><p class="mt-1 font-[var(--fuente-principal)] text-sm text-[#66738a]">Consulta eventos y disponibilidad.</p></article>
-          <article class="rounded-2xl border border-[#dce5f5] bg-white/80 p-5 shadow-[0_14px_35px_rgba(54,93,157,.08)] backdrop-blur-lg"><MaterialIcon name="support_agent" size={24} class="text-[#286fe6]"/><p class="mt-4 font-[var(--fuente-principal)] font-semibold">Soporte disponible</p><p class="mt-1 font-[var(--fuente-principal)] text-sm text-[#66738a]">Te acompañamos ante cualquier incidencia.</p></article>
-        </div>
-      </section>
-
-      <section class="relative mx-auto container pb-24 sm:pb-32" aria-label="Panel de estado UptimeRobot">
-        <div class="overflow-hidden rounded-[2rem] border border-[#d9e4f5] bg-white/85 p-2 shadow-[0_25px_80px_rgba(37,77,133,.16)] backdrop-blur-xl sm:p-4">
-          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#e3eaf5] px-4 py-4 font-[var(--fuente-principal)] sm:px-6"><div class="flex items-center gap-3"><span class="grid size-10 place-items-center rounded-xl bg-[#1e64d7] text-white"><MaterialIcon name="dns" size={22} /></span><div><p class="font-semibold text-[#17223a]">Estado de la infraestructura</p><p class="text-sm text-[#66738a]">Datos proporcionados por UptimeRobot</p></div></div><a href="https://stats.uptimerobot.com/L02P2B2oYz" target="_blank" rel="noopener noreferrer" class="ui-button min-h-10 w-auto text-[14px] font-semibold inline-flex items-center gap-2 rounded-full border-1 border-[#7eaeff] bg-[#eef5ff] px-4 py-2   text-[#1760cc] no-underline transition hover:bg-[#dbeaff]">Abrir monitor <MaterialIcon name="open_in_new" size={17} /></a></div>
-          <div class="px-5 py-12 text-center sm:px-10 sm:py-16">
-            <span class="mx-auto grid size-16 place-items-center rounded-2xl bg-[#eef5ff] text-[#1760cc]" aria-hidden="true"><MaterialIcon name="monitoring" size={32} /></span>
-            <h2 class="mt-6 text-[clamp(1.8rem,3vw,2.5rem)] leading-tight text-[#17223a]">Consulta el monitor de servicios</h2>
-            <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#66738a]">Revisa la disponibilidad actual, el historial de incidentes y los tiempos de respuesta en nuestro panel público de UptimeRobot.</p>
-            <a href="https://stats.uptimerobot.com/L02P2B2oYz" target="_blank" rel="noopener noreferrer" class="ui-button min-h-10 w-auto text-[14px] font-semibold mx-auto mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-[#1760cc] px-6 py-2.5 text-white no-underline transition hover:bg-[#124fa8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1760cc]">Ver estado en tiempo real <MaterialIcon name="open_in_new" size={18} /></a>
-            <p class="mt-4 text-sm text-[#71809a]">Se abre en una nueva pestaña.</p>
+    <section class="container relative pb-24" aria-label="Panel de estado UptimeRobot">
+      <div class="on-dark panel glow overflow-hidden" data-reveal>
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-line px-6 py-5 sm:px-8">
+          <div class="flex items-center gap-4">
+            <span class="icon-tile"><MaterialIcon name="dns" size={20} /></span>
+            <div><p class="font-semibold text-ink">Estado de la infraestructura</p><p class="text-sm">Datos proporcionados por UptimeRobot</p></div>
           </div>
+          <a href="https://stats.uptimerobot.com/L02P2B2oYz" target="_blank" rel="noopener noreferrer" class="btn btn-line">Abrir monitor <MaterialIcon name="open_in_new" size={16} /></a>
         </div>
-        <p class="mt-5 text-center font-[var(--fuente-principal)] text-sm text-[#71809a]">La información de disponibilidad se consulta directamente en el monitor externo. Si necesitas ayuda, <a href="/contacto" class="font-medium text-[#1760cc] underline underline-offset-4">contacta con soporte</a>.</p>
-      </section>
-    </main>
-  </div>
+        <div class="px-6 pb-14 pt-10 text-center">
+          <svg class="mx-auto mb-8 h-24 w-full max-w-2xl" viewBox="0 0 600 90" fill="none" aria-hidden="true" data-grow>
+            <path class="draw" pathLength="1" d="M0 50H150l14-24 18 48 16-62 18 58 12-20H372l14-24 18 48 16-62 18 58 12-20H600" stroke="rgb(var(--accent))" stroke-width="2.5" stroke-linejoin="round" />
+          </svg>
+          <h2>Consulta el monitor de servicios</h2>
+          <p class="mx-auto mt-4 max-w-xl leading-relaxed">Revisa la disponibilidad actual, el historial de incidentes y los tiempos de respuesta en nuestro panel público de UptimeRobot.</p>
+          <a href="https://stats.uptimerobot.com/L02P2B2oYz" target="_blank" rel="noopener noreferrer" class="btn btn-accent mt-7">Ver estado en tiempo real <MaterialIcon name="open_in_new" size={16} /></a>
+          <p class="mt-4 text-sm">Se abre en una nueva pestaña.</p>
+        </div>
+      </div>
+      <p class="mt-6 text-center text-sm">La información de disponibilidad se consulta directamente en el monitor externo. Si necesitas ayuda, <a href="/contacto" class="font-medium text-accent-ink underline underline-offset-4">contacta con soporte</a>.</p>
+    </section>
+  </main>
   <Footer />
 </Layout>

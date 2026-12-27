@@ -2,47 +2,36 @@
 import MaterialIcon from '../MaterialIcon.astro';
 ---
 
-<section class="relative isolate min-h-192 overflow-hidden bg-[#111013] text-white sm:min-h-216 lg:min-h-248" aria-labelledby="tv-results-title">
-  <img height="863" width="1823" decoding="async"
-    class="absolute inset-0 -z-30 size-full object-cover object-center"
-    src="/img/inicio/tv-streaming-resultados.avif"
-    alt="Equipo profesional operando una transmisión de televisión en directo"
-    loading="lazy"
-  />
-  <div class="absolute inset-0 -z-20 bg-[#111013]/70"></div>
-  <div class="absolute inset-0 -z-10 bg-linear-to-b from-[#111013]/20 via-transparent to-[#111013]/80"></div>
+<section class="on-dark bg-page pb-20 sm:pb-28" aria-labelledby="tv-results-title">
+  <div class="relative isolate mx-auto flex min-h-176 w-[min(100%-1.5rem,var(--site-width))] flex-col overflow-hidden rounded-[36px] p-5 sm:p-10">
+    <img height="863" width="1823" decoding="async"
+      class="absolute inset-0 -z-20 size-full object-cover grayscale"
+      src="/img/inicio/tv-streaming-resultados.avif"
+      alt="Equipo profesional operando una transmisión de televisión en directo"
+      loading="lazy"
+    />
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(10_10_10/.78),rgb(10_10_10/.2)_55%,rgb(10_10_10/.6)),radial-gradient(ellipse_60%_80%_at_0%_100%,rgb(217_131_74/.42),transparent)]"></div>
 
-  <div class="mx-auto flex min-h-192 w-[min(100%-2rem,118rem)] flex-col px-2 py-14 sm:min-h-216 sm:px-6 sm:py-20 lg:min-h-248 lg:px-10 lg:py-24">
-    <div class="max-w-4xl">
-      <p data-section-kicker class="mb-5 flex items-center gap-3 text-(--h-blanco)">
-        <span class="size-2.5 rounded-full bg-[#03b99a]"></span>
-        Streaming de televisión
-      </p>
-      <h2 id="tv-results-title" class="text-[clamp(4rem,9vw,10rem)] leading-[.85] tracking-[-.065em] text-[var(--h-blanco)]">
-        Resultados reales<span class="text-[#03b99a]">.</span>
-      </h2>
+    <div class="max-w-4xl p-2 sm:p-0">
+      <p data-section-kicker class="flex items-center gap-3 text-ink"><span class="live-dot"></span>Streaming de televisión</p>
+      <h2 id="tv-results-title" class="text-[clamp(3rem,8.4vw,7.5rem)] leading-[.9] tracking-[-.04em]">Resultados reales.</h2>
     </div>
 
-    <div class="mt-auto grid gap-12 pt-32 lg:grid-cols-[.9fr_1.25fr] lg:items-end lg:gap-24">
-      <div>
-        <div class="mb-8 h-px w-full max-w-md bg-white/65"></div>
-        <p class="max-w-md font-[var(--fuente-principal)] text-base leading-relaxed text-[var(--h-blanco)] sm:text-lg">
-          Transmisión estable para canales, productoras, eventos y medios digitales con distribución adaptable a cualquier audiencia.
-        </p>
-        <p class="mt-12 font-[var(--fuente-principal)] text-[clamp(5rem,10vw,10rem)] font-light leading-[.75] tracking-[-.065em] text-[var(--h-blanco)]">99.9%</p>
-        <p class="mt-7 font-[var(--fuente-principal)] text-sm text-[var(--h-blanco)]">Disponibilidad garantizada para tus emisiones</p>
+    <div class="mt-auto grid gap-4 pt-24 lg:grid-cols-[1fr_1.7fr]">
+      <div class="glass flex flex-col rounded-[28px] p-7 sm:p-8">
+        <p class="text-ink">Transmisión estable para canales, productoras, eventos y medios digitales con distribución adaptable a cualquier audiencia.</p>
+        <p class="mt-auto pt-10 text-[clamp(3.6rem,6vw,5.5rem)] font-semibold leading-none tracking-[-.04em] text-ink tabular-nums" data-count>99.9%</p>
+        <p class="mt-3 text-sm text-ink">Disponibilidad garantizada para tus emisiones</p>
       </div>
 
-      <blockquote class="max-w-4xl lg:justify-self-end">
-        <div class="mb-8 grid size-20 place-items-center rounded-full border border-white/30 bg-white/10 backdrop-blur-sm sm:size-24">
-          <MaterialIcon name="ic:outline-cell-tower" size={56} class="size-11 text-[var(--h-blanco)] sm:size-14" />
-        </div>
-        <p class="font-[var(--fuente-principal)] text-[clamp(1.8rem,3.1vw,3.8rem)] font-semibold leading-[1.18] tracking-[-.035em] text-[var(--h-blanco)]">
-          “Nuestra señal permanece estable, rápida y disponible para la audiencia en todo momento<span class="text-[#03b99a]">.</span>”
+      <blockquote class="glass flex flex-col rounded-[28px] p-7 sm:p-8">
+        <MaterialIcon name="cell_tower" size={34} class="text-accent" />
+        <p class="mt-8 max-w-3xl text-[clamp(1.4rem,2.5vw,2.35rem)] font-medium leading-[1.22] tracking-[-.02em] text-ink">
+          “Nuestra señal permanece estable, rápida y disponible para la audiencia en todo momento.”
         </p>
-        <footer class="mt-8 font-[var(--fuente-principal)] text-sm text-[var(--h-blanco)] sm:text-base">
+        <footer class="mt-auto flex flex-wrap items-center justify-between gap-4 pt-10 text-sm text-ink">
           Canales y productores conectados con Servistream.
-          <a class="ml-1 border-b border-white/50 pb-1 text-[var(--h-blanco)] transition-colors hover:border-[#03b99a] hover:text-[#03b99a]" href="/tv-streaming">Conocer TV Streaming</a>
+          <a class="btn btn-glass glass" href="/tv-streaming">Conocer TV Streaming <MaterialIcon name="arrow_forward" size={17} class="icon-go" /></a>
         </footer>
       </blockquote>
     </div>

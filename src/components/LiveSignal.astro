@@ -1,0 +1,73 @@
+---
+/** Monitor de señal en continuo: la onda avanza sin cortes y el punto marca el instante actual.
+    Con `packets` añade la fila de paquetes, donde los perdidos se recuperan en el camino. */
+interface Props { packets?: boolean }
+const { packets = false } = Astro.props;
+
+const HEIGHT = 112, PERIOD = 500, STEPS = 120, CELLS = 24;
+// Suma de ondas con ciclos enteros: el final del periodo empalma con el principio.
+const wave = (t: number) => {
+  const a = t * Math.PI * 2;
+  return 52 + 13 * Math.sin(a * 2 + .6) + 8 * Math.sin(a * 3 + 2) + 5 * Math.sin(a * 7 + 1);
+};
+const line = 'M' + Array.from({ length: STEPS * 2 + 1 }, (_, i) => `${((i / STEPS) * PERIOD).toFixed(1)} ${wave(i / STEPS).toFixed(2)}`).join('L');
+const track = `@keyframes signal-head{${Array.from({ length: STEPS + 1 }, (_, i) => `${((i / STEPS) * 100).toFixed(2)}%{transform:translateY(${wave(i / STEPS).toFixed(2)}px)}`).join('')}}`;
+const lost = [3, 10, 16];
+---
+
+<div class="signal" data-grow aria-hidden="true">
+  <style is:inline set:html={track}></style>
+  <div class="plot">
+    <svg class="run" viewBox={`0 0 ${PERIOD * 2} ${HEIGHT}`} preserveAspectRatio="none" fill="none">
+      <defs><linearGradient id="signal-fill" x2="0" y2="1"><stop stop-color="rgb(var(--accent))" stop-opacity=".3" /><stop offset="1" stop-color="rgb(var(--accent))" stop-opacity="0" /></linearGradient></defs>
+      <path d={`${line}V${HEIGHT}H0Z`} fill="url(#signal-fill)" />
+      <path d={line} stroke="rgb(var(--accent))" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+    </svg>
+  </div>
+  <span class="now"></span>
+  <span class="head" style={`transform:translateY(${wave(0).toFixed(2)}px)`}><i></i></span>
+
+  {packets && (
+    <div class="lane">
+      <div class="run cells">
+        {[0, 1].map((copy) => Array.from({ length: CELLS }, (_, i) => (
+          <span class:list={{ again: lost.includes(i), late: copy && lost.includes(i) }} style={`--at:${(i / CELLS).toFixed(4)}`}></span>
+        )))}
+      </div>
+    </div>
+    <p class="legend"><span><i></i>Paquete perdido</span><span><i class="ok"></i>Recuperado</span></p>
+  )}
+</div>
+
+<style>
+  .signal { --loop: 18s; --edge-gap: 10px; position: relative; margin-top: 1.5rem; }
+  .plot, .lane { position: relative; overflow: hidden; margin-right: var(--edge-gap); -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%); mask-image: linear-gradient(90deg, transparent, #000 16%); }
+  .plot { height: 112px; }
+  /* Dos periodos seguidos; el borde derecho siempre coincide con el instante actual. */
+  .run { --period: max(100%, 640px); position: absolute; top: 0; left: calc(100% - var(--period)); width: calc(var(--period) * 2); height: 100%; }
+  .now { position: absolute; top: 0; right: var(--edge-gap); width: 1px; height: 112px; background: linear-gradient(transparent, rgb(var(--ink) / .3), transparent); }
+  .head { position: absolute; top: 0; right: var(--edge-gap); width: 0; height: 0; }
+  .head i { position: absolute; top: -6px; left: -6px; width: 12px; height: 12px; border-radius: 50%; background: rgb(var(--accent)); box-shadow: 0 0 0 5px rgb(var(--accent) / .2), 0 0 22px 4px rgb(var(--accent) / .55); }
+
+  .lane { height: 12px; margin-top: 14px; }
+  .cells { display: flex; }
+  .cells span { flex: 1; margin-right: 5px; border: 1px solid transparent; border-radius: 4px; background: rgb(var(--ink) / .2); }
+  .cells .again { background: rgb(var(--accent)); }
+  .legend { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: 14px; font-size: .8125rem; }
+  .legend span { display: flex; align-items: center; gap: .5rem; }
+  .legend i { width: 14px; height: 10px; border: 1px dashed rgb(var(--ink) / .5); border-radius: 3px; }
+  .legend .ok { border: 0; background: rgb(var(--accent)); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .is-in .run { animation: flow var(--loop) linear infinite; }
+    .is-in .head { animation: signal-head var(--loop) linear infinite; }
+    /* Cada paquete perdido entra vacío por la derecha y se rellena al ser reenviado. */
+    .is-in .late { animation: recover var(--loop) linear calc(var(--at) * var(--loop)) infinite backwards; }
+  }
+  @keyframes flow { to { transform: translateX(-50%); } }
+  @keyframes recover {
+    0%, 15% { background: transparent; border: 1px dashed rgb(var(--ink) / .5); box-shadow: none; }
+    17% { background: rgb(var(--accent)); border: 1px solid transparent; box-shadow: 0 0 14px 3px rgb(var(--accent) / .7); }
+    23%, 100% { background: rgb(var(--accent)); border: 1px solid transparent; box-shadow: none; }
+  }
+</style>

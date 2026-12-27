@@ -35,45 +35,30 @@ const features = [
 ];
 ---
 
-<section class="bg-[#f4f6f7] px-5 py-10 sm:px-8 lg:px-12 lg:py-10" aria-labelledby="wordpress-features-title">
-  <div class="container mx-auto grid gap-5 xl:grid-cols-[22rem_1fr]">
-    <aside class="flex min-h-[24rem] flex-col rounded-[1.5rem] bg-[#5614ff] px-7 py-6 text-white lg:min-h-[26rem]">
-      <p data-section-kicker class="text-left text-[var(--h-blanco)]">Cómo trabajamos</p>
-      <h2 id="wordpress-features-title" class="mt-4 text-white">
-        WordPress
-        <span class="block text-[#62eff3]">Rápido.</span>
-      </h2>
-      <p class="mt-4 font-[var(--fuente-principal)] text-[clamp(.95rem,1vw,1.05rem)] leading-[1.42] text-white">
+<section class="pb-24 pt-10" aria-labelledby="wordpress-features-title">
+  <div class="container grid gap-5 xl:grid-cols-[22rem_1fr]">
+    <aside class="on-dark panel glow flex min-h-104 flex-col p-8">
+      <p data-section-kicker>Cómo trabajamos</p>
+      <h2 id="wordpress-features-title">WordPress <span class="block text-accent">Rápido.</span></h2>
+      <p class="mt-5 leading-relaxed">
         Reducimos la carga técnica de tu WordPress con infraestructura administrada, rendimiento garantizado y soporte especializado.
       </p>
-
-      <div class="mt-auto pt-5">
+      <div class="mt-auto pt-8" data-grow>
         <div class="mb-3 flex items-center justify-between gap-4">
-          <p class="font-[var(--fuente-principal)] text-sm font-black text-white">Uptime garantizado</p>
-          <span class="rounded-full bg-[#151519] px-3 py-1.5 font-[var(--fuente-principal)] text-xs font-black text-white">99.9%</span>
+          <p class="text-sm text-ink">Uptime garantizado</p>
+          <span class="tag tag-accent">99.9%</span>
         </div>
-        <div class="h-1 overflow-hidden rounded-full bg-white/35">
-          <span class="block h-full w-[99%] rounded-full bg-white"></span>
-        </div>
-        <strong class="mt-5 block font-[var(--fuente-principal)] text-[clamp(2.45rem,3vw,3.4rem)] leading-none font-black tracking-[-.04em] text-white">
-          99.9%
-        </strong>
-        <p class="mt-2 font-[var(--fuente-principal)] text-sm font-black text-white">rendimiento optimizado</p>
+        <div class="hatch h-2.5 overflow-hidden rounded-full"><span class="grow-x block h-full w-[99%] rounded-full bg-accent"></span></div>
+        <strong class="mt-6 block text-5xl font-semibold leading-none tracking-[-.032em] tabular-nums" data-count>99.9%</strong>
+        <p class="mt-2 text-sm">rendimiento optimizado</p>
       </div>
     </aside>
-
     <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
       {features.map((feature) => (
-        <article class="min-h-[13rem] rounded-[1.5rem] bg-white px-6 py-6 lg:px-7">
-          <span class="grid size-12 place-items-center rounded-[.9rem] bg-[#f4f6f7] text-[#5614ff]">
-            <MaterialIcon name={feature.icon} size={25} />
-          </span>
-          <h3 class="mt-4 font-[var(--fuente-principal)] text-[clamp(1.18rem,1.25vw,1.35rem)] leading-tight font-black text-[#26333d]">
-            {feature.title}
-          </h3>
-          <p class="mt-2 font-[var(--fuente-principal)] text-[clamp(.9rem,.96vw,.98rem)] leading-[1.35] text-[#52616b]">
-            {feature.description}
-          </p>
+        <article class="panel panel-link flex min-h-60 flex-col p-6">
+          <span class="icon-tile"><MaterialIcon name={feature.icon} size={20} /></span>
+          <h3 class="mt-12">{feature.title}</h3>
+          <p class="mt-2 text-[.9375rem] leading-relaxed">{feature.description}</p>
         </article>
       ))}
     </div>

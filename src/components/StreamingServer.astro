@@ -1,0 +1,117 @@
+---
+/** Página de servidor VPS para streaming: la comparten SRT Server y VDO Panel. */
+import FaqSection from './FaqSection.astro';
+import FeatureGrid from './FeatureGrid.astro';
+import LiveSignal from './LiveSignal.astro';
+import MaterialIcon from './MaterialIcon.astro';
+import PlanGrid from './PlanGrid.astro';
+
+interface Props {
+  product: string;
+  icon: string;
+  statIcons: string[];
+  lastFeature: string;
+  content: any;
+  plans: any[];
+}
+const { product, icon, statIcons, lastFeature, content, plans } = Astro.props;
+const largest = Math.max(...plans.map((plan) => parseInt(plan.disk)));
+const cards = plans.map((plan) => ({
+  name: plan.name,
+  price: `$${plan.price}`,
+  note: 'Activación en unas horas',
+  badge: plan.popular ? 'Más elegido' : plan.featured ? 'Mayor capacidad' : undefined,
+  featured: plan.popular,
+  href: plan.href,
+  level: parseInt(plan.disk) / largest,
+  groups: [{ title: 'Recursos VPS:', items: [plan.cpu, plan.ram, plan.disk, plan.viewers, 'Transferencia ilimitada', lastFeature] }],
+}));
+---
+
+<main>
+  <section class="px-5 pb-20 pt-36 sm:pt-44" aria-labelledby={`${product}-title`}>
+    <header class="mx-auto max-w-4xl text-center">
+      <p data-section-kicker>{content.badge}</p>
+      <h1 id={`${product}-title`} set:html={content.title} />
+      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed">{content.description}</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="#funciones" class="btn btn-accent">{content.primary}</a>
+        <a href="#planes" class="btn btn-glass glass">Ver planes</a>
+      </div>
+    </header>
+
+    <div class="notch mx-auto mt-16 max-w-5xl p-6 sm:p-8" data-notch data-glow data-reveal>
+      <span class="notch-btn" aria-hidden="true"><MaterialIcon name={icon} size={18} /></span>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pr-16">
+        <div>
+          <p class="text-sm">{content.panelText}</p>
+          <p class="text-lg font-semibold text-ink">{content.panel}</p>
+        </div>
+        <span class="tag tag-accent sm:ml-4"><span class="live-dot"></span>En línea</span>
+      </div>
+      <div class="mt-8 grid gap-3 sm:grid-cols-3">
+        {content.heroStats.map(([value, label]: string[], index: number) => (
+          <div class="rounded-tile border border-line bg-card p-5">
+            <MaterialIcon name={statIcons[index]} size={20} class="text-ink-2" />
+            <p class="mt-6 text-3xl font-semibold tracking-tight text-ink">{value}</p>
+            <p class="mt-1 text-sm">{label}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-3 rounded-tile border border-line bg-card p-5">
+        <div class="flex items-end justify-between">
+          <div><p class="text-sm">Estado de la señal</p><p class="mt-1 text-2xl font-semibold tracking-tight text-ink">Estable</p></div>
+          <span class="flex items-center gap-2.5 text-sm text-accent"><span class="live-dot"></span>Activa</span>
+        </div>
+        <LiveSignal packets={product === 'srt'} />
+      </div>
+    </div>
+  </section>
+
+  <div id="funciones" class="scroll-mt-10">
+    <FeatureGrid
+      id={`${product}-features`}
+      kicker="Infraestructura profesional"
+      title="Tecnología para una emisión confiable"
+      description="Recursos VPS, conectividad y herramientas de operación para que tu señal esté preparada en cada transmisión."
+      items={content.capabilities.map(([icon, title, text]: string[]) => ({ icon, title, text }))}
+      center
+    />
+  </div>
+
+  <section id="planes" class="scroll-mt-20 py-20 sm:py-28" aria-labelledby={`${product}-plans`}>
+    <div class="mx-auto w-[min(100%-2.5rem,var(--site-width))]">
+      <header class="mx-auto mb-12 max-w-3xl text-center">
+        <p data-section-kicker>Planes VPS</p>
+        <h2 id={`${product}-plans`}>Potencia que acompaña tu señal</h2>
+        <p class="mt-5 text-lg leading-relaxed">Cuatro configuraciones VPS para operar tu proyecto de streaming con recursos escalables.</p>
+      </header>
+      <PlanGrid plans={cards} cta="Realizar pedido" icon={icon} />
+    </div>
+  </section>
+
+  <section class="py-20 sm:py-28" aria-labelledby={`${product}-control`}>
+    <div class="container">
+      <header class="mx-auto mb-12 max-w-3xl text-center">
+        <p data-section-kicker>Todo bajo control</p>
+        <h2 id={`${product}-control`}>{content.controlTitle}</h2>
+        <p class="mt-5 text-lg leading-relaxed">{content.controlText}</p>
+      </header>
+      <div class="grid gap-5 lg:grid-cols-2">
+        {content.cards.map(([cardIcon, title, text]: string[]) => (
+          <article class="notch flex min-h-56 flex-col p-7" data-notch>
+            <span class="notch-btn" aria-hidden="true"><MaterialIcon name={cardIcon} size={18} /></span>
+            <h3 class="mt-16 pr-16 text-xl">{title}</h3>
+            <p class="mt-3 max-w-xl leading-relaxed">{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FaqSection
+    id={`${product}-faq`}
+    description="¿Necesitas ayuda con tu proyecto? Estamos listos para orientarte."
+    categories={[{ items: content.faq.map(([question, answer]: string[]) => ({ question, answer })) }]}
+  />
+</main>

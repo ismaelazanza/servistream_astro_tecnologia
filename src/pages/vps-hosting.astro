@@ -13,11 +13,9 @@ import FooterNegroAstroComponent from '../components/footerNegro.astro';
 <Layout
   title="VPS Administrados con CyberPanel en Ecuador | Servistream"
   description="Servidores VPS administrados con CyberPanel, LiteSpeed y almacenamiento NVMe. Elige recursos para tu proyecto y recibe soporte de Servistream."
-  bodyClass="bg-[#f8e7ea]"
+  
 >
-  <div class="vps-menu">
-    <MenuNegro variant="transparente" logoTone="negro" />
-  </div>
+  <MenuNegro variant="blanco" />
   <HeaderVps />
   <PreciosVps />
   <OfertasVpsSlider />
@@ -27,38 +25,3 @@ import FooterNegroAstroComponent from '../components/footerNegro.astro';
   <FooterNegroAstroComponent />
 </Layout>
 
-<style is:global>
-  body .vps-menu .site-header.menu-transparente {
-    --menu-text: #211d20 !important;
-    --menu-muted: rgb(33 29 32 / 62%) !important;
-    --menu-rule: rgb(33 29 32 / 18%) !important;
-  }
-
-  body .vps-menu .site-header.menu-transparente .button-transparente {
-    border-color: rgb(33 29 32 / 28%);
-    background: rgb(255 255 255 / 45%);
-    color: #211d20;
-    box-shadow: 0 18px 42px rgb(125 27 49 / 10%);
-  }
-
-  body .vps-menu .site-header.menu-transparente .button-transparente:hover,
-  body .vps-menu .site-header.menu-transparente .button-transparente:focus-visible {
-    border-color: #211d20;
-    background: #211d20;
-    color: #fff;
-  }
-
-  body .vps-menu .site-header.menu-transparente .mega-menu {
-    --menu-text: #fff;
-    --menu-muted: rgb(255 255 255 / 65%);
-    --menu-rule: rgb(255 255 255 / 16%);
-  }
-
-  @media (max-width: 960px) {
-    body .vps-menu .site-header.menu-transparente .main-navigation {
-      --menu-text: #fff;
-      --menu-muted: rgb(255 255 255 / 65%);
-      --menu-rule: rgb(255 255 255 / 16%);
-    }
-  }
-</style>

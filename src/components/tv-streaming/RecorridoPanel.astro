@@ -1,0 +1,154 @@
+---
+import MaterialIcon from '../MaterialIcon.astro';
+
+/* Las capturas son del panel real, recortadas a 1678×1023. `view` es la zona a la que se acerca
+   la cámara [x, y, ancho] y `point` el control que se señala, ambos en píxeles de la captura. */
+const W = 1678, H = 1023;
+const chapters = [
+  { shot: 'canales', icon: 'cell_tower', name: 'Canales', view: [6, 486, 840], point: [765, 744], alt: 'Ficha de un canal con su servidor RTMP y su clave de emisión',
+    title: 'Sal al aire en minutos', text: 'Copia el servidor y la clave, pégalos en OBS y ya estás emitiendo.', gains: ['Graba tus directos y míralos en vista previa', 'Usa el codificador que ya conoces'] },
+  { shot: 'listas', icon: 'playlist_play', name: 'Listas', cloud: true, view: [6, 192, 840], point: [612, 374], alt: 'Lista en emisión con su avance y los próximos contenidos',
+    title: 'Programa una vez, emite todo el día', text: 'Ordena tus videos en listas y prográmalas por días y horas. El panel las emite por ti.', gains: ['Ves qué suena ahora y qué viene después', 'Línea de tiempo y calendario incluidos'] },
+  { shot: 'publicidad', icon: 'campaign', name: 'Publicidad', cloud: true, view: [6, 0, 840], point: [52, 310], alt: 'Cola de emisión con anuncios y avances intercalados',
+    title: 'Convierte tu señal en ingresos', text: 'Inserta anuncios y avances cada cierto número de videos, sin cortar ni editar nada.', gains: ['Vende espacios a tus patrocinadores', 'Promociona tus propios programas'] },
+  { shot: 'simulcast', icon: 'hub', name: 'Simulcast', view: [6, 380, 840], point: [762, 448], alt: 'Conexiones de Simulcast con YouTube Live y Facebook Live',
+    title: 'Una emisión, varias audiencias', text: 'Emite a la vez en tu canal, YouTube Live y Facebook Live.', gains: ['Enciendes cada plataforma con un interruptor', 'Llegas a donde tu público ya está'] },
+  { shot: 'reproductor', icon: 'branding_watermark', name: 'Reproductor', view: [6, 84, 840], point: [762, 144], alt: 'Ajustes del reproductor con logo, texto en movimiento y video de emergencia',
+    title: 'Tu marca, no la nuestra', text: 'Pon tu logo sobre el video y un mensaje en movimiento en la parte baja.', gains: ['Si se cae la señal, entra tu video de emergencia', 'Transiciones suaves entre contenidos'] },
+  { shot: 'analiticas', icon: 'insights', name: 'Analíticas', view: [0, 262, 1110], point: [312, 753], alt: 'Mapa de audiencia por países',
+    title: 'Conoce a quien te ve', text: 'Mira cuántas personas te ven, cuándo se conectan y desde qué país.', gains: ['Espectadores, público único y visitas por día', 'Argumentos claros para tus anunciantes'] },
+];
+const zoom = ([x, y, w]: number[]) => `--k:${(W / w).toFixed(3)};--x:${((-x / W) * 100).toFixed(2)}%;--y:${((-y / H) * 100).toFixed(2)}%`;
+const at = ([x, y]: number[]) => `left:${((x / W) * 100).toFixed(2)}%;top:${((y / H) * 100).toFixed(2)}%`;
+---
+
+<section id="funciones" class="scroll-mt-20 py-20 sm:py-28" aria-labelledby="tour-title" data-reveal-ignore>
+  <div class="mx-auto w-[min(100%-2.5rem,var(--site-width))]">
+    <header class="max-w-3xl">
+      <p data-section-kicker>El panel por dentro</p>
+      <h2 id="tour-title">Todo lo que tu canal necesita, en un solo lugar.</h2>
+    </header>
+
+    <div class="tour" data-tour>
+      <ol class="steps">
+        {chapters.map((chapter, index) => (
+          <li class:list={['step', { 'is-active': index === 0 }]} data-step>
+            <div class="flex items-center gap-3">
+              <span class="step-icon"><MaterialIcon name={chapter.icon} size={20} /></span>
+              <span class="font-medium text-ink">{chapter.name}</span>
+              {chapter.cloud && <span class="tag">Planes Cloud</span>}
+            </div>
+            <h3>{chapter.title}</h3>
+            <p class="mt-4 max-w-md text-lg leading-relaxed">{chapter.text}</p>
+            <ul class="mt-5 grid gap-2.5">
+              {chapter.gains.map((gain) => <li class="flex gap-3 text-ink"><MaterialIcon name="check" size={18} stroke={2} class="mt-1 shrink-0 text-accent" />{gain}</li>)}
+            </ul>
+            <div class="screen step-shot" data-inline-screen>
+              <div class="camera" style={zoom(chapter.view)}><img src={`/img/tv-streaming/streamcp-${chapter.shot}.webp`} width={W} height={H} alt={chapter.alt} loading="lazy" decoding="async" /><i class="point" style={at(chapter.point)}></i></div>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="viewer" aria-hidden="true">
+        <div class="screen">
+          {chapters.map((chapter, index) => (
+            <div class:list={['shot', { 'is-active': index === 0, 'is-shown': index === 0 }]} data-shot>
+              <div class="camera" style={zoom(chapter.view)}><img src={`/img/tv-streaming/streamcp-${chapter.shot}.webp`} width={W} height={H} alt="" loading="lazy" decoding="sync" /><i class="point" style={at(chapter.point)}></i></div>
+            </div>
+          ))}
+        </div>
+        <div class="marks">{chapters.map((_, index) => <i class:list={[{ 'is-active': index === 0 }]} data-mark></i>)}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tour { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(2rem, 5vw, 5rem); }
+  .steps { margin: 0; padding: 0; list-style: none; }
+  .step { display: flex; flex-direction: column; justify-content: center; min-height: 86vh; opacity: .28; transition: opacity .5s; }
+  .step.is-active { opacity: 1; }
+  .step h3 { margin-top: 1.5rem; font-size: clamp(1.9rem, 3.1vw, 2.75rem); line-height: 1.08; letter-spacing: -.03em; }
+  .step-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 14px; background: rgb(var(--ink) / .1); color: rgb(var(--ink)); transition: background-color .4s, color .4s; }
+  .is-active .step-icon { background: rgb(var(--accent)); color: #14100d; }
+
+  .viewer { position: sticky; top: 7vh; display: flex; flex-direction: column; justify-content: center; align-self: start; height: 86vh; }
+  .screen { position: relative; aspect-ratio: 1678 / 1023; overflow: hidden; border-radius: 26px; background: #0b0b0c; box-shadow: 0 0 0 1px rgb(var(--ink) / .14), 0 40px 110px -40px rgb(var(--accent) / .65); }
+  /* Las capturas se apilan en orden y las anteriores quedan debajo, así que nunca se ve el fondo.
+     El relevo ocurre mientras ambas están desenfocadas; el desenfoque y el zoom los lleva el script. */
+  .shot { position: absolute; inset: 0; background: #0b0b0c; opacity: 0; transition: opacity .5s ease .12s; will-change: opacity, filter; }
+  .shot.is-shown { opacity: 1; }
+  .camera { position: relative; width: 100%; transform-origin: 0 0; }
+  .camera img { display: block; width: 100%; height: auto; }
+  .shot > .camera, .is-seen > .camera { transform: scale(var(--k)) translate(var(--x), var(--y)); }
+  .point { position: absolute; width: 1.1%; aspect-ratio: 1; margin: -.55% 0 0 -.55%; border-radius: 50%; box-shadow: 0 0 0 2px rgb(var(--accent)); opacity: 0; }
+  .marks { display: flex; justify-content: center; gap: 8px; margin-top: 1.25rem; }
+  .marks i { width: 8px; height: 8px; border-radius: 8px; background: rgb(var(--ink) / .22); transition: width .4s, background-color .4s; }
+  .marks .is-active { width: 34px; background: rgb(var(--accent)); }
+  .step-shot { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* En móvil la captura aparece entera y se acerca al control que importa. */
+    .is-seen > .camera { animation: approach 2s cubic-bezier(.6, 0, .15, 1) .35s backwards; }
+    .is-active .point, .is-seen .point { animation: point 1.9s ease-out 2.2s infinite; }
+    .shot.is-active .point { animation-delay: 2.5s; }
+  }
+  @keyframes approach { from { transform: none; } }
+  @keyframes point { 0% { opacity: 1; transform: scale(1); } 70%, to { opacity: 0; transform: scale(3.6); } }
+
+  @media (max-width: 1023px) {
+    .tour { display: block; margin-top: 3rem; }
+    .viewer { display: none; }
+    .step { display: block; min-height: 0; padding-bottom: 4rem; opacity: 1; }
+    .step:last-child { padding-bottom: 0; }
+    .step-icon { background: rgb(var(--accent)); color: #14100d; }
+    .step-shot { display: block; margin-top: 1.75rem; border-radius: 20px; }
+  }
+</style>
+
+<script>
+  const tour = document.querySelector<HTMLElement>('[data-tour]');
+  if (tour) {
+    const steps = [...tour.querySelectorAll('[data-step]')], shots = [...tour.querySelectorAll('[data-shot]')], marks = [...tour.querySelectorAll('[data-mark]')];
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const blurred = 'blur(22px)', sharp = 'blur(0px)';
+    let current = 0;
+    /* Parte del desenfoque que haya en ese momento, para que un cambio a medias no dé un tirón. */
+    const focus = (shot: Element, to: string, start?: string) => {
+      const now = getComputedStyle(shot).filter;
+      shot.getAnimations().filter((animation) => animation.id === 'focus').forEach((animation) => animation.cancel());
+      shot.animate({ filter: [start ?? (now === 'none' ? sharp : now), to] }, { id: 'focus', duration: to === sharp ? 1000 : 680, easing: to === sharp ? 'cubic-bezier(.3, 0, .2, 1)' : 'ease-out' });
+    };
+    const swap = (active: number) => {
+      if (active === current) return;
+      const incoming = shots[active], outgoing = shots[current];
+      // La que entra solo vuelve al plano general si nadie la ve: aún transparente o tapada del todo.
+      const hidden = active > current ? Number(getComputedStyle(incoming).opacity) < .02 : Number(getComputedStyle(outgoing).opacity) > .98;
+      if (!still.matches) {
+        focus(outgoing, blurred);
+        focus(incoming, sharp, hidden ? blurred : undefined);
+        const camera = incoming.querySelector('.camera');
+        if (hidden && camera) {
+          camera.getAnimations().forEach((animation) => animation.cancel());
+          camera.animate({ transform: ['none', getComputedStyle(camera).transform] }, { duration: 1700, delay: 650, easing: 'cubic-bezier(.6, 0, .15, 1)', fill: 'backwards' });
+        }
+      }
+      current = active;
+      shots.forEach((shot, index) => shot.classList.toggle('is-shown', index <= active));
+    };
+    // Manda el capítulo que cruza el centro de la ventana.
+    const middle = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const active = steps.indexOf(entry.target);
+      [steps, shots, marks].forEach((group) => group.forEach((item, index) => item.classList.toggle('is-active', index === active)));
+      swap(active);
+    }), { rootMargin: '-50% 0px -50% 0px' });
+    steps.forEach((step) => middle.observe(step));
+    // En móvil cada captura hace su acercamiento al aparecer.
+    const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-seen'); seen.unobserve(entry.target); }
+    }), { threshold: 0.4 });
+    tour.querySelectorAll('[data-inline-screen]').forEach((screen) => seen.observe(screen));
+  }
+</script>

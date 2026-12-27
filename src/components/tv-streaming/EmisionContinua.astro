@@ -1,0 +1,160 @@
+---
+import MaterialIcon from '../MaterialIcon.astro';
+
+/* Un ciclo de 16 s: la lista emite, entra un anuncio y OBS toma la señal. La cinta mide un ciclo
+   exacto, así que lo que pasa bajo el cabezal coincide siempre con lo que se ve en el monitor. */
+const strip = [
+  { kind: 'video', label: 'Video', icon: 'movie', size: 15 }, { kind: 'video', label: 'Video', icon: 'movie', size: 15 }, { kind: 'video', label: 'Video', icon: 'movie', size: 15 },
+  { kind: 'spot', label: 'Anuncio', icon: 'campaign', size: 15 }, { kind: 'live', label: 'En directo', icon: 'videocam', size: 40 },
+];
+const outputs = [
+  { icon: 'language', label: 'Tu web' }, { icon: 'youtube', label: 'YouTube' }, { icon: 'facebook', label: 'Facebook' }, { icon: 'smartphone', label: 'Móvil' },
+];
+const wide = {
+  in: ['M0 84H34Q52 84 52 102V158Q52 176 70 176H128', 'M0 268H34Q52 268 52 250V194Q52 176 70 176H128'],
+  out: [39.5, 130.5, 221.5, 312.5].map((y) => `M0 176H46Q64 176 64 ${y < 176 ? 160 : 192}V${y < 176 ? y + 16 : y - 16}Q64 ${y} 80 ${y}H128`),
+};
+const tall = {
+  in: ['M80 0V12Q80 28 96 28H144Q160 28 160 44V56', 'M240 0V12Q240 28 224 28H176Q160 28 160 44V56'],
+  out: [37, 119, 201, 283].map((x) => `M160 0V12Q160 28 ${x < 160 ? 144 : 176} 28H${x < 160 ? x + 16 : x - 16}Q${x} 28 ${x} 44V56`),
+};
+---
+
+<section class="py-20 sm:py-28" aria-labelledby="always-on-title">
+  <div class="mx-auto w-[min(100%-2.5rem,var(--site-width))]">
+    <header class="mx-auto max-w-3xl text-center">
+      <p data-section-kicker>Emisión continua</p>
+      <h2 id="always-on-title">Tu canal sigue al aire, aunque tú descanses.</h2>
+      <p class="mt-5 text-lg leading-relaxed">Tus listas emiten solas y los anuncios entran cuando tú decides. Conectas OBS y el directo toma la señal; al terminar, vuelve la programación.</p>
+    </header>
+
+    <div class="stage" data-grow aria-hidden="true">
+      <div class="board">
+        <div class="sources">
+          <div class="tile src-list"><MaterialIcon name="playlist_play" size={24} /><span>Tu lista</span><i></i></div>
+          <div class="tile src-live"><MaterialIcon name="videocam" size={24} /><span>OBS</span><i></i></div>
+        </div>
+
+        {[{ name: 'wide', box: '0 0 128 352', paths: wide.in }, { name: 'tall', box: '0 0 320 56', paths: tall.in }].map((set) => (
+          <svg class={`links ${set.name}`} viewBox={set.box} fill="none" stroke-linecap="round">
+            {set.paths.map((d, i) => <><path class="wire" d={d} /><path class={`packet ${i ? 'from-live' : 'from-list'}`} d={d} pathLength="100" /></>)}
+          </svg>
+        ))}
+
+        <div class="monitor">
+          <div class="picture">
+            <svg class="pic-video" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+              <rect width="320" height="180" fill="#1b212c" /><circle class="sun" cx="205" cy="84" r="27" fill="rgb(var(--accent))" />
+              <path d="M-40 132C20 92 60 96 104 122S200 98 250 114 330 96 380 126V200H-40Z" fill="#39414f" /><path d="M-40 156C30 120 90 126 150 150S280 124 380 152V200H-40Z" fill="#5a6373" />
+            </svg>
+            <div class="pic-spot"><MaterialIcon name="campaign" size={46} /><strong>Tu anuncio aquí</strong></div>
+            <svg class="pic-live" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+              <rect width="320" height="180" fill="#0d1016" />
+              <g class="beam b1"><path d="M70 -10L0 170H120Z" fill="rgb(var(--accent) / .42)" /></g><g class="beam b2"><path d="M250 -10L200 170H320Z" fill="rgb(255 255 255 / .2)" /></g>
+              <ellipse cx="160" cy="146" rx="92" ry="12" fill="rgb(var(--accent) / .3)" />
+              <circle cx="160" cy="76" r="13" fill="#e9ebef" /><path d="M136 146V116Q136 96 160 96T184 116V146Z" fill="#e9ebef" /><path d="M178 98L190 84" stroke="#e9ebef" stroke-width="7" stroke-linecap="round" /><circle cx="193" cy="80" r="5" fill="rgb(var(--accent))" />
+              <g class="crowd" fill="#272e3a">{Array.from({ length: 13 }, (_, i) => <circle cx={8 + i * 25} cy={176 - (i % 3) * 5} r="15" />)}</g>
+            </svg>
+            <span class="logo">Tu logo</span><span class="onair"><i class="live-dot"></i>En emisión</span>
+            <div class="ticker"><span>{[0, 1].map(() => <b>Tu mensaje cruza la pantalla&ensp;•&ensp;Horarios, avisos y promociones&ensp;•&ensp;</b>)}</span></div>
+          </div>
+        </div>
+
+        {[{ name: 'wide', box: '0 0 128 352', paths: wide.out }, { name: 'tall', box: '0 0 320 56', paths: tall.out }].map((set) => (
+          <svg class={`links ${set.name}`} viewBox={set.box} fill="none" stroke-linecap="round">
+            {set.paths.map((d, i) => <><path class="wire" d={d} /><path class="packet out" d={d} pathLength="100" style={`--i:${i}`} /></>)}
+          </svg>
+        ))}
+
+        <div class="outputs">
+          {outputs.map((output, i) => <div class="tile out-tile" style={`--i:${i}`}><MaterialIcon name={output.icon} size={22} /><span>{output.label}</span></div>)}
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="strip">
+          {[0, 1, 2].map(() => strip.map((item) => <div class={`cell ${item.kind}`} style={`width:${item.size / 3}%`}><span><MaterialIcon name={item.icon} size={16} /><em>{item.label}</em></span></div>))}
+        </div>
+        <i class="head"></i>
+      </div>
+    </div>
+
+    <p class="mt-6 text-center text-sm">La programación automática está incluida en los planes Cloud Streaming.</p>
+  </div>
+</section>
+
+<style>
+  .stage { margin-top: 3.5rem; padding: clamp(1rem, 2.4vw, 2rem); border-radius: 32px; background: radial-gradient(circle, var(--dots) .8px, transparent 1px) 0 0 / 12px 12px, radial-gradient(ellipse 60% 80% at 50% 100%, rgb(var(--accent) / .2), transparent), rgb(var(--card)); box-shadow: inset 0 0 0 1px rgb(var(--line)); }
+  .board { display: grid; grid-template-columns: minmax(0, 11rem) 128px minmax(0, 1fr) 128px minmax(0, 11rem); align-items: center; height: 352px; }
+  .sources { display: grid; grid-template-rows: 1fr 1fr; gap: 16px; height: 352px; }
+  .outputs { display: grid; grid-template-rows: repeat(4, 1fr); gap: 12px; height: 352px; }
+  .tile { position: relative; display: flex; align-items: center; gap: .8rem; padding: 0 1.1rem; overflow: hidden; border: 1.5px solid rgb(var(--ink) / .1); border-radius: 20px; background: rgb(var(--bg)); color: rgb(var(--ink)); font-size: .9375rem; font-weight: 500; }
+  .sources .tile { flex-direction: column; justify-content: center; font-size: 1.0625rem; }
+  .sources .tile > i { position: absolute; inset: 0; border-radius: inherit; background: rgb(var(--accent) / .1); box-shadow: inset 0 0 0 1.5px rgb(var(--accent)); opacity: 0; }
+  .sources .src-list > i { opacity: 1; }
+  .links { display: block; width: 100%; height: auto; }
+  .links.tall { display: none; }
+  .wire { stroke: rgb(var(--ink) / .16); stroke-width: 2; }
+  .packet { stroke: rgb(var(--accent)); stroke-width: 3; stroke-dasharray: 18 160; stroke-dashoffset: 20; }
+
+  .monitor { width: 100%; padding: 9px; border-radius: 26px; background: #050506; box-shadow: 0 0 0 1px rgb(var(--ink) / .16), 0 30px 70px -30px rgb(var(--accent) / .7); }
+  .picture { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: #1b212c; }
+  .picture > svg, .pic-spot { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pic-spot { display: grid; place-content: center; justify-items: center; gap: .6rem; background: rgb(var(--accent)); color: #14100d; font-size: 1.375rem; opacity: 0; }
+  .pic-live { opacity: 0; }
+  .beam { transform-box: fill-box; transform-origin: 50% 0; }
+  .logo, .onair { position: absolute; top: 12px; padding: .3rem .7rem; border-radius: 99px; background: rgb(0 0 0 / .6); color: #fff; font-size: .75rem; font-weight: 500; }
+  .logo { left: 12px; } .onair { right: 12px; display: flex; align-items: center; gap: .5rem; }
+  .ticker { position: absolute; inset: auto 0 0; overflow: hidden; background: rgb(0 0 0 / .62); color: #fff; font-size: .8125rem; line-height: 2.1; white-space: nowrap; }
+  .ticker span { display: inline-flex; } .ticker b { font-weight: 500; }
+
+  .timeline { position: relative; margin-top: 1.75rem; overflow: hidden; border-radius: 18px; background: rgb(var(--bg)); -webkit-mask-image: linear-gradient(90deg, transparent, #000 7% 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7% 93%, transparent); }
+  .strip { display: flex; width: 300%; margin-left: -50%; padding: 12px 0; }
+  .cell { flex-shrink: 0; padding: 0 3px; }
+  .cell span { display: flex; align-items: center; justify-content: center; gap: .5rem; height: 48px; border-radius: 12px; background: rgb(var(--ink) / .1); color: rgb(var(--ink)); font-size: .8125rem; white-space: nowrap; }
+  .cell em { font-style: normal; }
+  .spot span { background: rgb(var(--accent)); color: #14100d; font-weight: 600; }
+  .live span { background: repeating-linear-gradient(-45deg, rgb(var(--accent) / .3) 0 2px, transparent 2px 8px), rgb(var(--accent) / .14); box-shadow: inset 0 0 0 1.5px rgb(var(--accent) / .7); }
+  .head { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: rgb(var(--ink)); }
+  .head::before { position: absolute; top: 0; left: -5px; width: 12px; height: 12px; border-radius: 0 0 6px 6px; background: rgb(var(--ink)); content: ""; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .is-in .strip { animation: strip 16s linear infinite; }
+    .is-in .pic-spot { animation: on-spot 16s linear infinite; }
+    .is-in .pic-live, .is-in .src-live > i { animation: on-live 16s linear infinite; }
+    .is-in .src-list > i { animation: on-list 16s linear infinite; }
+    .is-in .packet { animation: packet 2s cubic-bezier(.5, 0, .4, 1) infinite; }
+    .is-in .from-list { animation: packet 2s cubic-bezier(.5, 0, .4, 1) infinite, on-list 16s linear infinite; }
+    .is-in .from-live { opacity: 0; animation: packet 2s cubic-bezier(.5, 0, .4, 1) infinite, on-live 16s linear infinite; }
+    .is-in .out { animation-delay: calc(.9s + var(--i) * .12s); animation-fill-mode: backwards; }
+    .is-in .out-tile { animation: receive 2s ease calc(.9s + var(--i) * .12s) infinite; }
+    .is-in .ticker span { animation: ticker 14s linear infinite; }
+    .is-in .sun { animation: sun 8s ease-in-out infinite alternate; }
+    .is-in .b1 { animation: sweep 3.4s ease-in-out infinite alternate; }
+    .is-in .b2 { animation: sweep 2.8s ease-in-out infinite alternate-reverse; }
+    .is-in .crowd circle { animation: jump .6s ease-in-out infinite alternate; }
+    .is-in .crowd circle:nth-child(2n) { animation-delay: -.3s; }
+    .is-in .crowd circle:nth-child(3n) { animation-delay: -.45s; }
+  }
+  @keyframes strip { to { transform: translateX(-33.3333%); } }
+  @keyframes on-list { 0%, 59% { opacity: 1; } 61%, 99% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes on-spot { 0%, 44.4% { opacity: 0; } 45.6%, 61% { opacity: 1; } 62%, 100% { opacity: 0; } }
+  @keyframes on-live { 0%, 59.4% { opacity: 0; } 60.6%, 99% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes packet { from { stroke-dashoffset: 20; } 60%, to { stroke-dashoffset: -102; } }
+  @keyframes receive { 0%, 38%, to { border-color: rgb(var(--ink) / .1); } 56% { border-color: rgb(var(--accent)); } }
+  @keyframes ticker { to { transform: translateX(-50%); } }
+  @keyframes sun { to { transform: translate(-26px, -14px); } }
+  @keyframes sweep { from { transform: rotate(-9deg); } to { transform: rotate(11deg); } }
+  @keyframes jump { to { transform: translateY(-5px); } }
+
+  @media (max-width: 1023px) {
+    .board { display: block; height: auto; }
+    .links.wide { display: none; } .links.tall { display: block; max-width: 40rem; margin: auto; }
+    .sources { grid-template: auto / 1fr 1fr; height: auto; max-width: 40rem; margin: auto; }
+    .sources .tile { padding: .9rem; flex-direction: row; }
+    .outputs { grid-template: auto / repeat(4, 1fr); gap: 8px; height: auto; max-width: 40rem; margin: auto; }
+    .outputs .tile { flex-direction: column; gap: .4rem; padding: .8rem .2rem; border-radius: 16px; font-size: .75rem; }
+    .monitor { max-width: 40rem; margin: auto; }
+  }
+  @media (max-width: 640px) { .cell:not(.live) em { display: none; } .cell span { height: 42px; font-size: .75rem; } .pic-spot { font-size: 1rem; } }
+</style>

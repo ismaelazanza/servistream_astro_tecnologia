@@ -1,133 +1,46 @@
 ---
-import MaterialIcon from "../MaterialIcon.astro";
+import MaterialIcon from '../MaterialIcon.astro';
+
+const stats = [
+  { label: 'Cuentas activas', value: '24', icon: 'radio' },
+  { label: 'Radios en vivo', value: '18', icon: 'podcasts' },
+  { label: 'Uso mensual', value: '68%', icon: 'monitoring' },
+];
+const stations = ['Radio Horizonte — En vivo', 'Voces del Valle — AutoDJ activo', 'Stereo Centro — En vivo'];
 ---
 
-<section
-    class="bg-[#171717] py-20 text-white sm:py-32"
-    aria-labelledby="reseller-panel-title"
->
-    <div class="mx-auto container px-5 sm:px-8">
-        <div
-            class="reseller-panel-shell relative overflow-hidden rounded-[2rem] border border-white/10 p-6 shadow-[inset_0_1px_0_rgb(255_255_255_/_12%)] sm:p-12"
-        >
-            <div
-                class="reseller-panel-aura pointer-events-none absolute -right-28 -top-28 size-96 rounded-full blur-3xl"
-            >
-            </div><div
-                class="relative grid items-center gap-12 lg:grid-cols-[.85fr_1.15fr]"
-            >
-                <div>
-                    <p data-section-kicker class="text-[#9cfff5] text-left">
-                        SONICPANEL PARA REVENDEDORES
-                    </p><h2
-                        id="reseller-panel-title"
-                        class="mt-5 text-[var(--h-blanco)]"
-                    >
-                        Gestiona cada radio desde un solo lugar
-                    </h2><p
-                        class="mt-6 font-[var(--fuente-principal)] text-lg leading-relaxed text-[#bbd1cf]"
-                    >
-                        Crea cuentas, revisa la actividad y administra las
-                        radios de tus clientes con un entorno centralizado y
-                        fácil de usar.
-                    </p><a
-                        href="#planes"
-                        class="reseller-panel-link mt-8 inline-flex items-center gap-2 font-[var(--fuente-principal)] font-semibold no-underline"
-                        >Ver planes reseller <MaterialIcon
-                            name="arrow_forward"
-                            size={19}
-                        /></a>
-                </div><div
-                    class="rounded-2xl border border-white/10 bg-[#171717]/80 p-5 shadow-2xl sm:p-7"
-                >
-                    <div
-                        class="flex items-center justify-between border-b border-white/10 pb-5"
-                    >
-                        <div class="flex items-center gap-3">
-                            <span
-                                class="reseller-panel-icon grid size-10 place-items-center rounded-xl"
-                                ><MaterialIcon
-                                    name="graphic_eq"
-                                    size={22}
-                                /></span
-                            ><div>
-                                <p
-                                    class="font-[var(--fuente-principal)] font-bold text-[#a6c8c5]"
-                                >
-                                    Panel de revendedor
-                                </p><p class="text-xs text-[#a6c8c5]">
-                                    Todas tus radios en un vistazo
-                                </p>
-                            </div>
-                        </div><span
-                            class="reseller-panel-status rounded-full px-3 py-1 text-xs font-semibold"
-                            >EN LÍNEA</span>
-                    </div><div class="mt-6 grid gap-3 sm:grid-cols-3">
-                        {
-                            [
-                                {
-                                    label: "Cuentas activas",
-                                    value: "24",
-                                    icon: "radio",
-                                },
-                                {
-                                    label: "Radios en vivo",
-                                    value: "18",
-                                    icon: "podcasts",
-                                },
-                                {
-                                    label: "Uso mensual",
-                                    value: "68%",
-                                    icon: "monitoring",
-                                },
-                            ].map((stat) => (
-                                <div class="rounded-xl border border-white/8 bg-white/5 p-4">
-                                    <>
-                                        <MaterialIcon
-                                            name={stat.icon}
-                                            size={20}
-                                            class="text-[#9cfff5]"
-                                        />
-                                        <p class="mt-5 text-2xl font-bold text-white">
-                                            {stat.value}
-                                        </p>
-                                        <p class="mt-1 text-xs text-[#a4c1be]">
-                                            {stat.label}
-                                        </p>
-                                    </>
-                                </div>
-                            ))
-                        }
-                    </div><div class="mt-5 space-y-3">
-                        {
-                            [
-                                "Radio Horizonte — En vivo",
-                                "Voces del Valle — AutoDJ activo",
-                                "Stereo Centro — En vivo",
-                            ].map((station, index) => (
-                                <div class="flex items-center gap-3 rounded-xl border border-white/8 bg-white/5 px-4 py-3">
-                                    <>
-                                        <span
-                                            class:list={[
-                                                "size-2 rounded-full",
-                                                "reseller-panel-dot",
-                                            ]}
-                                        />
-                                        <span class="font-[var(--fuente-principal)] text-sm">
-                                            {station}
-                                        </span>
-                                        <MaterialIcon
-                                            name="more_horiz"
-                                            size={19}
-                                            class="ml-auto text-[#98b5b2]"
-                                        />
-                                    </>
-                                </div>
-                            ))
-                        }
-                    </div>
-                </div>
-            </div>
-        </div>
+<section class="py-20 sm:py-28" aria-labelledby="reseller-panel-title">
+  <div class="mx-auto grid w-[min(100%-2.5rem,var(--site-width))] items-center gap-12 lg:grid-cols-[.85fr_1.15fr]">
+    <div>
+      <p data-section-kicker>SonicPanel para revendedores</p>
+      <h2 id="reseller-panel-title">Gestiona cada radio desde un solo lugar</h2>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed">
+        Crea cuentas, revisa la actividad y administra las radios de tus clientes con un entorno centralizado y fácil de usar.
+      </p>
+      <a href="#planes" class="btn btn-line mt-8">Ver planes reseller <MaterialIcon name="arrow_forward" size={17} class="icon-go" /></a>
     </div>
+    <div class="notch p-6 sm:p-8" data-notch data-glow data-reveal>
+      <span class="notch-btn" aria-hidden="true"><MaterialIcon name="graphic_eq" size={18} /></span>
+      <div class="flex flex-wrap items-center gap-4 pr-16">
+        <div><p class="text-sm">Todas tus radios en un vistazo</p><p class="font-semibold text-ink">Panel de revendedor</p></div>
+        <span class="tag tag-accent"><span class="live-dot"></span>En línea</span>
+      </div>
+      <div class="mt-8 grid gap-3 sm:grid-cols-3">
+        {stats.map((stat) => (
+          <div class="rounded-tile border border-line bg-card p-5">
+            <MaterialIcon name={stat.icon} size={20} class="text-ink-2" />
+            <p class="mt-6 text-2xl font-semibold tracking-tight text-ink tabular-nums" data-count>{stat.value}</p>
+            <p class="mt-1 text-xs">{stat.label}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-3 grid gap-2">
+        {stations.map((station) => (
+          <div class="flex items-center gap-3 rounded-full border border-line bg-card px-5 py-3 text-sm text-ink">
+            <span class="live-dot"></span>{station}<MaterialIcon name="more_horiz" size={18} class="ml-auto text-ink-2" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
 </section>

@@ -31,9 +31,9 @@ const {
 const sliderLogos = [...logos, ...logos];
 ---
 
-<section class="overflow-hidden bg-[#f5f5f5] px-5 py-14 sm:px-8 sm:py-1 lg:py-2" aria-label="Clientes que confían en Servistream" data-hosting-clients data-logo-count={logos.length} data-interval={interval}>
+<section class="overflow-hidden bg-page px-5 py-14 sm:px-8 sm:py-1 lg:py-2" aria-label="Clientes que confían en Servistream" data-hosting-clients data-logo-count={logos.length} data-interval={interval}>
   <div class="mx-auto grid w-full max-w-3xl items-center gap-8 pt-12 sm:py-10 lg:grid-cols-[minmax(15rem,.8fr)_2.2fr] lg:gap-10">
-    <p class="text-center font-[var(--fuente-principal)] text-[12px] font-normal text-[#526577] lg:text-left">{title}</p>
+    <p class="text-center text-[12px] font-normal text-ink-2 lg:text-left">{title}</p>
 
     <div class="relative mx-auto w-full max-w-304 overflow-hidden mask-[linear-gradient(90deg,transparent_0%,black_7%,black_93%,transparent_100%)]">
       <div class="flex will-change-transform" data-clients-track>
@@ -43,7 +43,7 @@ const sliderLogos = [...logos, ...logos];
             aria-hidden={index >= logos.length ? 'true' : undefined}
           >
             <img {...imageSize(logo.src)} decoding="async"
-              class="max-h-13 w-full max-w-36 object-contain grayscale opacity-75 transition-opacity duration-300 hover:opacity-100"
+              class="h-12 w-auto max-w-36 object-contain grayscale opacity-75 transition-opacity duration-300 hover:opacity-100"
               src={logo.src}
               alt={index < logos.length ? logo.name : ''}
               loading="lazy"

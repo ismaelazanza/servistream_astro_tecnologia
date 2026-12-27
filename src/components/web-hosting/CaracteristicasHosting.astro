@@ -55,40 +55,21 @@ const {
 } = Astro.props;
 ---
 
-<section class="bg-[#ffffff] pb-40" aria-labelledby="hosting-features-title">
-  <div class="px-5 pb-16 pt-20 sm:px-8 sm:pb-20 sm:pt-28 lg:px-16 lg:pb-24 lg:pt-32">
-    <div class="mx-auto w-full">
-      <p class="mb-6 font-[var(--fuente-principal)] text-xs font-medium tracking-[.2em] uppercase text-center">{eyebrow}</p>
-      <h2 id="hosting-features-title" class="tracking-[-.06em] text-center text-[var(--h-negro)]">
-        {title}<span class="text-[#00b285]">.</span>
-      </h2>
-      <p class="mt-10 text-center font-[var(--fuente-principal)] text-base leading-relaxed sm:text-lg">{description}</p>
+<section class="py-20 sm:py-28" aria-labelledby="hosting-features-title">
+  <div class="mx-auto w-[min(100%-2.5rem,var(--site-width))]">
+    <header class="mx-auto mb-12 max-w-3xl text-center">
+      <p data-section-kicker>{eyebrow}</p>
+      <h2 id="hosting-features-title">{title}<span class="text-accent">.</span></h2>
+      <p class="mt-5 text-lg leading-relaxed">{description}</p>
+    </header>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {features.map((feature) => (
+        <article class="panel panel-link flex min-h-64 flex-col p-7">
+          <span class="icon-tile"><MaterialIcon name={feature.icon} size={20} /></span>
+          <h3 class="mt-14">{feature.title}</h3>
+          <p class="mt-2 text-[.9375rem] leading-relaxed">{feature.description}</p>
+        </article>
+      ))}
     </div>
-  </div>
-
-  <div class="grid border-t border-[#838383]/20 sm:grid-cols-2 lg:grid-cols-3">
-    {features.map((feature, index) => (
-      <article
-        class:list={[
-          'group relative flex min-h-56 flex-col border-b border-[#838383]/20 px-7 py-7 transition-colors duration-300 hover:bg-[#f5f5f5] sm:min-h-50 sm:px-9 sm:py-8 lg:min-h-50 lg:px-10',
-          { 'sm:border-l': index % 2 !== 0 },
-          { 'lg:border-l': index % 3 !== 0 },
-          { 'lg:border-l-0': index % 3 === 0 },
-        ]}
-      >
-        <MaterialIcon
-          name={feature.icon}
-          size={0}
-          class=" transition-all duration-300 group-hover:-translate-y-1 group-hover:text-[#00b285]"
-        />
-
-        <div class="mt-auto max-w-md">
-          <div class="mb-3 flex items-start justify-between gap-5">
-            <h3 class="font-[var(--fuente-principal)] text-[clamp(1.15rem,1.35vw,1.5rem)] font-semibold leading-tight">{feature.title}</h3>
-          </div>
-          <p class="font-[var(--fuente-principal)] text-sm leading-relaxed text-[#20283a]/75 sm:text-[.95rem]">{feature.description}</p>
-        </div>
-      </article>
-    ))}
   </div>
 </section>
