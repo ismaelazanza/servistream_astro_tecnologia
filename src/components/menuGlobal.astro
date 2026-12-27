@@ -1,6 +1,7 @@
 ---
 import { imageSize } from '../data/images';
 import { menuMaster, type MenuVariant } from '../data/menu';
+import GorroNavidad from './GorroNavidad.astro';
 import MaterialIcon from './MaterialIcon.astro';
 
 interface Props {
@@ -21,6 +22,7 @@ const inMenu = (name: string) => (menuMaster.submenus as any)[name]?.some((colum
   <div class="nav-shell glass">
     <a class="brand" href={menuMaster.brand.href} aria-label={menuMaster.brand.label}>
       <img {...imageSize(logo)} decoding="async" class="brand-logo" src={logo} alt="Servistream" />
+      <GorroNavidad />
     </a>
 
     <button class="round mobile-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Abrir menú" data-mobile-toggle>
@@ -206,7 +208,7 @@ const inMenu = (name: string) => (menuMaster.submenus as any)[name]?.some((colum
   .nav-shell.glass::after { display: none; }
   .site-header:not(.is-scrolled) .nav-shell:not(:has(.main-navigation.is-open)) { padding-inline: 4px 0; background: none; box-shadow: none; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .on-dark .nav-shell.glass { --tint-a: .82; }
-  .brand { display: flex; flex-shrink: 0; }
+  .brand { position: relative; display: flex; flex-shrink: 0; }
   .brand-logo { width: 9rem; height: auto; }
   .main-navigation { display: flex; flex: 1; align-items: center; gap: 1.5rem; margin-left: clamp(1.25rem, 3vw, 3.5rem); }
   .nav-links { position: relative; display: flex; align-items: center; }
