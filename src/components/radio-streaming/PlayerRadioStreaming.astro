@@ -14,10 +14,11 @@ import OnAirScene from './OnAirScene.astro';
     <div class="flex justify-center lg:justify-end"><OnAirScene /></div>
   </div>
 
+  {/* Alto de la pantalla; el mínimo es lo que ocupa con título de dos líneas, para que nunca tenga scroll. */}
   <iframe
     data-radio-player
     src="https://player.streamseguro.com/radio/electrofactoryradio/"
-    class="mt-12 block h-[clamp(40rem,78svh,48rem)] w-full border-0 sm:mt-16"
+    class="mt-12 block h-svh min-h-[45rem] w-full sm:min-h-[51rem] lg:min-h-[53rem] border-0 sm:mt-16"
     title="Reproductor en vivo de Electro Factory Radio"
     loading="lazy"
     allow="autoplay; encrypted-media; clipboard-write; web-share"
