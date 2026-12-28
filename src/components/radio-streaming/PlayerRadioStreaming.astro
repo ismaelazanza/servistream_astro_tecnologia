@@ -1,34 +1,64 @@
 ---
-import MaterialIcon from '../MaterialIcon.astro';
 import OnAirScene from './OnAirScene.astro';
 ---
 
 <section class="py-20 sm:py-28" aria-labelledby="live-radio-title">
-  <div class="mx-auto grid w-[min(100%-2.5rem,var(--site-width))] gap-5 lg:grid-cols-[.8fr_1.2fr]">
-    <div class="panel glow flex min-h-104 flex-col p-7 sm:p-10">
-      <p data-section-kicker class="flex items-center gap-3 text-ink"><span class="live-dot"></span>En vivo ahora</p>
+  <div class="mx-auto grid w-[min(100%-2.5rem,var(--site-width))] grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-20">
+    <div>
+      <p data-section-kicker class="flex items-center gap-3"><span class="live-dot"></span>En vivo ahora</p>
       <h2 id="live-radio-title">La música no se detiene</h2>
-      <p class="mt-5 max-w-xl leading-relaxed">
+      <p class="mt-5 max-w-xl text-lg leading-relaxed">
         Escucha Electro Factory Radio y conoce la calidad de una transmisión estable, rápida y lista para llegar a cualquier audiencia.
       </p>
-      <div class="mt-auto flex justify-center pt-12"><OnAirScene /></div>
     </div>
-    <div class="notch" data-notch>
-      <span class="notch-btn" aria-hidden="true"><MaterialIcon name="play_circle" size={18} /></span>
-      <div class="px-7 pb-4 pt-6">
-        <p class="text-sm">Reproductor en directo</p>
-        <p class="font-semibold text-ink">Electro Factory Radio</p>
+    <div class="flex justify-center lg:justify-end"><OnAirScene /></div>
+  </div>
+
+  <iframe
+    data-radio-player
+    src="https://player.streamseguro.com/radio/electrofactoryradio/"
+    class="mt-12 block h-[clamp(40rem,78svh,48rem)] w-full border-0 sm:mt-16"
+    title="Reproductor en vivo de Electro Factory Radio"
+    loading="lazy"
+    allow="autoplay; encrypted-media; clipboard-write; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+  <div class="mx-auto mt-5 w-[min(100%-2.5rem,var(--site-width))] sm:mt-8">
+    <div class="panel p-3">
+      <div class="flex flex-col gap-5 px-4 pb-6 pt-4 sm:px-7 sm:pt-7 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-2xl">
+          <p class="text-sm">Reproductor minimal, en directo</p>
+          <h3 class="mt-1 text-2xl">La misma radio en una barra</h3>
+          <p class="mt-3 leading-relaxed">Mide solo 100 píxeles de alto y ocupa todo el ancho, así que cabe en la cabecera o al pie de tu web. Conserva la portada, la canción, el video de fondo, el historial y el botón de compartir.</p>
+        </div>
+        <ul class="flex flex-wrap gap-2">
+          {['100 px de alto', 'Se adapta al móvil', 'Colores de tu radio'].map((item) => <li class="tag">{item}</li>)}
+        </ul>
       </div>
-      <div class="p-3 pt-1">
-        <iframe
-          src="https://player.streamseguro.com/radio/electrofactoryradio/"
-          allowtransparency="true"
-          class="block min-h-160 w-full rounded-tile border-0"
-          title="Reproductor en vivo de Electro Factory Radio"
-          loading="lazy"
-          allow="autoplay; encrypted-media"
-          referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      </div>
+      <iframe
+        data-radio-player
+        src="https://player.streamseguro.com/radio/electrofactoryradio/minimal/"
+        class="block h-25 w-full rounded-tile border-0"
+        title="Reproductor minimal en vivo de Electro Factory Radio"
+        loading="lazy"
+        allow="autoplay; encrypted-media; clipboard-write; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
   </div>
 </section>
+
+<script>
+  // Los dos reproductores emiten la misma radio: al usar uno, el otro se reinicia
+  // para que nunca suenen a la vez. Un iframe ajeno solo se detecta por el foco.
+  const players = [...document.querySelectorAll<HTMLIFrameElement>('[data-radio-player]')];
+  let used: HTMLIFrameElement | undefined;
+  let watch = 0;
+  const check = () => {
+    const active = players.find((player) => player === document.activeElement);
+    if (!active || active === used) return;
+    if (used) used.src = used.src;
+    used = active;
+  };
+  window.addEventListener('blur', () => { clearInterval(watch); setTimeout(check); watch = window.setInterval(check, 400); });
+  window.addEventListener('focus', () => clearInterval(watch));
+</script>

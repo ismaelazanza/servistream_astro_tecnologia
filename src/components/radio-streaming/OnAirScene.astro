@@ -69,6 +69,7 @@ const devices = ['smartphone', 'computer', 'directions_car'];
   .links { display: block; width: 100%; height: auto; }
   .packet { stroke-dasharray: 24 160; stroke-dashoffset: 26; }
   .devices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 479px) { .devices { gap: 8px; } .devices .device { min-width: 0; padding-inline: .7rem; } }
   .device { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .9rem 1rem; border: 1px solid rgb(var(--ink) / .1); border-radius: 18px; background: rgb(var(--card)); color: rgb(var(--ink)); }
   .eq { display: flex; align-items: center; gap: 3px; height: 18px; }
   .eq i { width: 3px; border-radius: 3px; background: rgb(var(--accent)); }
