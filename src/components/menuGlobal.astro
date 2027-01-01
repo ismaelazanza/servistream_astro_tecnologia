@@ -1,7 +1,7 @@
 ---
 import { imageSize } from '../data/images';
 import { menuMaster, type MenuVariant } from '../data/menu';
-import GorroNavidad from './GorroNavidad.astro';
+import LogoAnioNuevo from './LogoAnioNuevo.astro';
 import MaterialIcon from './MaterialIcon.astro';
 
 interface Props {
@@ -22,7 +22,7 @@ const inMenu = (name: string) => (menuMaster.submenus as any)[name]?.some((colum
   <div class="nav-shell glass">
     <a class="brand" href={menuMaster.brand.href} aria-label={menuMaster.brand.label}>
       <img {...imageSize(logo)} decoding="async" class="brand-logo" src={logo} alt="Servistream" />
-      <GorroNavidad />
+      <LogoAnioNuevo />
     </a>
 
     <button class="round mobile-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Abrir menú" data-mobile-toggle>
